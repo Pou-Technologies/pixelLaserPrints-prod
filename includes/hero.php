@@ -30,12 +30,28 @@ if (!empty($heroResponse['success']) && !empty($heroResponse['data'])) {
     }
 }
 
-$heroStyle = 'min-height: 100vh;';
+$heroStyle = '';
 if (!empty($heroImage)) {
-    $heroStyle .= ' background: url(\'' . htmlspecialchars($heroImage) . '\') no-repeat center center/cover;';
+    $heroStyle = 'background: url(\'' . htmlspecialchars($heroImage) . '\') no-repeat center center/cover;';
 }
+
+$heroServices = [
+    ['icon' => 'bi-vector-pen', 'label' => 'Custom Engraving'],
+    ['icon' => 'bi-wifi', 'label' => 'NFC Products'],
+    ['icon' => 'bi-heart', 'label' => 'Wedding & Event Decor'],
+    ['icon' => 'bi-lightbulb', 'label' => 'LED Lamps'],
+    ['icon' => 'bi-easel', 'label' => 'Custom Signs'],
+    ['icon' => 'bi-layers', 'label' => 'Dimensional Lettering'],
+    ['icon' => 'bi-brightness-high', 'label' => 'Illuminated Signs'],
+    ['icon' => 'bi-gift', 'label' => 'Personalized Gifts'],
+    ['icon' => 'bi-box', 'label' => 'Custom 3D Printing'],
+    ['icon' => 'bi-cup-straw', 'label' => 'Tumbler Engraving'],
+    ['icon' => 'bi-house', 'label' => 'Home Decor'],
+    ['icon' => 'bi-palette', 'label' => 'Charcuterie Boards'],
+    ['icon' => 'bi-fonts', 'label' => 'Vinyl Lettering'],
+];
 ?>
-<section class="hero d-flex align-items-center justify-content-center position-relative" style="<?php echo $heroStyle; ?>">
+<section class="hero d-flex align-items-center justify-content-center position-relative"<?php echo !empty($heroStyle) ? ' style="' . $heroStyle . '"' : ''; ?>>
     <div class="hero-overlay"></div>
     <div class="container text-white position-relative z-1">
         <div class="row justify-content-center">
@@ -68,3 +84,18 @@ if (!empty($heroImage)) {
         </div>
     </div>
 </section>
+<div class="hero-services-ticker" role="region" aria-label="Featured Services">
+    <div class="hero-services-track">
+        <?php for ($group = 0; $group < 2; $group++): ?>
+        <div class="hero-services-group"<?php echo $group === 1 ? ' aria-hidden="true"' : ''; ?>>
+            <?php foreach ($heroServices as $service): ?>
+            <span class="hero-service-item">
+                <i class="bi <?php echo htmlspecialchars($service['icon']); ?>"></i>
+                <span><?php echo htmlspecialchars($service['label']); ?></span>
+            </span>
+            <span class="hero-service-sep" aria-hidden="true">&#10022;</span>
+            <?php endforeach; ?>
+        </div>
+        <?php endfor; ?>
+    </div>
+</div>

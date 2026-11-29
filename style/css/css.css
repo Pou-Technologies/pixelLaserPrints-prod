@@ -82,7 +82,7 @@ h3 {
   background-image: url('../../images/general/heroIndex.JPG');
   background-size: cover;
   background-position: center;
-  min-height: 100vh;
+  min-height: calc(100vh - 54px);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1715,5 +1715,110 @@ body {
   .brands-marquee-track {
     animation: none;
     overflow-x: auto;
+  }
+}
+
+/* ==============================
+   HERO SERVICES MARQUEE TICKER
+================================= */
+.hero-services-ticker {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(90deg, #080808 0%, #171308 50%, #080808 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.45);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+  padding: 0.9rem 0;
+  z-index: 2;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.hero-services-ticker::before,
+.hero-services-ticker::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 64px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-services-ticker::before {
+  left: 0;
+  background: linear-gradient(to right, #080808 0%, rgba(8, 8, 8, 0) 100%);
+}
+
+.hero-services-ticker::after {
+  right: 0;
+  background: linear-gradient(to left, #080808 0%, rgba(8, 8, 8, 0) 100%);
+}
+
+.hero-services-track {
+  display: flex;
+  width: max-content;
+  animation: scrollHeroServices 38s linear infinite;
+  will-change: transform;
+}
+
+.hero-services-ticker:hover .hero-services-track {
+  animation-play-state: running;
+}
+
+.hero-services-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.hero-service-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  white-space: nowrap;
+  padding: 0 1.35rem;
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #f8f9fa;
+}
+
+.hero-service-item i {
+  color: #f3d467;
+  font-size: 0.95rem;
+}
+
+.hero-service-sep {
+  color: rgba(212, 175, 55, 0.55);
+  font-size: 0.65rem;
+  line-height: 1;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+@keyframes scrollHeroServices {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-services-ticker {
+    padding: 0.75rem 0;
+  }
+
+  .hero-services-ticker::before,
+  .hero-services-ticker::after {
+    width: 32px;
+  }
+
+  .hero-service-item {
+    font-size: 0.78rem;
+    padding: 0 1rem;
   }
 }
