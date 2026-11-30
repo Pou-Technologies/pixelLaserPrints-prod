@@ -1668,18 +1668,24 @@ include '../includes/header.php';
       mirror_gold: {
         name: 'Mirror Gold Acrylic',
         shortName: 'Mirror Gold',
-        color: 0xeab308,
-        metalness: 0.96,
-        roughness: 0.06,
-        envMapIntensity: 1.55
+        color: 0xf5c84c,
+        metalness: 1.0,
+        roughness: 0.02,
+        envMapIntensity: 2.0,
+        isMirror: true,
+        mirrorTint: 'gold',
+        mirrorSpecular: 0xfff3c4
       },
       mirror_silver: {
         name: 'Mirror Silver Acrylic',
         shortName: 'Mirror Silver',
-        color: 0xf1f5f9,
-        metalness: 0.98,
-        roughness: 0.05,
-        envMapIntensity: 1.55
+        color: 0xf8fafc,
+        metalness: 1.0,
+        roughness: 0.02,
+        envMapIntensity: 2.0,
+        isMirror: true,
+        mirrorTint: 'silver',
+        mirrorSpecular: 0xffffff
       },
       matte_white: {
         name: 'Matte White Acrylic',
@@ -1687,7 +1693,8 @@ include '../includes/header.php';
         color: 0xffffff,
         metalness: 0.02,
         roughness: 0.75,
-        envMapIntensity: 0.75
+        envMapIntensity: 0.75,
+        isMirror: false
       },
       matte_black: {
         name: 'Matte Black Acrylic',
@@ -1695,7 +1702,8 @@ include '../includes/header.php';
         color: 0x111111,
         metalness: 0.05,
         roughness: 0.80,
-        envMapIntensity: 0.80
+        envMapIntensity: 0.80,
+        isMirror: false
       }
     },
     sintra_colors: {
@@ -1829,13 +1837,308 @@ include '../includes/header.php';
   renderer.toneMappingExposure = 1.05;
   container.appendChild(renderer.domElement);
 
-  // PMREM + RoomEnvironment for realistic metallic & mirror acrylic reflections
+  // PMREM + RoomEnvironment for realistic metallic & beveled-edge reflections
   const pmremGenerator = new THREE.PMREMGenerator(renderer);
   pmremGenerator.compileEquirectangularShader();
   const roomEnv = new RoomEnvironment(renderer);
-  scene.environment = pmremGenerator.fromScene(roomEnv, 0.04).texture;
+  scene.environment = pmremGenerator.fromScene(roomEnv, 0.01).texture;
   roomEnv.dispose();
   pmremGenerator.dispose();
+
+  // ─── Optical Mirror Acrylic CubeMap Generator (1024px desktop / 512px mobile) ───
+  const mirrorCubeMapCache = {};
+  let activeMirrorMaterials = [];
+
+  function buildMirrorColorLut(finishKey) {
+    const lut = new Uint8ClampedArray(256 * 3);
+    const stops = finishKey === 'mirror_gold'
+      ? [
+          { t: 0.00, r: 22,  g: 12,  b: 2   }, // Deep dark obsidian-gold (window mullions / trees)
+          { t: 0.25, r: 92,  g: 56,  b: 8   }, // Rich dark bronze
+          { t: 0.52, r: 196, g: 142, b: 30  }, // Burnished 24K gold
+          { t: 0.78, r: 245, g: 205, b: 84  }, // Brilliant mirror gold
+          { t: 1.00, r: 255, g: 248, b: 214 }  // Champagne-gold specular highlight
+        ]
+      : [
+          { t: 0.00, r: 16,  g: 20,  b: 28  }, // Deep chrome charcoal
+          { t: 0.28, r: 78,  g: 86,  b: 98  }, // Cool dark steel
+          { t: 0.56, r: 174, g: 184, b: 198 }, // Crisp mirror chrome
+          { t: 0.82, r: 234, g: 240, b: 248 }, // Bright silver reflection
+          { t: 1.00, r: 255, g: 255, b: 255 }  // Pure white specular highlight
+        ];
+
+    for (let i = 0; i < 256; i++) {
+      const lum = i / 255;
+      let s0 = stops[0];
+      let s1 = stops[stops.length - 1];
+      for (let k = 0; k < stops.length - 1; k++) {
+        if (lum >= stops[k].t && lum <= stops[k + 1].t) {
+          s0 = stops[k];
+          s1 = stops[k + 1];
+          break;
+        }
+      }
+      const span = Math.max(1e-5, s1.t - s0.t);
+      const f = (lum - s0.t) / span;
+      lut[i * 3]     = Math.round(s0.r + (s1.r - s0.r) * f);
+      lut[i * 3 + 1] = Math.round(s0.g + (s1.g - s0.g) * f);
+      lut[i * 3 + 2] = Math.round(s0.b + (s1.b - s0.b) * f);
+    }
+    return lut;
+  }
+
+  function applyMirrorLut(canvas, lut) {
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = img.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const lum = Math.min(255, Math.max(0, (data[i] * 77 + data[i + 1] * 150 + data[i + 2] * 29) >> 8));
+      const idx = lum * 3;
+      data[i]     = lut[idx];
+      data[i + 1] = lut[idx + 1];
+      data[i + 2] = lut[idx + 2];
+    }
+    ctx.putImageData(img, 0, 0);
+    return canvas;
+  }
+
+  function paintStudioCubeFace(faceIndex, size) {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    const S = size;
+
+    // Default gallery walls gradient
+    const wallGrad = ctx.createLinearGradient(0, 0, 0, S);
+    wallGrad.addColorStop(0.0, '#12141a');
+    wallGrad.addColorStop(0.55, '#1d222b');
+    wallGrad.addColorStop(1.0, '#0a0b0e');
+    ctx.fillStyle = wallGrad;
+    ctx.fillRect(0, 0, S, S);
+
+    if (faceIndex === 2) {
+      // +Y Ceiling with twin bright architectural studio softbox panels
+      ctx.fillStyle = '#14171d';
+      ctx.fillRect(0, 0, S, S);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(S * 0.16, S * 0.22, S * 0.68, S * 0.16);
+      ctx.fillRect(S * 0.16, S * 0.62, S * 0.68, S * 0.16);
+    } else if (faceIndex === 3) {
+      // -Y Glossy dark studio floor catching subtle bounced light
+      const floorGrad = ctx.createRadialGradient(S * 0.5, S * 0.5, S * 0.05, S * 0.5, S * 0.5, S * 0.65);
+      floorGrad.addColorStop(0, '#5a606c');
+      floorGrad.addColorStop(1, '#101216');
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, 0, S, S);
+    } else if (faceIndex === 4) {
+      // +Z Directly IN FRONT of the plaque: Floor-to-ceiling studio window + tall softboxes
+      const winLeft = S * 0.14;
+      const winTop = S * 0.06;
+      const winW = S * 0.72;
+      const winH = S * 0.76;
+
+      // Exterior daylight visible through window glass
+      const skyGrad = ctx.createLinearGradient(0, winTop, 0, winTop + winH);
+      skyGrad.addColorStop(0.0, '#dcebff');
+      skyGrad.addColorStop(0.52, '#ffffff');
+      skyGrad.addColorStop(0.75, '#cfd8e3');
+      skyGrad.addColorStop(1.0, '#3a424e');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(winLeft, winTop, winW, winH);
+
+      // Soft bright clouds in upper window panes
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      [[0.32, 0.24, 0.14, 0.06], [0.58, 0.20, 0.17, 0.07], [0.46, 0.34, 0.16, 0.05]].forEach(([cx, cy, rx, ry]) => {
+        ctx.beginPath();
+        ctx.ellipse(S * cx, S * cy, S * rx, S * ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Architectural city/treeline silhouette across lower window panes
+      ctx.fillStyle = '#1f252d';
+      ctx.beginPath();
+      ctx.moveTo(winLeft, winTop + winH);
+      const pts = [[0.14, 0.68], [0.22, 0.58], [0.29, 0.62], [0.36, 0.53], [0.44, 0.56], [0.52, 0.65], [0.60, 0.52], [0.68, 0.55], [0.76, 0.60], [0.86, 0.64]];
+      pts.forEach(([px, py]) => ctx.lineTo(S * px, S * py));
+      ctx.lineTo(winLeft + winW, winTop + winH);
+      ctx.closePath();
+      ctx.fill();
+
+      // Razor-sharp dark steel window frame & mullions (creates unmistakable mirror reflection lines)
+      ctx.strokeStyle = '#090a0d';
+      ctx.lineWidth = Math.max(4, S * 0.024);
+      ctx.strokeRect(winLeft, winTop, winW, winH);
+
+      ctx.lineWidth = Math.max(3, S * 0.014);
+      [0.38, 0.62].forEach(vx => {
+        ctx.beginPath();
+        ctx.moveTo(S * vx, winTop);
+        ctx.lineTo(S * vx, winTop + winH);
+        ctx.stroke();
+      });
+      [0.31, 0.56].forEach(hy => {
+        ctx.beginPath();
+        ctx.moveTo(winLeft, S * hy);
+        ctx.lineTo(winLeft + winW, S * hy);
+        ctx.stroke();
+      });
+
+      // Flanking luminous studio vertical light strips
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(S * 0.04, S * 0.12, S * 0.045, S * 0.72);
+      ctx.fillRect(S * 0.915, S * 0.12, S * 0.045, S * 0.72);
+    } else if (faceIndex === 0 || faceIndex === 1) {
+      // +X / -X Side gallery walls with architectural vertical light columns
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(S * 0.18, S * 0.12, S * 0.08, S * 0.72);
+      ctx.fillRect(S * 0.74, S * 0.12, S * 0.08, S * 0.72);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(S * 0.42, S * 0.16, S * 0.16, S * 0.64);
+    } else {
+      // -Z Rear dark wall
+      ctx.fillStyle = '#181c24';
+      ctx.fillRect(0, 0, S, S);
+    }
+
+    return canvas;
+  }
+
+  function paintOutdoorCubeFace(faceIndex, size) {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    const S = size;
+
+    if (faceIndex === 2) {
+      // +Y Bright open sky canopy with clouds
+      const skyGrad = ctx.createRadialGradient(S * 0.5, S * 0.35, S * 0.05, S * 0.5, S * 0.5, S * 0.75);
+      skyGrad.addColorStop(0.0, '#ffffff');
+      skyGrad.addColorStop(0.45, '#d8e9fc');
+      skyGrad.addColorStop(1.0, '#7898be');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, S, S);
+      return canvas;
+    }
+
+    if (faceIndex === 3) {
+      // -Y Sunlit pavement & lawn below
+      const groundGrad = ctx.createLinearGradient(0, 0, 0, S);
+      groundGrad.addColorStop(0.0, '#2c333b');
+      groundGrad.addColorStop(0.5, '#1d2228');
+      groundGrad.addColorStop(1.0, '#121519');
+      ctx.fillStyle = groundGrad;
+      ctx.fillRect(0, 0, S, S);
+      return canvas;
+    }
+
+    // Horizon faces (+X, -X, +Z front, -Z rear)
+    const horizonY = S * 0.58;
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+    skyGrad.addColorStop(0.0, '#627d9e');
+    skyGrad.addColorStop(0.45, '#b8d0eb');
+    skyGrad.addColorStop(0.85, '#f6f9fc');
+    skyGrad.addColorStop(1.0, '#ffffff');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, S, horizonY);
+
+    const groundGrad = ctx.createLinearGradient(0, horizonY, 0, S);
+    groundGrad.addColorStop(0.0, '#444c56');
+    groundGrad.addColorStop(0.45, '#252a30');
+    groundGrad.addColorStop(1.0, '#111317');
+    ctx.fillStyle = groundGrad;
+    ctx.fillRect(0, horizonY, S, S - horizonY);
+
+    if (faceIndex === 4) {
+      // +Z Front-facing scene directly opposite the plaque: Clouds + Modern neighboring home + Trees
+      // Bright sun disc glow upper-right
+      const sunGrad = ctx.createRadialGradient(S * 0.72, S * 0.22, S * 0.02, S * 0.72, S * 0.22, S * 0.28);
+      sunGrad.addColorStop(0.0, 'rgba(255,255,255,1)');
+      sunGrad.addColorStop(0.35, 'rgba(255,255,255,0.8)');
+      sunGrad.addColorStop(1.0, 'rgba(255,255,255,0)');
+      ctx.fillStyle = sunGrad;
+      ctx.fillRect(0, 0, S, horizonY);
+
+      // Sculpted clouds across sky
+      ctx.fillStyle = '#ffffff';
+      [[0.22, 0.26, 0.16, 0.05], [0.34, 0.23, 0.14, 0.06], [0.52, 0.30, 0.19, 0.055], [0.80, 0.34, 0.13, 0.045]].forEach(([cx, cy, rx, ry]) => {
+        ctx.beginPath();
+        ctx.ellipse(S * cx, S * cy, S * rx, S * ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Architectural neighboring house silhouette across the street
+      ctx.fillStyle = '#181c22';
+      ctx.beginPath();
+      ctx.moveTo(S * 0.28, horizonY);
+      ctx.lineTo(S * 0.28, S * 0.43);
+      ctx.lineTo(S * 0.48, S * 0.33);
+      ctx.lineTo(S * 0.68, S * 0.43);
+      ctx.lineTo(S * 0.68, horizonY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Bright reflected window panes on neighboring house
+      ctx.fillStyle = '#eef5ff';
+      ctx.fillRect(S * 0.36, S * 0.44, S * 0.09, S * 0.10);
+      ctx.fillRect(S * 0.51, S * 0.44, S * 0.09, S * 0.10);
+      ctx.fillRect(S * 0.45, S * 0.37, S * 0.06, S * 0.04);
+
+      // Detailed tree canopies framing left & right of neighboring home
+      ctx.fillStyle = '#0f1216';
+      [[0.08, 0.49, 0.11], [0.18, 0.45, 0.12], [0.25, 0.51, 0.09], [0.74, 0.48, 0.11], [0.85, 0.44, 0.13], [0.94, 0.50, 0.10]].forEach(([tx, ty, tr]) => {
+        ctx.beginPath();
+        ctx.arc(S * tx, S * ty, S * tr, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Crisp sunlit sidewalk / curb reflection stripe on ground
+      ctx.fillStyle = '#9aa5b4';
+      ctx.fillRect(0, horizonY + S * 0.04, S, S * 0.035);
+    } else {
+      // Side / rear horizon trees & rooftops for seamless orbiting reflection
+      ctx.fillStyle = '#161a20';
+      for (let t = 0; t < 6; t++) {
+        ctx.beginPath();
+        ctx.arc(S * (0.08 + t * 0.17), horizonY - S * (0.04 + (t % 2) * 0.05), S * 0.11, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    return canvas;
+  }
+
+  function getMirrorCubeMap(envKey, finishKey) {
+    const mode = envKey === 'studio' ? 'studio' : 'outdoor';
+    const tier = finishKey === 'mirror_silver' ? 'mirror_silver' : 'mirror_gold';
+    const cacheKey = `${mode}_${tier}`;
+    if (mirrorCubeMapCache[cacheKey]) {
+      return mirrorCubeMapCache[cacheKey];
+    }
+
+    const size = window.innerWidth >= 768 ? 1024 : 512;
+    const lut = buildMirrorColorLut(tier);
+    const faces = [];
+
+    for (let i = 0; i < 6; i++) {
+      const rawCanvas = mode === 'studio'
+        ? paintStudioCubeFace(i, size)
+        : paintOutdoorCubeFace(i, size);
+      faces.push(applyMirrorLut(rawCanvas, lut));
+    }
+
+    const cubeTex = new THREE.CubeTexture(faces);
+    cubeTex.mapping = THREE.CubeReflectionMapping;
+    cubeTex.colorSpace = THREE.SRGBColorSpace;
+    cubeTex.generateMipmaps = true;
+    cubeTex.minFilter = THREE.LinearMipmapLinearFilter;
+    cubeTex.magFilter = THREE.LinearFilter;
+    cubeTex.needsUpdate = true;
+
+    mirrorCubeMapCache[cacheKey] = cubeTex;
+    return cubeTex;
+  }
 
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
@@ -2826,6 +3129,42 @@ include '../includes/header.php';
     }
   }
 
+  function createAcrylicMaterial(acrylicSpec, envKey, finishKey) {
+    if (acrylicSpec && acrylicSpec.isMirror) {
+      const mirrorCubeMap = getMirrorCubeMap(envKey, finishKey);
+      const isGold = acrylicSpec.mirrorTint === 'gold';
+
+      const mirrorFaceMat = new THREE.MeshPhongMaterial({
+        color: isGold ? 0x6b4b08 : 0x242830,
+        emissive: 0x000000,
+        specular: acrylicSpec.mirrorSpecular || (isGold ? 0xfff3c4 : 0xffffff),
+        shininess: 320,
+        envMap: mirrorCubeMap,
+        combine: THREE.MixOperation,
+        reflectivity: 0.95
+      });
+      activeMirrorMaterials.push(mirrorFaceMat);
+
+      const mirrorEdgeMat = new THREE.MeshPhysicalMaterial({
+        color: acrylicSpec.color,
+        metalness: 1.0,
+        roughness: 0.05,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.03,
+        envMapIntensity: 1.95
+      });
+
+      return [mirrorFaceMat, mirrorEdgeMat];
+    }
+
+    return new THREE.MeshStandardMaterial({
+      color: acrylicSpec.color,
+      metalness: acrylicSpec.metalness,
+      roughness: acrylicSpec.roughness,
+      envMapIntensity: acrylicSpec.envMapIntensity ?? 1.0
+    });
+  }
+
   function buildPlaqueModel() {
     clearGroup(standoffsRearLayer);
     clearGroup(sintraBackLayer);
@@ -2833,6 +3172,7 @@ include '../includes/header.php';
     clearGroup(acmFrontLayer);
     clearGroup(standoffsCapLayer);
     clearGroup(wallContactShadowsLayer);
+    activeMirrorMaterials = [];
 
     const sizeSpec = CATALOG.sizes[state.size] || CATALOG.sizes.medium;
     const acmSpec = CATALOG.acm_finishes[state.acm_finish] || CATALOG.acm_finishes.matte_black;
@@ -2874,12 +3214,7 @@ include '../includes/header.php';
       envMapIntensity: 0.75
     });
 
-    const acrylicMat = new THREE.MeshStandardMaterial({
-      color: acrylicSpec.color,
-      metalness: acrylicSpec.metalness,
-      roughness: acrylicSpec.roughness,
-      envMapIntensity: acrylicSpec.envMapIntensity ?? 1.0
-    });
+    const acrylicMat = createAcrylicMaterial(acrylicSpec, state.environment, state.acrylic_finish);
 
     const standoffMat = new THREE.MeshStandardMaterial({
       color: standoffSpec.color,
@@ -3239,6 +3574,18 @@ include '../includes/header.php';
       keyLight.intensity = 1.8;
       ambientLight.intensity = 0.35;
       fillLight.intensity = 0.75;
+    }
+
+    // Refresh optical mirror CubeMap on Mirror Gold & Mirror Silver acrylic faces
+    const acrylicSpec = CATALOG.acrylic_finishes[state.acrylic_finish];
+    if (acrylicSpec && acrylicSpec.isMirror && activeMirrorMaterials.length > 0) {
+      const updatedEnvMap = getMirrorCubeMap(envKey, state.acrylic_finish);
+      activeMirrorMaterials.forEach(mat => {
+        if (mat) {
+          mat.envMap = updatedEnvMap;
+          mat.needsUpdate = true;
+        }
+      });
     }
 
     // Re-frame camera smoothly if needed
