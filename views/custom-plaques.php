@@ -745,35 +745,35 @@ include '../includes/header.php';
     color: #ffffff;
   }
 
-  /* ─── Minimalist Single-View Configurator Card (Inspired by Minimal Studio Spec) ─── */
+  /* ─── Minimalist Single-View Configurator Card (Exact Match to Minimal Studio Spec) ─── */
   .design-panel-card.minimal-card {
-    background: #171513;
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: #191816;
+    border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 16px;
-    padding: 26px 24px;
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58);
+    padding: 26px 22px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     backdrop-filter: none;
   }
 
   .min-card-title {
-    font-size: 1.65rem;
+    font-size: 1.6rem;
     font-weight: 700;
     color: #ffffff;
-    letter-spacing: -0.02em;
-    margin-bottom: 18px;
+    letter-spacing: -0.015em;
+    margin-bottom: 20px;
   }
 
   .min-label {
     display: block;
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 600;
-    color: #e7e5e4;
+    color: #f1f5f9;
     margin-bottom: 6px;
   }
 
   .min-helper {
-    font-size: 0.72rem;
-    color: #8c8882;
+    font-size: 0.74rem;
+    color: #78716c;
     margin-top: 5px;
     line-height: 1.35;
   }
@@ -781,13 +781,13 @@ include '../includes/header.php';
   .min-control,
   .min-select {
     width: 100%;
-    background-color: #1c1916 !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background-color: #12110f !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
     border-radius: 8px !important;
-    color: #f5f5f4 !important;
-    font-size: 0.87rem !important;
+    color: #ffffff !important;
+    font-size: 0.88rem !important;
     font-weight: 500;
-    padding: 10px 12px !important;
+    padding: 10px 14px !important;
     line-height: 1.35;
     transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
   }
@@ -795,34 +795,34 @@ include '../includes/header.php';
   .min-select {
     appearance: none;
     -webkit-appearance: none;
-    padding-right: 34px !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23a8a29e' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    padding-right: 36px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 12px center;
-    background-size: 12px;
+    background-position: right 14px center;
+    background-size: 11px;
     cursor: pointer;
   }
 
   .min-select option {
-    background-color: #1c1916;
-    color: #f5f5f4;
+    background-color: #191816;
+    color: #ffffff;
   }
 
   .min-control::placeholder {
-    color: #6b6661 !important;
+    color: #57534e !important;
   }
 
   .min-control:hover,
   .min-select:hover {
-    border-color: rgba(255, 255, 255, 0.28) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
   }
 
   .min-control:focus,
   .min-select:focus {
     outline: none !important;
-    background-color: #211d19 !important;
+    background-color: #151412 !important;
     border-color: #f5b800 !important;
-    box-shadow: 0 0 0 3px rgba(245, 184, 0, 0.16) !important;
+    box-shadow: 0 0 0 2px rgba(245, 184, 0, 0.2) !important;
   }
 
   .min-shipping-box {
@@ -836,25 +836,22 @@ include '../includes/header.php';
   .btn-order-minimal {
     width: 100%;
     background: #f5b800;
-    color: #111111;
+    color: #000000;
     border: none;
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 13px 18px;
     font-weight: 700;
-    font-size: 0.94rem;
+    font-size: 0.95rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-    box-shadow: 0 8px 22px rgba(245, 184, 0, 0.22);
+    transition: background-color 0.18s ease, transform 0.18s ease;
     cursor: pointer;
   }
 
   .btn-order-minimal:hover:not(:disabled) {
     background: #ffc414;
-    color: #090909;
-    transform: translateY(-1px);
-    box-shadow: 0 12px 26px rgba(245, 184, 0, 0.32);
+    color: #000000;
   }
 
   .btn-order-minimal:disabled {
@@ -1060,44 +1057,38 @@ include '../includes/header.php';
           <form id="plaqueConfigForm" onsubmit="return false;">
             <div class="row g-3">
 
-              <!-- Row 1: Primary Text + Plaque Size -->
-              <div class="col-sm-6">
+              <!-- Row 1: House Number + Plaque Size -->
+              <div class="col-6">
                 <label for="primaryTextInput" class="min-label" id="primaryTextLabel">House number</label>
                 <input type="text" id="primaryTextInput" class="min-control"
-                       value="428" maxlength="24" placeholder="e.g. 428" required>
-                <div class="min-helper" id="primaryTextHelper">Enter 2 to 4 digits (up to 24 chars).</div>
+                       value="98" maxlength="24" placeholder="98" required>
+                <div class="min-helper" id="primaryTextHelper">Enter 2 to 4 digits.</div>
               </div>
 
-              <div class="col-sm-6">
+              <div class="col-6">
                 <label for="selectSize" class="min-label">Plaque size</label>
                 <select id="selectSize" class="min-select">
-                  <option value="small">Small &middot; 10&quot; &times; 13&quot; ($55)</option>
-                  <option value="medium" selected>Medium &middot; 10&quot; &times; 15&quot; ($60)</option>
-                  <option value="large">Large &middot; 10&quot; &times; 17&quot; ($70)</option>
-                  <option value="extra_large">Extra Large &middot; 10&quot; &times; 23.5&quot; ($80)</option>
-                  <option value="vertical">Vertical Column &middot; 5&quot; &times; 17&quot; ($55)</option>
+                  <option value="small" selected>Small &middot; 10&quot; &times; 13&quot;</option>
+                  <option value="medium">Medium &middot; 10&quot; &times; 15&quot;</option>
+                  <option value="large">Large &middot; 10&quot; &times; 17&quot;</option>
+                  <option value="extra_large">Extra Large &middot; 10&quot; &times; 23.5&quot;</option>
+                  <option value="vertical">Vertical Column &middot; 5&quot; &times; 17&quot;</option>
                 </select>
               </div>
 
-              <!-- Row 2: Number Style + Font Style -->
-              <div class="col-sm-6">
+              <!-- Row 2: Number Style (Full Width) -->
+              <div class="col-12">
                 <label for="selectConstructionStyle" class="min-label">Number style</label>
                 <select id="selectConstructionStyle" class="min-select">
                   <option value="raised_acrylic" selected>Raised acrylic</option>
                   <option value="cnc_cut_acm">CNC cut ACM (+$10 CAD)</option>
                 </select>
-              </div>
-
-              <div class="col-sm-6">
-                <label for="selectFontStyle" class="min-label">Font style</label>
-                <select id="selectFontStyle" class="min-select">
-                  <option value="athletic_block" selected>Athletic Block</option>
-                  <option value="modern_sans">Modern Sans</option>
-                </select>
+                <input type="hidden" id="selectFontStyle" value="athletic_block">
+                <input type="hidden" id="selectPlaqueType" value="house">
               </div>
 
               <!-- Row 3: ACM Finish + Acrylic Finish -->
-              <div class="col-sm-6">
+              <div class="col-6">
                 <label for="selectAcmFinish" class="min-label">ACM finish</label>
                 <select id="selectAcmFinish" class="min-select">
                   <option value="matte_black" selected>Matte black</option>
@@ -1106,7 +1097,7 @@ include '../includes/header.php';
                 </select>
               </div>
 
-              <div class="col-sm-6">
+              <div class="col-6">
                 <label for="selectAcrylicFinish" class="min-label">Acrylic finish</label>
                 <select id="selectAcrylicFinish" class="min-select">
                   <option value="mirror_gold" selected>Mirror gold</option>
@@ -1116,21 +1107,13 @@ include '../includes/header.php';
                 </select>
               </div>
 
-              <!-- Row 4: Standoff Finish + Plaque Style -->
-              <div class="col-sm-6">
+              <!-- Row 4: Standoff Finish (Full Width) -->
+              <div class="col-12">
                 <label for="selectStandoffFinish" class="min-label">Standoff finish</label>
                 <select id="selectStandoffFinish" class="min-select">
-                  <option value="silver" selected>Silver</option>
-                  <option value="black">Black</option>
+                  <option value="black" selected>Black</option>
+                  <option value="silver">Silver</option>
                   <option value="gold">Gold</option>
-                </select>
-              </div>
-
-              <div class="col-sm-6">
-                <label for="selectPlaqueType" class="min-label">Plaque type</label>
-                <select id="selectPlaqueType" class="min-select">
-                  <option value="house" selected>House number</option>
-                  <option value="business">Business / Office</option>
                 </select>
               </div>
 
@@ -1143,7 +1126,7 @@ include '../includes/header.php';
                 </select>
               </div>
 
-              <!-- Row 5: Optional Engraving -->
+              <!-- Row 5: Optional Engraving (Full Width) -->
               <div class="col-12" id="engravingSelectorGroup">
                 <label for="selectEngravingMode" class="min-label">Optional engraving</label>
                 <select id="selectEngravingMode" class="min-select">
@@ -1152,10 +1135,11 @@ include '../includes/header.php';
                 </select>
               </div>
 
+              <!-- Row 6: Street name or number (Full Width) -->
               <div class="col-12" id="subtitleInputGroup">
                 <label for="subtitleTextInput" class="min-label">Street name or number</label>
                 <input type="text" id="subtitleTextInput" class="min-control"
-                       value="QUEEN ST" maxlength="32" placeholder="Enter your engraving">
+                       value="" maxlength="32" placeholder="Enter your engraving">
               </div>
 
               <div id="subtitle-vertical-hint" class="col-12 d-none">
@@ -1164,21 +1148,15 @@ include '../includes/header.php';
                 </div>
               </div>
 
-              <!-- Row 6: Delivery Method + Payment Method -->
-              <div class="col-sm-6">
+              <!-- Row 7: Delivery Method (Full Width) -->
+              <div class="col-12">
                 <label for="selectDeliveryMethod" class="min-label">Delivery method</label>
                 <select id="selectDeliveryMethod" class="min-select">
-                  <option value="pickup" selected>Pick up in store (Free &middot; Charlottetown)</option>
+                  <option value="" disabled selected>Choose shipping or pickup</option>
+                  <option value="pickup">Pick up in store (Free &middot; Charlottetown)</option>
                   <option value="shipping">Direct shipping</option>
                 </select>
-              </div>
-
-              <div class="col-sm-6">
-                <label for="selectPaymentMethod" class="min-label">Payment method</label>
-                <select id="selectPaymentMethod" class="min-select">
-                  <option value="helcim" selected>Card &middot; HelcimPay</option>
-                  <option value="interac">Interac e-Transfer</option>
-                </select>
+                <input type="hidden" id="selectPaymentMethod" value="helcim">
               </div>
 
               <!-- Collapsible Shipping Destination Panel -->
@@ -1231,33 +1209,22 @@ include '../includes/header.php';
                 </div>
               </div>
 
-              <!-- Row 7: Customer Details -->
+              <!-- Row 8: Email Address (Full Width) -->
               <div class="col-12">
                 <label for="customerEmail" class="min-label">Email address (required)</label>
-                <input type="email" id="customerEmail" class="min-control" placeholder="you@example.com" required>
+                <input type="email" id="customerEmail" class="min-control" placeholder="" required>
+                <input type="hidden" id="customerName" value="">
+                <input type="hidden" id="customerPhone" value="">
               </div>
 
-              <div class="col-sm-7">
-                <label for="customerName" class="min-label">Full name (required)</label>
-                <input type="text" id="customerName" class="min-control" placeholder="Jane Doe" required>
-              </div>
-
-              <div class="col-sm-5">
-                <label for="customerPhone" class="min-label">Phone</label>
-                <input type="tel" id="customerPhone" class="min-control" placeholder="902-555-0199">
-              </div>
-
-              <!-- Primary Minimalist Order CTA Button -->
-              <div class="col-12 pt-1">
+              <!-- Row 9: Primary Minimalist Order CTA Button -->
+              <div class="col-12 pt-2">
                 <button type="button" id="btnSubmitOrder" class="btn-order-minimal">
                   <span class="d-inline-flex align-items-center gap-2">
                     <span class="spinner-border spinner-border-sm d-none" id="spinnerSubmitOrder"></span>
                     <span id="btnSubmitLabel">Order now</span>
                   </span>
-                  <span class="d-inline-flex align-items-center gap-2">
-                    <span id="btn-submit-total" class="small fw-bold opacity-75">$69.00 CAD</span>
-                    <i class="bi bi-arrow-right"></i>
-                  </span>
+                  <i class="bi bi-arrow-right fs-6"></i>
                 </button>
               </div>
 
@@ -1289,25 +1256,25 @@ include '../includes/header.php';
 
   // ─── Reactive Configurator State ───────────────────────────────────────
   const state = {
-    delivery_method: 'pickup',
+    delivery_method: '',
     payment_method: 'helcim',
     environment: 'studio',
     plaque_type: 'house',
     construction_style: 'raised_acrylic',
     font_style: 'athletic_block',
-    primary_text: '428',
-    subtitle_text: 'QUEEN ST',
+    primary_text: '98',
+    subtitle_text: '',
     acm_finish: 'matte_black',
     acrylic_finish: 'mirror_gold',
     sintra_color: 'black',
-    standoff_finish: 'silver',
-    size: 'medium',
+    standoff_finish: 'black',
+    size: 'small',
     exploded: false,
-    base_price_cad: 60.00,
+    base_price_cad: 55.00,
     cnc_surcharge_cad: 0.00,
-    subtotal_cad: 60.00,
-    hst_cad: 9.00,
-    total_cad: 69.00
+    subtotal_cad: 55.00,
+    hst_cad: 8.25,
+    total_cad: 63.25
   };
 
   let activeHelcimOrder = null;
@@ -3829,28 +3796,32 @@ include '../includes/header.php';
   }
 
   function getCustomerPayload(paymentMethod) {
-    const name = document.getElementById('customerName').value.trim();
-    const email = document.getElementById('customerEmail').value.trim();
-    const phone = document.getElementById('customerPhone').value.trim();
-    const primary = document.getElementById('primaryTextInput').value.trim();
+    const email = (document.getElementById('customerEmail')?.value || '').trim();
+    const name = (document.getElementById('customerName')?.value || '').trim() || (email ? email.split('@')[0] : 'Customer');
+    const phone = (document.getElementById('customerPhone')?.value || '').trim();
+    const primary = (document.getElementById('primaryTextInput')?.value || '').trim();
     const activeSizeSpec = CATALOG.sizes[state.size] || CATALOG.sizes.medium;
     const isVerticalSize = Boolean(activeSizeSpec.isVertical || state.size === 'vertical');
     const engravingDisabled = document.getElementById('selectEngravingMode')?.value === 'none';
-    const subtitle = (isVerticalSize || engravingDisabled) ? '' : document.getElementById('subtitleTextInput').value.trim();
+    const subtitle = (isVerticalSize || engravingDisabled) ? '' : (document.getElementById('subtitleTextInput')?.value || '').trim();
 
     if (!primary) {
-      showAlert('warning', '<i class="bi bi-exclamation-triangle-fill me-1"></i> Please enter the primary 3D text for your plaque.');
+      showAlert('warning', '<i class="bi bi-exclamation-triangle-fill me-1"></i> Please enter the house number or primary text for your plaque.');
       document.getElementById('primaryTextInput')?.focus();
       return null;
     }
-    if (!name || !email) {
-      showAlert('warning', '<i class="bi bi-exclamation-triangle-fill me-1"></i> Please enter your Full Name and Email Address.');
-      if (!email) document.getElementById('customerEmail')?.focus();
-      else document.getElementById('customerName')?.focus();
+    if (!email) {
+      showAlert('warning', '<i class="bi bi-exclamation-triangle-fill me-1"></i> Please enter your email address.');
+      document.getElementById('customerEmail')?.focus();
       return null;
     }
 
-    const deliveryMethod = state.delivery_method || 'pickup';
+    const deliveryMethod = document.getElementById('selectDeliveryMethod')?.value || state.delivery_method || 'pickup';
+    if (!deliveryMethod || deliveryMethod === '') {
+      showAlert('warning', '<i class="bi bi-exclamation-triangle-fill me-1"></i> Please choose shipping or pickup.');
+      document.getElementById('selectDeliveryMethod')?.focus();
+      return null;
+    }
     const shipAddr1 = (document.getElementById('shippingAddress1')?.value || '').trim();
     const shipAddr2 = (document.getElementById('shippingAddress2')?.value || '').trim();
     const shipCity = (document.getElementById('shippingCity')?.value || '').trim();
