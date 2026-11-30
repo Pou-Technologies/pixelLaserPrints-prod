@@ -745,6 +745,123 @@ include '../includes/header.php';
     color: #ffffff;
   }
 
+  /* ─── Minimalist Single-View Configurator Card (Inspired by Minimal Studio Spec) ─── */
+  .design-panel-card.minimal-card {
+    background: #171513;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 26px 24px;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58);
+    backdrop-filter: none;
+  }
+
+  .min-card-title {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+
+  .min-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #e7e5e4;
+    margin-bottom: 6px;
+  }
+
+  .min-helper {
+    font-size: 0.72rem;
+    color: #8c8882;
+    margin-top: 5px;
+    line-height: 1.35;
+  }
+
+  .min-control,
+  .min-select {
+    width: 100%;
+    background-color: #1c1916 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 8px !important;
+    color: #f5f5f4 !important;
+    font-size: 0.87rem !important;
+    font-weight: 500;
+    padding: 10px 12px !important;
+    line-height: 1.35;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  }
+
+  .min-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 34px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23a8a29e' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+    cursor: pointer;
+  }
+
+  .min-select option {
+    background-color: #1c1916;
+    color: #f5f5f4;
+  }
+
+  .min-control::placeholder {
+    color: #6b6661 !important;
+  }
+
+  .min-control:hover,
+  .min-select:hover {
+    border-color: rgba(255, 255, 255, 0.28) !important;
+  }
+
+  .min-control:focus,
+  .min-select:focus {
+    outline: none !important;
+    background-color: #211d19 !important;
+    border-color: #f5b800 !important;
+    box-shadow: 0 0 0 3px rgba(245, 184, 0, 0.16) !important;
+  }
+
+  .min-shipping-box {
+    background: #12100e;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 8px;
+  }
+
+  .btn-order-minimal {
+    width: 100%;
+    background: #f5b800;
+    color: #111111;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-weight: 700;
+    font-size: 0.94rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 8px 22px rgba(245, 184, 0, 0.22);
+    cursor: pointer;
+  }
+
+  .btn-order-minimal:hover:not(:disabled) {
+    background: #ffc414;
+    color: #090909;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(245, 184, 0, 0.32);
+  }
+
+  .btn-order-minimal:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
   .btn-helcim-pay {
     background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
     color: #ffffff;
@@ -932,600 +1049,223 @@ include '../includes/header.php';
         </div>
       </div>
 
-      <!-- RIGHT COLUMN: 4-Step Interactive Studio Panel -->
+      <!-- RIGHT COLUMN: Minimalist Single-View Configurator Form -->
       <div class="col-lg-5">
-        <div class="design-panel-card">
-          <!-- Sticky 4-Step Navigation Bar -->
-          <div class="studio-stepper" role="tablist" aria-label="Configuration Steps">
-            <button type="button" class="studio-step-tab active" data-step="1" role="tab" aria-selected="true">
-              <span class="step-num">1</span>
-              <span>Design</span>
-            </button>
-            <button type="button" class="studio-step-tab" data-step="2" role="tab" aria-selected="false">
-              <span class="step-num">2</span>
-              <span>Materials</span>
-            </button>
-            <button type="button" class="studio-step-tab" data-step="3" role="tab" aria-selected="false">
-              <span class="step-num">3</span>
-              <span>Size</span>
-            </button>
-            <button type="button" class="studio-step-tab" data-step="4" role="tab" aria-selected="false">
-              <span class="step-num">4</span>
-              <span>Order</span>
-            </button>
-          </div>
+        <div class="design-panel-card minimal-card">
+          <h2 class="min-card-title">Design your plaque</h2>
 
-          <!-- Global Validation / Status Alert (Always visible across step switches) -->
-          <div class="studio-alert-slot">
-            <div id="checkoutAlertBox" class="alert d-none py-2 small rounded-3"></div>
-          </div>
+          <!-- Validation / Status Alert -->
+          <div id="checkoutAlertBox" class="alert d-none py-2 small rounded-3 mb-3"></div>
 
           <form id="plaqueConfigForm" onsubmit="return false;">
-            <div class="studio-step-body">
+            <div class="row g-3">
 
-              <!-- ══ STEP 1: DESIGN & TYPOGRAPHY ══════════════════════════════ -->
-              <div class="studio-step-pane" data-step-pane="1">
-                <!-- Plaque Style (Compact Segmented Pill) -->
-                <div class="mb-3">
-                  <div class="config-section-label">
-                    <span>Plaque Style</span>
-                    <span class="text-info">Laser-Cut Multi-Layer</span>
-                  </div>
-                  <div class="type-segmented-pill">
-                    <div class="choice-tile active" data-type="house" id="tile-type-house">
-                      <div class="d-flex align-items-center justify-content-between mb-1">
-                        <span class="fw-bold small d-flex align-items-center gap-2">
-                          <i class="bi bi-house-door-fill text-info"></i> House Number
-                        </span>
-                        <span class="badge bg-info bg-opacity-10 text-info" style="font-size: 0.65rem;">Residential</span>
-                      </div>
-                      <div class="text-secondary" style="font-size: 0.71rem;">Civic number + street name</div>
-                    </div>
+              <!-- Row 1: Primary Text + Plaque Size -->
+              <div class="col-sm-6">
+                <label for="primaryTextInput" class="min-label" id="primaryTextLabel">House number</label>
+                <input type="text" id="primaryTextInput" class="min-control"
+                       value="428" maxlength="24" placeholder="e.g. 428" required>
+                <div class="min-helper" id="primaryTextHelper">Enter 2 to 4 digits (up to 24 chars).</div>
+              </div>
 
-                    <div class="choice-tile" data-type="business" id="tile-type-business">
-                      <div class="d-flex align-items-center justify-content-between mb-1">
-                        <span class="fw-bold small d-flex align-items-center gap-2">
-                          <i class="bi bi-building-fill text-info"></i> Business / Office
-                        </span>
-                        <span class="badge bg-primary bg-opacity-25 text-light" style="font-size: 0.65rem;">Commercial</span>
-                      </div>
-                      <div class="text-secondary" style="font-size: 0.71rem;">Company title + suite / city</div>
-                    </div>
-                  </div>
-                </div>
+              <div class="col-sm-6">
+                <label for="selectSize" class="min-label">Plaque size</label>
+                <select id="selectSize" class="min-select">
+                  <option value="small">Small &middot; 10&quot; &times; 13&quot; ($55)</option>
+                  <option value="medium" selected>Medium &middot; 10&quot; &times; 15&quot; ($60)</option>
+                  <option value="large">Large &middot; 10&quot; &times; 17&quot; ($70)</option>
+                  <option value="extra_large">Extra Large &middot; 10&quot; &times; 23.5&quot; ($80)</option>
+                  <option value="vertical">Vertical Column &middot; 5&quot; &times; 17&quot; ($55)</option>
+                </select>
+              </div>
 
-                <!-- Construction Style -->
-                <div class="mb-3">
-                  <div class="config-section-label">
-                    <span>Construction Style</span>
-                    <span class="text-secondary">Fabrication Method</span>
-                  </div>
-                  <div class="construction-grid">
-                    <div class="choice-tile active" data-construction-style="raised_acrylic">
-                      <div class="d-flex align-items-center justify-content-between mb-1 gap-1">
-                        <i class="bi bi-box-fill text-info"></i>
-                        <span class="badge bg-secondary bg-opacity-25 text-light" style="font-size: 0.65rem;">Base Price</span>
-                      </div>
-                      <div class="fw-bold small">Raised 3D Acrylic</div>
-                      <div class="text-secondary" style="font-size: 0.7rem;">Solid ACM plate + surface 3D digits</div>
-                    </div>
+              <!-- Row 2: Number Style + Font Style -->
+              <div class="col-sm-6">
+                <label for="selectConstructionStyle" class="min-label">Number style</label>
+                <select id="selectConstructionStyle" class="min-select">
+                  <option value="raised_acrylic" selected>Raised acrylic</option>
+                  <option value="cnc_cut_acm">CNC cut ACM (+$10 CAD)</option>
+                </select>
+              </div>
 
-                    <div class="choice-tile" data-construction-style="cnc_cut_acm">
-                      <div class="d-flex align-items-center justify-content-between mb-1 gap-1">
-                        <i class="bi bi-layers-fill text-warning"></i>
-                        <span class="badge bg-warning bg-opacity-25 text-warning" id="cnc-surcharge-badge" style="font-size: 0.65rem;">+$10 CAD</span>
-                      </div>
-                      <div class="fw-bold small">CNC Cut ACM + Inlaid</div>
-                      <div class="text-secondary" style="font-size: 0.7rem;">6mm Sintra backer + CNC cutouts</div>
-                    </div>
-                  </div>
-                </div>
+              <div class="col-sm-6">
+                <label for="selectFontStyle" class="min-label">Font style</label>
+                <select id="selectFontStyle" class="min-select">
+                  <option value="athletic_block" selected>Athletic Block</option>
+                  <option value="modern_sans">Modern Sans</option>
+                </select>
+              </div>
 
-                <!-- Custom 3D Lettering -->
-                <div class="mb-3">
-                  <div class="config-section-label">
-                    <span>3D Raised Lettering</span>
-                    <span id="char-counter" class="text-secondary">3 / 24</span>
-                  </div>
-                  <div class="mb-2">
-                    <label for="primaryTextInput" class="form-label small text-light mb-1">Primary 3D Text <span class="text-danger">*</span></label>
-                    <input type="text" id="primaryTextInput" class="form-control config-input fw-bold"
-                           value="428" maxlength="24" placeholder="e.g. 428 or POU TECH" required>
-                  </div>
-                  <div id="subtitleInputGroup">
-                    <label for="subtitleTextInput" class="form-label small text-light mb-1">Subtitle / Street / Suite <span class="text-secondary fw-normal">(Optional)</span></label>
-                    <input type="text" id="subtitleTextInput" class="form-control config-input"
-                           value="QUEEN ST" maxlength="32" placeholder="e.g. QUEEN ST or CHARLOTTETOWN">
-                    <div id="subtitle-vertical-hint" class="small text-info mt-1 d-none" style="font-size: 0.72rem;">
-                      <i class="bi bi-info-circle-fill me-1"></i> Vertical Column uses the entire vertical length for civic numbers (subtitle omitted).
-                    </div>
-                  </div>
-                </div>
+              <!-- Row 3: ACM Finish + Acrylic Finish -->
+              <div class="col-sm-6">
+                <label for="selectAcmFinish" class="min-label">ACM finish</label>
+                <select id="selectAcmFinish" class="min-select">
+                  <option value="matte_black" selected>Matte black</option>
+                  <option value="brushed_silver">Brushed silver</option>
+                  <option value="white">White</option>
+                </select>
+              </div>
 
-                <!-- Typography / Font Style -->
-                <div>
-                  <div class="config-section-label">
-                    <span>Typography / Font Style</span>
-                    <span class="text-secondary">Laser / CNC Font</span>
-                  </div>
-                  <div class="font-grid">
-                    <div class="choice-tile font-tile-compact active" data-font-style="athletic_block">
-                      <div class="font-preview-sample" style="font-family: 'Chakra Petch', sans-serif; font-weight: 700;">428</div>
-                      <div>
-                        <div class="fw-bold small">Athletic Block</div>
-                        <div class="text-secondary" style="font-size: 0.69rem;">45&deg; octagonal block</div>
-                      </div>
-                    </div>
+              <div class="col-sm-6">
+                <label for="selectAcrylicFinish" class="min-label">Acrylic finish</label>
+                <select id="selectAcrylicFinish" class="min-select">
+                  <option value="mirror_gold" selected>Mirror gold</option>
+                  <option value="mirror_silver">Mirror silver</option>
+                  <option value="matte_white">Matte white</option>
+                  <option value="matte_black">Matte black</option>
+                </select>
+              </div>
 
-                    <div class="choice-tile font-tile-compact" data-font-style="modern_sans">
-                      <div class="font-preview-sample" style="font-family: 'Montserrat', sans-serif; font-weight: 700;">428</div>
-                      <div>
-                        <div class="fw-bold small">Modern Sans</div>
-                        <div class="text-secondary" style="font-size: 0.69rem;">Bold architectural</div>
-                      </div>
-                    </div>
-                  </div>
+              <!-- Row 4: Standoff Finish + Plaque Style -->
+              <div class="col-sm-6">
+                <label for="selectStandoffFinish" class="min-label">Standoff finish</label>
+                <select id="selectStandoffFinish" class="min-select">
+                  <option value="silver" selected>Silver</option>
+                  <option value="black">Black</option>
+                  <option value="gold">Gold</option>
+                </select>
+              </div>
+
+              <div class="col-sm-6">
+                <label for="selectPlaqueType" class="min-label">Plaque type</label>
+                <select id="selectPlaqueType" class="min-select">
+                  <option value="house" selected>House number</option>
+                  <option value="business">Business / Office</option>
+                </select>
+              </div>
+
+              <!-- Conditional Sintra Backing Color (Only when CNC Cut ACM is selected) -->
+              <div class="col-12 d-none" id="sintraSelectorWrap">
+                <label for="selectSintraColor" class="min-label">Sintra backing (6mm PVC)</label>
+                <select id="selectSintraColor" class="min-select">
+                  <option value="black" selected>Black Sintra</option>
+                  <option value="white">White Sintra</option>
+                </select>
+              </div>
+
+              <!-- Row 5: Optional Engraving -->
+              <div class="col-12" id="engravingSelectorGroup">
+                <label for="selectEngravingMode" class="min-label">Optional engraving</label>
+                <select id="selectEngravingMode" class="min-select">
+                  <option value="text" selected>Street name or number</option>
+                  <option value="none">No secondary engraving</option>
+                </select>
+              </div>
+
+              <div class="col-12" id="subtitleInputGroup">
+                <label for="subtitleTextInput" class="min-label">Street name or number</label>
+                <input type="text" id="subtitleTextInput" class="min-control"
+                       value="QUEEN ST" maxlength="32" placeholder="Enter your engraving">
+              </div>
+
+              <div id="subtitle-vertical-hint" class="col-12 d-none">
+                <div class="min-helper mt-0">
+                  <i class="bi bi-info-circle me-1"></i> Vertical Column uses full plaque height for primary digits.
                 </div>
               </div>
 
-              <!-- ══ STEP 2: MATERIALS & HARDWARE ═════════════════════════════ -->
-              <div class="studio-step-pane d-none" data-step-pane="2">
-                <div class="materials-live-bar">
-                  <i class="bi bi-palette-fill text-info"></i>
-                  <span class="text-secondary">Active Stack:</span>
-                  <strong class="text-light text-truncate" id="materials-live-pill">Matte Black ACM &bull; Mirror Gold &bull; Silver Standoffs</strong>
-                </div>
-
-                <!-- Front Plate Finish — ACM -->
-                <div class="mb-3">
-                  <div class="config-section-label">
-                    <span>Front Plate &mdash; ACM</span>
-                    <span class="text-secondary">Architectural Panel</span>
-                  </div>
-                  <div class="acm-grid">
-                    <div class="choice-tile swatch-tile-compact active" data-acm-finish="matte_black">
-                      <span class="swatch-single" style="background: #18181b;"></span>
-                      <div class="min-w-0">
-                        <div class="fw-bold small text-truncate">Matte Black</div>
-                        <div class="text-secondary text-truncate" style="font-size: 0.69rem;">Deep matte</div>
-                      </div>
-                    </div>
-
-                    <div class="choice-tile swatch-tile-compact" data-acm-finish="brushed_silver">
-                      <span class="swatch-single" style="background: linear-gradient(135deg, #e4e4e7 0%, #a1a1aa 50%, #e4e4e7 100%);"></span>
-                      <div class="min-w-0">
-                        <div class="fw-bold small text-truncate">Brushed Silver</div>
-                        <div class="text-secondary text-truncate" style="font-size: 0.69rem;">Aluminum</div>
-                      </div>
-                    </div>
-
-                    <div class="choice-tile swatch-tile-compact" data-acm-finish="white">
-                      <span class="swatch-single" style="background: #f8fafc;"></span>
-                      <div class="min-w-0">
-                        <div class="fw-bold small text-truncate">White</div>
-                        <div class="text-secondary text-truncate" style="font-size: 0.69rem;">Satin white</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 3D Digits & Text Finish — Laser Acrylic -->
-                <div class="mb-3">
-                  <div class="config-section-label">
-                    <span>3D Digits &amp; Text &mdash; Acrylic</span>
-                    <span class="text-secondary">3mm/6mm Laser Acrylic</span>
-                  </div>
-                  <div class="acrylic-grid">
-                    <div class="choice-tile swatch-tile-compact active" data-acrylic-finish="mirror_gold">
-                      <span class="swatch-single" style="background: linear-gradient(135deg, #fef08a 0%, #eab308 45%, #a16207 75%, #fde047 100%);"></span>
-                      <div class="min-w-0">
-                        <div class="fw-bold small">Mirror Gold</div>
-                        <div class="text-secondary" style="font-size: 0.69rem;">High-gloss mirror</div>
-                      </div>
-                    </div>
-
-                    <div class="choice-tile swatch-tile-compact" data-acrylic-finish="mirror_silver">
-                      <span class="swatch-single" style="background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 45%, #64748b 70%, #f8fafc 100%);"></span>
-                      <div class="min-w-0">
-                        <div class="fw-bold small">Mirror Silver</div>
-                        <div class="text-secondary" style="font-size: 0.69rem;">Chrome mirror</div>
-                      </div>
-                    </div>
-
-                    <div class="choice-tile swatch-tile-compact" data-acrylic-finish="matte_white">
-                      <span class="swatch-single" style="background: #ffffff;"></span>
-                      <div class="min-w-0">
-                        <div class="fw-bold small">Matte White</div>
-                        <div class="text-secondary" style="font-size: 0.69rem;">Crisp satin matte</div>
-                      </div>
-                    </div>
-
-                    <div class="choice-tile swatch-tile-compact" data-acrylic-finish="matte_black">
-                      <span class="swatch-single" style="background: #111111;"></span>
-                      <div class="min-w-0">
-                        <div class="fw-bold small">Matte Black</div>
-                        <div class="text-secondary" style="font-size: 0.69rem;">Deep matte black</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Sintra Backing Color — 6mm PVC -->
-                <div class="mb-3 sintra-selector-muted" id="sintraSelectorWrap">
-                  <div class="config-section-label">
-                    <span>Sintra Backing &mdash; 6mm PVC</span>
-                    <span class="text-secondary" id="sintra-mode-hint">Selecting enables CNC Cut ACM</span>
-                  </div>
-                  <div class="sintra-grid">
-                    <div class="choice-tile swatch-tile-compact active" data-sintra-color="black">
-                      <span class="swatch-single" style="background: #121215;"></span>
-                      <div class="min-w-0">
-                        <div class="fw-bold small">Black Sintra</div>
-                        <div class="text-secondary" style="font-size: 0.69rem;">6mm matte black PVC</div>
-                      </div>
-                    </div>
-
-                    <div class="choice-tile swatch-tile-compact" data-sintra-color="white">
-                      <span class="swatch-single" style="background: #f4f4f5;"></span>
-                      <div class="min-w-0">
-                        <div class="fw-bold small">White Sintra</div>
-                        <div class="text-secondary" style="font-size: 0.69rem;">6mm matte white PVC</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Standoff Hardware Finish -->
-                <div>
-                  <div class="config-section-label">
-                    <span>Standoff Hardware Finish</span>
-                    <span class="text-secondary">2 Lateral Mounts</span>
-                  </div>
-                  <div class="standoff-grid">
-                    <div class="choice-tile swatch-tile-compact" data-standoff-finish="black">
-                      <span class="swatch-single" style="background: #18181b;"></span>
-                      <div class="min-w-0">
-                        <div class="fw-bold small">Black</div>
-                        <div class="text-secondary" style="font-size: 0.68rem;">Anodized</div>
-                      </div>
-                    </div>
-
-                    <div class="choice-tile swatch-tile-compact" data-standoff-finish="gold">
-                      <span class="swatch-single" style="background: linear-gradient(135deg, #fef08a 0%, #d4af37 50%, #92400e 100%);"></span>
-                      <div class="min-w-0">
-                        <div class="fw-bold small">Gold</div>
-                        <div class="text-secondary" style="font-size: 0.68rem;">Brushed</div>
-                      </div>
-                    </div>
-
-                    <div class="choice-tile swatch-tile-compact active" data-standoff-finish="silver">
-                      <span class="swatch-single" style="background: linear-gradient(135deg, #f8fafc 0%, #a1a1aa 55%, #e4e4e7 100%);"></span>
-                      <div class="min-w-0">
-                        <div class="fw-bold small">Silver</div>
-                        <div class="text-secondary" style="font-size: 0.68rem;">Stainless</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+              <!-- Row 6: Delivery Method + Payment Method -->
+              <div class="col-sm-6">
+                <label for="selectDeliveryMethod" class="min-label">Delivery method</label>
+                <select id="selectDeliveryMethod" class="min-select">
+                  <option value="pickup" selected>Pick up in store (Free &middot; Charlottetown)</option>
+                  <option value="shipping">Direct shipping</option>
+                </select>
               </div>
 
-              <!-- ══ STEP 3: SIZE & DIMENSIONS ════════════════════════════════ -->
-              <div class="studio-step-pane d-none" data-step-pane="3">
-                <div class="config-section-label">
-                  <span>Select Plaque Dimensions (CAD)</span>
-                  <span class="text-secondary">+15% PEI HST at checkout</span>
-                </div>
-
-                <div class="size-grid-studio">
-                  <div class="choice-tile text-center" data-size="small" data-price="55">
-                    <div class="size-ratio-wrap">
-                      <div class="size-ratio-box" style="width: 28px; height: 21px;"></div>
-                    </div>
-                    <div class="fw-bold small">Small</div>
-                    <div class="text-secondary" style="font-size: 0.72rem;">10" &times; 13" (25 &times; 33 cm)</div>
-                    <div class="fw-bold text-info mt-1 size-tile-price">$55 CAD</div>
-                  </div>
-
-                  <div class="choice-tile text-center active" data-size="medium" data-price="60">
-                    <div class="size-ratio-wrap">
-                      <div class="size-ratio-box" style="width: 33px; height: 22px;"></div>
-                    </div>
-                    <div class="fw-bold small">Medium</div>
-                    <div class="text-secondary" style="font-size: 0.72rem;">10" &times; 15" (25 &times; 38 cm)</div>
-                    <div class="fw-bold text-info mt-1 size-tile-price">$60 CAD</div>
-                  </div>
-
-                  <div class="choice-tile text-center" data-size="large" data-price="70">
-                    <div class="size-ratio-wrap">
-                      <div class="size-ratio-box" style="width: 38px; height: 22px;"></div>
-                    </div>
-                    <div class="fw-bold small">Large</div>
-                    <div class="text-secondary" style="font-size: 0.72rem;">10" &times; 17" (25 &times; 43 cm)</div>
-                    <div class="fw-bold text-info mt-1 size-tile-price">$70 CAD</div>
-                  </div>
-
-                  <div class="choice-tile text-center" data-size="extra_large" data-price="80">
-                    <div class="size-ratio-wrap">
-                      <div class="size-ratio-box" style="width: 48px; height: 20px;"></div>
-                    </div>
-                    <div class="fw-bold small">Extra Large</div>
-                    <div class="text-secondary" style="font-size: 0.72rem;">10" &times; 23.5" (25 &times; 60 cm)</div>
-                    <div class="fw-bold text-info mt-1 size-tile-price">$80 CAD</div>
-                  </div>
-
-                  <div class="choice-tile" data-size="vertical" data-price="55">
-                    <div class="d-flex align-items-center gap-3">
-                      <div class="size-ratio-wrap">
-                        <div class="size-ratio-box" style="width: 11px; height: 34px;"></div>
-                      </div>
-                      <div>
-                        <div class="d-flex align-items-center gap-1">
-                          <span class="fw-bold small">Vertical Column</span>
-                          <i class="bi bi-arrows-vertical text-info" style="font-size: 0.75rem;"></i>
-                        </div>
-                        <div class="text-secondary" style="font-size: 0.72rem;">5" &times; 17" (13 &times; 43 cm) &bull; Slim pillars &amp; trim</div>
-                      </div>
-                    </div>
-                    <div class="fw-bold text-info size-tile-price">$55 CAD</div>
-                  </div>
-                </div>
-
-                <!-- Included Architectural Spec Badges -->
-                <div class="craft-highlights-grid">
-                  <div class="craft-highlight-pill">
-                    <i class="bi bi-cloud-sun-fill text-info"></i>
-                    <span>Weatherproof exterior grade</span>
-                  </div>
-                  <div class="craft-highlight-pill">
-                    <i class="bi bi-nut-fill text-info"></i>
-                    <span>2 lateral standoffs included</span>
-                  </div>
-                  <div class="craft-highlight-pill">
-                    <i class="bi bi-stars text-info"></i>
-                    <span>Precision CNC &amp; laser cut</span>
-                  </div>
-                  <div class="craft-highlight-pill">
-                    <i class="bi bi-geo-alt-fill text-danger"></i>
-                    <span>Crafted in Charlottetown, PEI</span>
-                  </div>
-                </div>
+              <div class="col-sm-6">
+                <label for="selectPaymentMethod" class="min-label">Payment method</label>
+                <select id="selectPaymentMethod" class="min-select">
+                  <option value="helcim" selected>Card &middot; HelcimPay</option>
+                  <option value="interac">Interac e-Transfer</option>
+                </select>
               </div>
 
-              <!-- ══ STEP 4: CUSTOMER, FULFILLMENT & CHECKOUT ═════════════════ -->
-              <div class="studio-step-pane d-none" data-step-pane="4">
-                <!-- Customer Information -->
-                <div class="mb-3">
-                  <div class="config-section-label">
-                    <span>Customer Details</span>
-                    <span class="text-danger">* Required</span>
-                  </div>
-                  <div class="mb-2">
-                    <label for="customerName" class="form-label small text-light mb-1">Full Name <span class="text-danger">*</span></label>
-                    <input type="text" id="customerName" class="form-control config-input" placeholder="Jane Doe" required>
-                  </div>
-                  <div class="row g-2 mb-3">
-                    <div class="col-sm-7">
-                      <label for="customerEmail" class="form-label small text-light mb-1">Email Address <span class="text-danger">*</span></label>
-                      <input type="email" id="customerEmail" class="form-control config-input" placeholder="jane@example.com" required>
+              <!-- Collapsible Shipping Destination Panel -->
+              <div id="shippingFieldsContainer" class="col-12 d-none">
+                <div class="min-shipping-box">
+                  <div class="row g-2">
+                    <div class="col-12">
+                      <label for="shippingAddress1" class="min-label">Street address *</label>
+                      <input type="text" id="shippingAddress1" class="min-control" placeholder="e.g. 428 Queen St">
+                    </div>
+                    <div class="col-12">
+                      <label for="shippingAddress2" class="min-label">Apt / Suite (Optional)</label>
+                      <input type="text" id="shippingAddress2" class="min-control" placeholder="e.g. Suite 200">
+                    </div>
+                    <div class="col-sm-6">
+                      <label for="shippingCity" class="min-label">City *</label>
+                      <input type="text" id="shippingCity" class="min-control" placeholder="Charlottetown">
+                    </div>
+                    <div class="col-sm-3 col-6">
+                      <label for="shippingProvince" class="min-label">Province *</label>
+                      <select id="shippingProvince" class="min-select">
+                        <option value="PE" selected>PE</option>
+                        <option value="NS">NS</option>
+                        <option value="NB">NB</option>
+                        <option value="ON">ON</option>
+                        <option value="QC">QC</option>
+                        <option value="BC">BC</option>
+                        <option value="AB">AB</option>
+                        <option value="SK">SK</option>
+                        <option value="MB">MB</option>
+                        <option value="NL">NL</option>
+                        <option value="YT">YT</option>
+                        <option value="NT">NT</option>
+                        <option value="NU">NU</option>
+                      </select>
+                    </div>
+                    <div class="col-sm-3 col-6">
+                      <label for="shippingPostal" class="min-label">Postal *</label>
+                      <input type="text" id="shippingPostal" class="min-control" placeholder="C1A 2Z1">
                     </div>
                     <div class="col-sm-5">
-                      <label for="customerPhone" class="form-label small text-light mb-1">Phone</label>
-                      <input type="tel" id="customerPhone" class="form-control config-input" placeholder="902-555-0199">
+                      <label for="shippingCountry" class="min-label">Country</label>
+                      <input type="text" id="shippingCountry" class="min-control" value="Canada" readonly>
                     </div>
-                  </div>
-
-                  <!-- Fulfillment Method: Store Pickup vs Shipping -->
-                  <div class="pt-2 border-top border-secondary border-opacity-25">
-                    <label class="form-label small text-light fw-bold mb-2 d-flex justify-content-between align-items-center">
-                      <span>Fulfillment / Delivery Method</span>
-                      <span class="text-info small fw-normal"><i class="bi bi-geo-alt me-1"></i> Charlottetown, PEI</span>
-                    </label>
-
-                    <div class="delivery-toggle-grid mb-2">
-                      <div class="choice-tile active" data-delivery="pickup" id="tile-delivery-pickup">
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                          <span class="fw-bold small d-flex align-items-center gap-2">
-                            <i class="bi bi-shop-window text-info"></i> Pick Up in Store
-                          </span>
-                          <span class="badge bg-success bg-opacity-25 text-success" style="font-size: 0.65rem;">Free</span>
-                        </div>
-                        <div class="text-light opacity-75" style="font-size: 0.71rem; line-height: 1.35;">
-                          <strong>180 Belvedere Ave</strong>, Charlottetown, PEI, C1A 2Z1, Canada
-                        </div>
-                      </div>
-
-                      <div class="choice-tile" data-delivery="shipping" id="tile-delivery-shipping">
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                          <span class="fw-bold small d-flex align-items-center gap-2">
-                            <i class="bi bi-truck text-info"></i> Direct Shipping
-                          </span>
-                          <span class="badge bg-primary bg-opacity-25 text-info" style="font-size: 0.65rem;">To Address</span>
-                        </div>
-                        <div class="text-light opacity-75" style="font-size: 0.71rem; line-height: 1.35;">
-                          Delivered directly to your home or office address
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Collapsible Shipping Address Form -->
-                    <div id="shippingFieldsContainer" class="shipping-fields-panel d-none mt-2">
-                      <div class="p-3 rounded-3" style="background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(56, 189, 248, 0.25);">
-                        <div class="text-info small fw-bold mb-2 d-flex align-items-center" style="font-size: 0.75rem;">
-                          <i class="bi bi-pin-map-fill me-1"></i> Shipping Destination Address
-                        </div>
-                        <div class="mb-2">
-                          <label for="shippingAddress1" class="form-label small text-light mb-1">Street Address <span class="text-danger">*</span></label>
-                          <input type="text" id="shippingAddress1" class="form-control config-input" placeholder="e.g. 428 Queen St">
-                        </div>
-                        <div class="mb-2">
-                          <label for="shippingAddress2" class="form-label small text-light mb-1">Apt, Suite, Unit <span class="text-secondary fw-normal">(Optional)</span></label>
-                          <input type="text" id="shippingAddress2" class="form-control config-input" placeholder="e.g. Suite 200 or Apt 4B">
-                        </div>
-                        <div class="row g-2 mb-2">
-                          <div class="col-sm-6">
-                            <label for="shippingCity" class="form-label small text-light mb-1">City <span class="text-danger">*</span></label>
-                            <input type="text" id="shippingCity" class="form-control config-input" placeholder="e.g. Charlottetown">
-                          </div>
-                          <div class="col-sm-3 col-6">
-                            <label for="shippingProvince" class="form-label small text-light mb-1">Province <span class="text-danger">*</span></label>
-                            <select id="shippingProvince" class="form-select config-input">
-                              <option value="PE" selected>PE</option>
-                              <option value="NS">NS</option>
-                              <option value="NB">NB</option>
-                              <option value="ON">ON</option>
-                              <option value="QC">QC</option>
-                              <option value="BC">BC</option>
-                              <option value="AB">AB</option>
-                              <option value="SK">SK</option>
-                              <option value="MB">MB</option>
-                              <option value="NL">NL</option>
-                              <option value="YT">YT</option>
-                              <option value="NT">NT</option>
-                              <option value="NU">NU</option>
-                            </select>
-                          </div>
-                          <div class="col-sm-3 col-6">
-                            <label for="shippingPostal" class="form-label small text-light mb-1">Postal Code <span class="text-danger">*</span></label>
-                            <input type="text" id="shippingPostal" class="form-control config-input" placeholder="e.g. C1A 2Z1">
-                          </div>
-                        </div>
-                        <div class="row g-2">
-                          <div class="col-sm-5">
-                            <label for="shippingCountry" class="form-label small text-light mb-1">Country</label>
-                            <input type="text" id="shippingCountry" class="form-control config-input" value="Canada" readonly>
-                          </div>
-                          <div class="col-sm-7">
-                            <label for="shippingNotes" class="form-label small text-light mb-1">Delivery Notes <span class="text-secondary fw-normal">(Optional)</span></label>
-                            <input type="text" id="shippingNotes" class="form-control config-input" placeholder="e.g. Leave by side door">
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Payment Method Selector -->
-                  <div class="pt-2 border-top border-secondary border-opacity-25 mb-3">
-                    <label class="form-label small text-light fw-bold mb-2 d-flex justify-content-between align-items-center">
-                      <span>Payment Method</span>
-                      <span class="text-info small fw-normal"><i class="bi bi-shield-check me-1"></i> Secure Checkout</span>
-                    </label>
-
-                    <div class="payment-method-grid mb-1">
-                      <div class="choice-tile active" data-payment-method="helcim" id="tile-payment-helcim">
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                          <span class="fw-bold small d-flex align-items-center gap-2">
-                            <i class="bi bi-credit-card-2-front-fill text-info"></i> Credit / Debit Card
-                          </span>
-                          <span class="badge bg-success bg-opacity-25 text-success" style="font-size: 0.65rem;">Instant</span>
-                        </div>
-                        <div class="text-light opacity-75" style="font-size: 0.71rem; line-height: 1.35;">
-                          Visa, Mastercard &amp; Amex via secure HelcimPay
-                        </div>
-                      </div>
-
-                      <div class="choice-tile" data-payment-method="interac" id="tile-payment-interac">
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                          <span class="fw-bold small d-flex align-items-center gap-2">
-                            <i class="bi bi-bank2 text-warning"></i> Interac e-Transfer
-                          </span>
-                          <span class="badge bg-primary bg-opacity-25 text-info" style="font-size: 0.65rem;">Bank Transfer</span>
-                        </div>
-                        <div class="text-light opacity-75" style="font-size: 0.71rem; line-height: 1.35;">
-                          Pay via online Canadian banking e-Transfer
-                        </div>
-                      </div>
+                    <div class="col-sm-7">
+                      <label for="shippingNotes" class="min-label">Delivery notes</label>
+                      <input type="text" id="shippingNotes" class="min-control" placeholder="Optional instructions">
                     </div>
                   </div>
                 </div>
+              </div>
 
-                <!-- Pre-Checkout Order Review Summary -->
-                <div class="precheckout-summary-card" id="precheckoutSummary">
-                  <div class="d-flex justify-content-between align-items-center mb-2">
-                    <div class="text-info small text-uppercase fw-bold" style="font-size: 0.68rem; letter-spacing: 1px;">
-                      <i class="bi bi-receipt me-1"></i> Order Summary Preview
-                    </div>
-                    <button type="button" class="btn btn-link btn-sm p-0 text-info text-decoration-none" style="font-size: 0.72rem;" data-goto-step="1">
-                      <i class="bi bi-pencil-square me-1"></i>Edit
-                    </button>
-                  </div>
-                  <div class="d-flex justify-content-between small mb-1 gap-2">
-                    <span class="text-secondary">Construction:</span>
-                    <span class="text-light fw-semibold text-end" id="review-construction">Raised 3D Acrylic (Solid ACM)</span>
-                  </div>
-                  <div class="d-flex justify-content-between small mb-1 gap-2">
-                    <span class="text-secondary">Font Style:</span>
-                    <span class="text-light fw-semibold text-end" id="review-font">Athletic Octagonal Block</span>
-                  </div>
-                  <div class="d-flex justify-content-between small mb-1 gap-2">
-                    <span class="text-secondary">Materials:</span>
-                    <span class="text-light fw-semibold text-end" id="review-materials">Matte Black ACM + Mirror Gold Acrylic</span>
-                  </div>
-                  <div class="d-flex justify-content-between small mb-1 gap-2 d-none" id="review-sintra-row">
-                    <span class="text-secondary">Sintra Backing (6mm):</span>
-                    <span class="text-light fw-semibold text-end" id="review-sintra">Black Sintra (6mm)</span>
-                  </div>
-                  <div class="d-flex justify-content-between small mb-1 gap-2">
-                    <span class="text-secondary">Standoffs:</span>
-                    <span class="text-light fw-semibold text-end" id="review-standoffs">2 Lateral Silver Standoffs</span>
-                  </div>
-                  <div class="d-flex justify-content-between small mb-1 gap-2">
-                    <span class="text-secondary">Fulfillment:</span>
-                    <span class="text-light fw-semibold text-end" id="review-fulfillment">Pick Up in Store (Charlottetown, PEI)</span>
-                  </div>
-                  <div class="d-flex justify-content-between small mb-1 gap-2">
-                    <span class="text-secondary">Payment Method:</span>
-                    <span class="text-light fw-semibold text-end" id="review-payment-method">Credit / Debit Card (Instant)</span>
-                  </div>
-                  <div class="d-flex justify-content-between small mb-1 gap-2">
-                    <span class="text-secondary">Size:</span>
-                    <span class="text-light fw-semibold text-end" id="review-size">Medium (10" &times; 15")</span>
-                  </div>
-                  <div class="d-flex justify-content-between align-items-center small pt-2 mt-2 border-top border-secondary border-opacity-25">
-                    <span class="text-white fw-bold">Total incl. 15% PEI HST:</span>
-                    <span class="text-info fw-bold fs-6" id="review-total">$69.00 CAD</span>
-                  </div>
-                </div>
+              <!-- Row 7: Customer Details -->
+              <div class="col-12">
+                <label for="customerEmail" class="min-label">Email address (required)</label>
+                <input type="email" id="customerEmail" class="min-control" placeholder="you@example.com" required>
+              </div>
 
-                <!-- Single Primary Action Button -->
-                <div class="d-grid gap-2">
-                  <button type="button" id="btnSubmitOrder" class="btn btn-primary-checkout d-flex align-items-center justify-content-center gap-2">
+              <div class="col-sm-7">
+                <label for="customerName" class="min-label">Full name (required)</label>
+                <input type="text" id="customerName" class="min-control" placeholder="Jane Doe" required>
+              </div>
+
+              <div class="col-sm-5">
+                <label for="customerPhone" class="min-label">Phone</label>
+                <input type="tel" id="customerPhone" class="min-control" placeholder="902-555-0199">
+              </div>
+
+              <!-- Primary Minimalist Order CTA Button -->
+              <div class="col-12 pt-1">
+                <button type="button" id="btnSubmitOrder" class="btn-order-minimal">
+                  <span class="d-inline-flex align-items-center gap-2">
                     <span class="spinner-border spinner-border-sm d-none" id="spinnerSubmitOrder"></span>
-                    <i class="bi bi-lock-fill" id="btnSubmitIcon"></i>
-                    <span id="btnSubmitLabel">Proceed to Secure Payment &mdash; <strong id="btn-submit-total">$69.00 CAD</strong></span>
-                  </button>
-                </div>
-
-                <!-- Order Confirmation / Interac Instructions Panel -->
-                <div id="orderConfirmationPanel" class="confirmation-box d-none"></div>
+                    <span id="btnSubmitLabel">Order now</span>
+                  </span>
+                  <span class="d-inline-flex align-items-center gap-2">
+                    <span id="btn-submit-total" class="small fw-bold opacity-75">$69.00 CAD</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </span>
+                </button>
               </div>
 
             </div>
           </form>
 
-          <!-- Persistent Footer Dock -->
-          <div class="studio-step-footer" id="studioNavSteps">
-            <div class="d-flex align-items-center gap-2">
-              <button type="button" class="btn-step-prev d-none" id="btnStepPrev">
-                <i class="bi bi-arrow-left"></i> Back
-              </button>
-              <div class="small">
-                <span class="text-secondary d-block" style="font-size: 0.65rem; line-height: 1.1;">Est. Total</span>
-                <strong class="text-info" id="footer-step-total" style="font-size: 0.85rem;">$69.00 CAD</strong>
-              </div>
-            </div>
-            <button type="button" class="btn-step-next" id="btnStepNext">
-              <span>Next: Materials</span> <i class="bi bi-arrow-right"></i>
-            </button>
-          </div>
-
-          <div class="studio-step-footer d-none" id="studioNavCheckout">
-            <button type="button" class="btn-step-prev" data-goto-step="3">
-              <i class="bi bi-arrow-left"></i> Back to Size
-            </button>
-            <button type="button" class="btn-step-prev" data-goto-step="1">
-              <i class="bi bi-sliders"></i> Edit Design
-            </button>
-          </div>
+          <!-- Order Confirmation / Interac Instructions Panel -->
+          <div id="orderConfirmationPanel" class="confirmation-box d-none"></div>
         </div>
       </div>
     </div>
@@ -3664,6 +3404,8 @@ include '../includes/header.php';
   });
 
   // ─── UI Reactivity, Pricing Updates & Browser Event Bridge ────────────
+  let lastSavedSubtitle = document.getElementById('subtitleTextInput')?.value || 'QUEEN ST';
+
   function updatePricingAndSummaryUI() {
     const sizeSpec = CATALOG.sizes[state.size] || CATALOG.sizes.medium;
     const constructionSpec = CATALOG.construction_styles[state.construction_style] || CATALOG.construction_styles.raised_acrylic;
@@ -3685,66 +3427,55 @@ include '../includes/header.php';
     const fmtHst = '$' + state.hst_cad.toFixed(2);
     const fmtTot = '$' + state.total_cad.toFixed(2) + ' CAD';
 
-    document.getElementById('price-subtotal').textContent = fmtSub;
-    document.getElementById('price-hst').textContent = fmtHst;
-    document.getElementById('price-total').textContent = fmtTot;
+    const elPriceSub = document.getElementById('price-subtotal');
+    const elPriceHst = document.getElementById('price-hst');
+    const elPriceTot = document.getElementById('price-total');
+    if (elPriceSub) elPriceSub.textContent = fmtSub;
+    if (elPriceHst) elPriceHst.textContent = fmtHst;
+    if (elPriceTot) elPriceTot.textContent = fmtTot;
 
-    const submitBtn = document.getElementById('btnSubmitOrder');
     const submitLabel = document.getElementById('btnSubmitLabel');
-    const submitIcon = document.getElementById('btnSubmitIcon');
     const submitTotal = document.getElementById('btn-submit-total');
     if (submitTotal) {
       submitTotal.textContent = fmtTot;
     }
-    if (submitLabel && submitIcon && submitBtn) {
-      if (state.payment_method === 'interac') {
-        submitBtn.classList.add('mode-interac');
-        submitIcon.className = 'bi bi-bank2 text-warning';
-        submitLabel.innerHTML = `Place Order via Interac e-Transfer &mdash; <strong id="btn-submit-total">${fmtTot}</strong>`;
-      } else {
-        submitBtn.classList.remove('mode-interac');
-        submitIcon.className = 'bi bi-lock-fill';
-        submitLabel.innerHTML = `Proceed to Secure Payment &mdash; <strong id="btn-submit-total">${fmtTot}</strong>`;
+    if (submitLabel) {
+      submitLabel.textContent = state.payment_method === 'interac' ? 'Order via Interac' : 'Order now';
+    }
+
+    // Update dynamic prices inside size & construction selects
+    const selectConstruction = document.getElementById('selectConstructionStyle');
+    if (selectConstruction) {
+      const cncOpt = selectConstruction.querySelector('option[value="cnc_cut_acm"]');
+      if (cncOpt) {
+        cncOpt.textContent = `CNC cut ACM (+$${sizeSpec.cncSurcharge || 10} CAD)`;
       }
     }
 
-    const footerTotal = document.getElementById('footer-step-total');
-    if (footerTotal) {
-      footerTotal.textContent = fmtTot;
+    const selectSize = document.getElementById('selectSize');
+    if (selectSize) {
+      Array.from(selectSize.options).forEach(opt => {
+        const sSpec = CATALOG.sizes[opt.value];
+        if (sSpec) {
+          const displayPrice = sSpec.price + (isCncCut ? (sSpec.cncSurcharge || 0) : 0);
+          opt.textContent = `${sSpec.shortLabel} ($${displayPrice})`;
+        }
+      });
     }
 
-    const materialsPill = document.getElementById('materials-live-pill');
-    if (materialsPill) {
-      materialsPill.textContent =
-        `${acmSpec.shortName} ACM • ${acrylicSpec.shortName}${isCncCut ? ' • ' + sintraSpec.shortName : ''} • ${standoffSpec.shortName} Standoffs`;
-    }
-
-    // Update dynamic CNC surcharge badge for currently selected plaque size
-    const cncBadge = document.getElementById('cnc-surcharge-badge');
-    if (cncBadge) {
-      cncBadge.textContent = `+$${sizeSpec.cncSurcharge || 10} CAD`;
-    }
-
-    // Update every size tile price label dynamically when toggling raised_acrylic vs cnc_cut_acm
-    document.querySelectorAll('[data-size]').forEach(tile => {
-      const sSpec = CATALOG.sizes[tile.dataset.size];
-      const priceEl = tile.querySelector('.size-tile-price');
-      if (sSpec && priceEl) {
-        const displayPrice = sSpec.price + (isCncCut ? (sSpec.cncSurcharge || 0) : 0);
-        tile.dataset.price = String(displayPrice);
-        priceEl.textContent = `$${displayPrice} CAD`;
-      }
-    });
-
-    // Update viewer & pre-checkout summaries
+    // Update viewer footer summaries
     const backingDetail = isCncCut
       ? `${sintraSpec.shortName} • 2 Lateral ${standoffSpec.shortName} Standoffs`
       : `2 Lateral ${standoffSpec.shortName} Standoffs`;
 
-    document.getElementById('summary-finish-name').textContent =
-      `${constructionSpec.shortName} • ${acmSpec.shortName} ACM + ${acrylicSpec.shortName}`;
-    document.getElementById('summary-size-dims').textContent =
-      `${sizeSpec.shortLabel} • ${fontSpec.shortName} • ${backingDetail}`;
+    const summaryFinish = document.getElementById('summary-finish-name');
+    const summarySize = document.getElementById('summary-size-dims');
+    if (summaryFinish) {
+      summaryFinish.textContent = `${constructionSpec.shortName} • ${acmSpec.shortName} ACM + ${acrylicSpec.shortName}`;
+    }
+    if (summarySize) {
+      summarySize.textContent = `${sizeSpec.shortLabel} • ${fontSpec.shortName} • ${backingDetail}`;
+    }
 
     const legendPill = document.getElementById('assemblyLegendPill');
     if (legendPill) {
@@ -3756,74 +3487,25 @@ include '../includes/header.php';
 
     const sintraWrap = document.getElementById('sintraSelectorWrap');
     if (sintraWrap) {
-      sintraWrap.classList.toggle('sintra-selector-muted', !isCncCut);
+      sintraWrap.classList.toggle('d-none', !isCncCut);
     }
-    const sintraHint = document.getElementById('sintra-mode-hint');
-    if (sintraHint) {
-      sintraHint.textContent = isCncCut ? 'Active • 6mm PVC' : 'Selecting enables CNC Cut ACM';
-    }
-
-    document.getElementById('review-construction').textContent = constructionSpec.name;
-    document.getElementById('review-font').textContent = fontSpec.name;
-    document.getElementById('review-materials').textContent = `${acmSpec.name} + ${acrylicSpec.name}`;
-    const reviewSintraRow = document.getElementById('review-sintra-row');
-    if (reviewSintraRow) {
-      reviewSintraRow.classList.toggle('d-none', !isCncCut);
-    }
-    const reviewSintra = document.getElementById('review-sintra');
-    if (reviewSintra) {
-      reviewSintra.textContent = sintraSpec.name;
-    }
-    const reviewStandoffs = document.getElementById('review-standoffs');
-    if (reviewStandoffs) {
-      reviewStandoffs.textContent = `2 Lateral ${standoffSpec.name}`;
-    }
-    const reviewFulfillment = document.getElementById('review-fulfillment');
-    if (reviewFulfillment) {
-      if (state.delivery_method === 'shipping') {
-        const city = (document.getElementById('shippingCity')?.value || '').trim();
-        const prov = (document.getElementById('shippingProvince')?.value || '').trim();
-        const postal = (document.getElementById('shippingPostal')?.value || '').trim();
-        if (city && prov) {
-          reviewFulfillment.textContent = `Direct Shipping (${city}, ${prov}${postal ? ' ' + postal : ''})`;
-        } else {
-          reviewFulfillment.textContent = 'Direct Shipping (Address below)';
-        }
-      } else {
-        reviewFulfillment.textContent = 'Pick Up in Store (Charlottetown, PEI)';
-      }
-    }
-    const reviewPayment = document.getElementById('review-payment-method');
-    if (reviewPayment) {
-      reviewPayment.textContent = state.payment_method === 'interac'
-        ? 'Interac e-Transfer'
-        : 'Credit / Debit Card (Instant)';
-    }
-    document.getElementById('review-size').textContent =
-      isCncCut && state.cnc_surcharge_cad > 0
-        ? `${sizeSpec.shortLabel} (+$${state.cnc_surcharge_cad} CNC)`
-        : sizeSpec.shortLabel;
-    document.getElementById('review-total').textContent = fmtTot;
 
     const typeLabel = state.plaque_type === 'business' ? 'Business Signage' : 'House Plaque';
-    document.getElementById('viewer-spec-text').textContent = `${typeLabel} • ${sizeSpec.shortLabel}`;
+    const viewerSpec = document.getElementById('viewer-spec-text');
+    if (viewerSpec) {
+      viewerSpec.textContent = `${typeLabel} • ${sizeSpec.shortLabel}`;
+    }
 
-    // On Vertical Column, civic numbers span the full vertical height; subtitle is omitted
+    // Optional engraving & Vertical Column visibility
+    const engravingGroup = document.getElementById('engravingSelectorGroup');
+    const selectEngraving = document.getElementById('selectEngravingMode');
     const subtitleGroup = document.getElementById('subtitleInputGroup');
     const subtitleHint = document.getElementById('subtitle-vertical-hint');
-    const subtitleInputEl = document.getElementById('subtitleTextInput');
-    const subtitleLabel = subtitleGroup?.querySelector('label');
-    if (subtitleHint && subtitleInputEl && subtitleLabel) {
-      if (isVertical) {
-        subtitleInputEl.classList.add('d-none');
-        subtitleLabel.classList.add('d-none');
-        subtitleHint.classList.remove('d-none');
-      } else {
-        subtitleInputEl.classList.remove('d-none');
-        subtitleLabel.classList.remove('d-none');
-        subtitleHint.classList.add('d-none');
-      }
-    }
+    const engravingOff = selectEngraving && selectEngraving.value === 'none';
+
+    if (engravingGroup) engravingGroup.classList.toggle('d-none', isVertical);
+    if (subtitleGroup) subtitleGroup.classList.toggle('d-none', isVertical || engravingOff);
+    if (subtitleHint) subtitleHint.classList.toggle('d-none', !isVertical);
 
     resetCheckoutKey();
   }
@@ -3841,244 +3523,143 @@ include '../includes/header.php';
     buildPlaqueModel();
   });
 
-  // Plaque Type Switch
-  document.querySelectorAll('[data-type]').forEach(tile => {
-    tile.addEventListener('click', () => {
-      document.querySelectorAll('[data-type]').forEach(t => t.classList.remove('active'));
-      tile.classList.add('active');
-      state.plaque_type = tile.dataset.type;
-
-      const pInput = document.getElementById('primaryTextInput');
-      const sInput = document.getElementById('subtitleTextInput');
-      if (state.plaque_type === 'business' && pInput.value === '428') {
-        pInput.value = 'POU TECH';
-        sInput.value = 'CHARLOTTETOWN';
-        state.primary_text = pInput.value;
-        state.subtitle_text = sInput.value;
-      } else if (state.plaque_type === 'house' && pInput.value === 'POU TECH') {
-        pInput.value = '428';
-        sInput.value = 'QUEEN ST';
-        state.primary_text = pInput.value;
-        state.subtitle_text = sInput.value;
-      }
-
-      document.getElementById('char-counter').textContent = `${pInput.value.length} / 24`;
-      dispatchPlaqueUpdate();
-    });
-  });
-
-  // Construction Style Switch (raised_acrylic vs cnc_cut_acm)
-  document.querySelectorAll('[data-construction-style]').forEach(tile => {
-    tile.addEventListener('click', () => {
-      document.querySelectorAll('[data-construction-style]').forEach(t => t.classList.remove('active'));
-      tile.classList.add('active');
-      state.construction_style = tile.dataset.constructionStyle;
-      dispatchPlaqueUpdate();
-    });
-  });
-
   // Live Text Inputs
   const primaryInput = document.getElementById('primaryTextInput');
   const subtitleInput = document.getElementById('subtitleTextInput');
 
-  primaryInput.addEventListener('input', (e) => {
+  primaryInput?.addEventListener('input', (e) => {
     state.primary_text = e.target.value || ' ';
-    document.getElementById('char-counter').textContent = `${e.target.value.length} / 24`;
     dispatchPlaqueUpdate();
   });
 
-  subtitleInput.addEventListener('input', (e) => {
-    state.subtitle_text = e.target.value;
+  subtitleInput?.addEventListener('input', (e) => {
+    lastSavedSubtitle = e.target.value;
+    const mode = document.getElementById('selectEngravingMode')?.value || 'text';
+    state.subtitle_text = mode === 'none' ? '' : e.target.value;
     dispatchPlaqueUpdate();
   });
 
-  // Font Style Switch (athletic_block, modern_sans)
-  document.querySelectorAll('[data-font-style]').forEach(tile => {
-    tile.addEventListener('click', () => {
-      document.querySelectorAll('[data-font-style]').forEach(t => t.classList.remove('active'));
-      tile.classList.add('active');
-      state.font_style = tile.dataset.fontStyle;
-      dispatchPlaqueUpdate();
-      if (!fontCache[state.font_style]) {
-        loadFontForStyle(state.font_style);
+  // Minimalist Select Controls Bindings
+  document.getElementById('selectPlaqueType')?.addEventListener('change', (e) => {
+    state.plaque_type = e.target.value;
+    const pLabel = document.getElementById('primaryTextLabel');
+    const pHelper = document.getElementById('primaryTextHelper');
+
+    if (state.plaque_type === 'business') {
+      if (pLabel) pLabel.textContent = 'Business name';
+      if (pHelper) pHelper.textContent = 'Enter company name or suite (up to 24 chars).';
+      if (primaryInput && primaryInput.value === '428') {
+        primaryInput.value = 'POU TECH';
+        state.primary_text = primaryInput.value;
+        if (subtitleInput) {
+          subtitleInput.value = 'CHARLOTTETOWN';
+          lastSavedSubtitle = subtitleInput.value;
+          if ((document.getElementById('selectEngravingMode')?.value || 'text') !== 'none') {
+            state.subtitle_text = subtitleInput.value;
+          }
+        }
       }
-    });
-  });
-
-  // ACM Front Plate Finish Selection
-  document.querySelectorAll('[data-acm-finish]').forEach(tile => {
-    tile.addEventListener('click', () => {
-      document.querySelectorAll('[data-acm-finish]').forEach(t => t.classList.remove('active'));
-      tile.classList.add('active');
-      state.acm_finish = tile.dataset.acmFinish;
-      dispatchPlaqueUpdate();
-    });
-  });
-
-  // Acrylic Digits Finish Selection
-  document.querySelectorAll('[data-acrylic-finish]').forEach(tile => {
-    tile.addEventListener('click', () => {
-      document.querySelectorAll('[data-acrylic-finish]').forEach(t => t.classList.remove('active'));
-      tile.classList.add('active');
-      state.acrylic_finish = tile.dataset.acrylicFinish;
-      dispatchPlaqueUpdate();
-    });
-  });
-
-  // 6mm Sintra Backing Color Selection
-  document.querySelectorAll('[data-sintra-color]').forEach(tile => {
-    tile.addEventListener('click', () => {
-      document.querySelectorAll('[data-sintra-color]').forEach(t => t.classList.remove('active'));
-      tile.classList.add('active');
-      state.sintra_color = tile.dataset.sintraColor;
-
-      // Switch to CNC Cut ACM automatically so the 6mm Sintra backing is visible
-      if (state.construction_style !== 'cnc_cut_acm') {
-        state.construction_style = 'cnc_cut_acm';
-        document.querySelectorAll('[data-construction-style]').forEach(c => {
-          c.classList.toggle('active', c.dataset.constructionStyle === 'cnc_cut_acm');
-        });
+    } else {
+      if (pLabel) pLabel.textContent = 'House number';
+      if (pHelper) pHelper.textContent = 'Enter 2 to 4 digits (up to 24 chars).';
+      if (primaryInput && primaryInput.value === 'POU TECH') {
+        primaryInput.value = '428';
+        state.primary_text = primaryInput.value;
+        if (subtitleInput) {
+          subtitleInput.value = 'QUEEN ST';
+          lastSavedSubtitle = subtitleInput.value;
+          if ((document.getElementById('selectEngravingMode')?.value || 'text') !== 'none') {
+            state.subtitle_text = subtitleInput.value;
+          }
+        }
       }
-
-      dispatchPlaqueUpdate();
-    });
+    }
+    dispatchPlaqueUpdate();
   });
 
-  // Standoff Hardware Finish Selection
-  document.querySelectorAll('[data-standoff-finish]').forEach(tile => {
-    tile.addEventListener('click', () => {
-      document.querySelectorAll('[data-standoff-finish]').forEach(t => t.classList.remove('active'));
-      tile.classList.add('active');
-      state.standoff_finish = tile.dataset.standoffFinish;
-      dispatchPlaqueUpdate();
-    });
+  document.getElementById('selectSize')?.addEventListener('change', (e) => {
+    state.size = e.target.value;
+    dispatchPlaqueUpdate();
+    applyCameraPreset(currentCamKey);
   });
 
-  // Size Selection
-  document.querySelectorAll('[data-size]').forEach(tile => {
-    tile.addEventListener('click', () => {
-      document.querySelectorAll('[data-size]').forEach(t => t.classList.remove('active'));
-      tile.classList.add('active');
-      state.size = tile.dataset.size;
-      dispatchPlaqueUpdate();
-      applyCameraPreset(currentCamKey);
-    });
+  document.getElementById('selectConstructionStyle')?.addEventListener('change', (e) => {
+    state.construction_style = e.target.value;
+    dispatchPlaqueUpdate();
+  });
+
+  document.getElementById('selectFontStyle')?.addEventListener('change', (e) => {
+    state.font_style = e.target.value;
+    dispatchPlaqueUpdate();
+    if (!fontCache[state.font_style]) {
+      loadFontForStyle(state.font_style);
+    }
+  });
+
+  document.getElementById('selectAcmFinish')?.addEventListener('change', (e) => {
+    state.acm_finish = e.target.value;
+    dispatchPlaqueUpdate();
+  });
+
+  document.getElementById('selectAcrylicFinish')?.addEventListener('change', (e) => {
+    state.acrylic_finish = e.target.value;
+    dispatchPlaqueUpdate();
+  });
+
+  document.getElementById('selectSintraColor')?.addEventListener('change', (e) => {
+    state.sintra_color = e.target.value;
+    dispatchPlaqueUpdate();
+  });
+
+  document.getElementById('selectStandoffFinish')?.addEventListener('change', (e) => {
+    state.standoff_finish = e.target.value;
+    dispatchPlaqueUpdate();
+  });
+
+  document.getElementById('selectEngravingMode')?.addEventListener('change', (e) => {
+    if (e.target.value === 'none') {
+      if (subtitleInput) lastSavedSubtitle = subtitleInput.value;
+      state.subtitle_text = '';
+    } else {
+      state.subtitle_text = subtitleInput ? (subtitleInput.value || lastSavedSubtitle) : lastSavedSubtitle;
+    }
+    dispatchPlaqueUpdate();
+  });
+
+  document.getElementById('selectDeliveryMethod')?.addEventListener('change', (e) => {
+    state.delivery_method = e.target.value;
+    const shipPanel = document.getElementById('shippingFieldsContainer');
+    if (shipPanel) {
+      shipPanel.classList.toggle('d-none', state.delivery_method !== 'shipping');
+    }
+    updatePricingAndSummaryUI();
+  });
+
+  document.getElementById('selectPaymentMethod')?.addEventListener('change', (e) => {
+    state.payment_method = e.target.value;
+    updatePricingAndSummaryUI();
   });
 
   // Assembly Exploded View Toggle
-  document.getElementById('assemblyToggle').addEventListener('change', (e) => {
+  document.getElementById('assemblyToggle')?.addEventListener('change', (e) => {
     state.exploded = e.target.checked;
     const legendPill = document.getElementById('assemblyLegendPill');
     if (legendPill) {
       legendPill.classList.toggle('d-none', !state.exploded);
     }
     if (state.exploded) {
-      // Switch camera to 3D Angle so the exploded layers are clearly visible
       const angleBtn = document.querySelector('[data-cam="angle"]');
       if (angleBtn) angleBtn.click();
     }
     dispatchPlaqueUpdate();
   });
 
-  // Delivery / Fulfillment Option Selection (pickup vs shipping)
-  document.querySelectorAll('[data-delivery]').forEach(tile => {
-    tile.addEventListener('click', () => {
-      document.querySelectorAll('[data-delivery]').forEach(t => t.classList.remove('active'));
-      tile.classList.add('active');
-      state.delivery_method = tile.dataset.delivery;
-      const shipPanel = document.getElementById('shippingFieldsContainer');
-      if (shipPanel) {
-        shipPanel.classList.toggle('d-none', state.delivery_method !== 'shipping');
-      }
-      updatePricingAndSummaryUI();
-    });
-  });
-
-  // Live update review summary on shipping input changes
-  ['shippingAddress1', 'shippingAddress2', 'shippingCity', 'shippingProvince', 'shippingPostal'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.addEventListener('input', updatePricingAndSummaryUI);
-      el.addEventListener('change', updatePricingAndSummaryUI);
-    }
-  });
-
-  ['customerName', 'customerEmail', 'customerPhone', 'shippingCountry', 'shippingNotes'].forEach(id => {
+  ['shippingAddress1', 'shippingAddress2', 'shippingCity', 'shippingProvince', 'shippingPostal', 'customerName', 'customerEmail', 'customerPhone', 'shippingCountry', 'shippingNotes'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
       el.addEventListener('input', resetCheckoutKey);
       el.addEventListener('change', resetCheckoutKey);
     }
-  });
-
-  // ─── 4-Step Studio Panel Controller ────────────────────────────────────
-  let currentStep = 1;
-  const visitedSteps = new Set([1]);
-  const STEP_NEXT_LABELS = {
-    1: 'Next: Materials',
-    2: 'Next: Size',
-    3: 'Continue to Order'
-  };
-
-  function setActiveStep(stepNum, shouldScroll = false) {
-    const target = Math.min(4, Math.max(1, Number(stepNum) || 1));
-    currentStep = target;
-    visitedSteps.add(target);
-
-    document.querySelectorAll('[data-step]').forEach(tab => {
-      const s = Number(tab.dataset.step);
-      const isActive = s === target;
-      tab.classList.toggle('active', isActive);
-      tab.classList.toggle('visited', visitedSteps.has(s) && !isActive);
-      tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
-    });
-
-    document.querySelectorAll('[data-step-pane]').forEach(pane => {
-      pane.classList.toggle('d-none', Number(pane.dataset.stepPane) !== target);
-    });
-
-    const navSteps = document.getElementById('studioNavSteps');
-    const navCheckout = document.getElementById('studioNavCheckout');
-    if (navSteps) navSteps.classList.toggle('d-none', target === 4);
-    if (navCheckout) navCheckout.classList.toggle('d-none', target !== 4);
-
-    const btnPrev = document.getElementById('btnStepPrev');
-    if (btnPrev) btnPrev.classList.toggle('d-none', target <= 1);
-
-    const btnNext = document.getElementById('btnStepNext');
-    if (btnNext && STEP_NEXT_LABELS[target]) {
-      btnNext.innerHTML = `<span>${STEP_NEXT_LABELS[target]}</span> <i class="bi bi-arrow-right"></i>`;
-    }
-
-    if (shouldScroll && window.innerWidth < 992) {
-      document.querySelector('.design-panel-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  document.querySelectorAll('[data-step]').forEach(tab => {
-    tab.addEventListener('click', () => setActiveStep(tab.dataset.step, true));
-  });
-
-  document.querySelectorAll('[data-goto-step]').forEach(btn => {
-    btn.addEventListener('click', () => setActiveStep(btn.dataset.gotoStep, true));
-  });
-
-  document.getElementById('btnStepPrev')?.addEventListener('click', () => {
-    setActiveStep(currentStep - 1, true);
-  });
-
-  document.getElementById('btnStepNext')?.addEventListener('click', () => {
-    setActiveStep(currentStep + 1, true);
-  });
-
-  // ─── Payment Method Selector ──────────────────────────────────────────
-  document.querySelectorAll('[data-payment-method]').forEach(tile => {
-    tile.addEventListener('click', () => {
-      document.querySelectorAll('[data-payment-method]').forEach(t => t.classList.remove('active'));
-      tile.classList.add('active');
-      state.payment_method = tile.dataset.paymentMethod;
-      updatePricingAndSummaryUI();
-    });
   });
 
   // ─── Checkout & Unified Order Submission ──────────────────────────────
@@ -4088,10 +3669,15 @@ include '../includes/header.php';
   const btnSubmitOrder = document.getElementById('btnSubmitOrder');
   const spinnerSubmitOrder = document.getElementById('spinnerSubmitOrder');
 
+  function scrollToFormAlert() {
+    alertBox?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
   function showAlert(type, message) {
     alertBox.className = `alert alert-${type} py-2 small rounded-3 mb-3`;
     alertBox.innerHTML = message;
     alertBox.classList.remove('d-none');
+    scrollToFormAlert();
   }
 
   function hideAlert() {
@@ -4135,19 +3721,18 @@ include '../includes/header.php';
     const primary = document.getElementById('primaryTextInput').value.trim();
     const activeSizeSpec = CATALOG.sizes[state.size] || CATALOG.sizes.medium;
     const isVerticalSize = Boolean(activeSizeSpec.isVertical || state.size === 'vertical');
-    const subtitle = isVerticalSize ? '' : document.getElementById('subtitleTextInput').value.trim();
+    const engravingDisabled = document.getElementById('selectEngravingMode')?.value === 'none';
+    const subtitle = (isVerticalSize || engravingDisabled) ? '' : document.getElementById('subtitleTextInput').value.trim();
 
     if (!primary) {
-      setActiveStep(1, true);
       showAlert('warning', '<i class="bi bi-exclamation-triangle-fill me-1"></i> Please enter the primary 3D text for your plaque.');
-      document.getElementById('primaryTextInput').focus();
+      document.getElementById('primaryTextInput')?.focus();
       return null;
     }
     if (!name || !email) {
-      setActiveStep(4, true);
       showAlert('warning', '<i class="bi bi-exclamation-triangle-fill me-1"></i> Please enter your Full Name and Email Address.');
-      if (!name) document.getElementById('customerName').focus();
-      else document.getElementById('customerEmail').focus();
+      if (!email) document.getElementById('customerEmail')?.focus();
+      else document.getElementById('customerName')?.focus();
       return null;
     }
 
@@ -4162,7 +3747,6 @@ include '../includes/header.php';
 
     if (deliveryMethod === 'shipping') {
       if (!shipAddr1 || !shipCity || !shipProv || !shipPostal) {
-        setActiveStep(4, true);
         showAlert('warning', '<i class="bi bi-exclamation-triangle-fill me-1"></i> Please complete your shipping street address, city, province, and postal code.');
         if (!shipAddr1) document.getElementById('shippingAddress1')?.focus();
         else if (!shipCity) document.getElementById('shippingCity')?.focus();
