@@ -1,4 +1,41 @@
-<?php include_once __DIR__ . '/config.php'; ?>
+<?php
+include_once __DIR__ . '/config.php';
+require_once __DIR__ . '/PortalApiClient.php';
+
+$heroResponse = PortalApiClient::getHeroContent();
+$GLOBALS['plpHeroResponse'] = $heroResponse;
+
+$heroContent = [];
+if (!empty($heroResponse['success']) && !empty($heroResponse['data'])) {
+    $rawData = $heroResponse['data'];
+    $heroContent = (isset($rawData['data']) && is_array($rawData['data'])) ? $rawData['data'] : $rawData;
+}
+
+$promoEnabled = array_key_exists('promotion_enabled', $heroContent)
+    ? filter_var($heroContent['promotion_enabled'], FILTER_VALIDATE_BOOLEAN)
+    : false;
+$promoText = $promoEnabled
+    ? trim((string) ($heroContent['promotion_text'] ?? $heroContent['promotional_text'] ?? $heroContent['promo_text'] ?? ''))
+    : '';
+$rawPromoLink = $promoEnabled
+    ? trim((string) ($heroContent['promotion_link'] ?? $heroContent['promo_link'] ?? ''))
+    : '';
+
+$promoLink = '';
+$isExternalPromoLink = false;
+if ($rawPromoLink !== '' && !preg_match('/^\s*(?:javascript|data|vbscript):/i', $rawPromoLink)) {
+    if (preg_match('#^https?://#i', $rawPromoLink)) {
+        $promoLink = $rawPromoLink;
+        $parsedHost = strtolower((string) parse_url($promoLink, PHP_URL_HOST));
+        $isExternalPromoLink = ($parsedHost !== '' && strpos($parsedHost, 'pixellaserprints') === false);
+    } elseif (strpos($rawPromoLink, '/') === 0) {
+        $basePrefix = defined('BASE_URL') ? rtrim((string) BASE_URL, '/') : '';
+        $promoLink = ($basePrefix !== '' && strpos($rawPromoLink, $basePrefix . '/') !== 0)
+            ? $basePrefix . $rawPromoLink
+            : $rawPromoLink;
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/html">
 
@@ -91,12 +128,39 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="<?php echo BASE_URL; ?>/style/css/css.css?v=9">
+  <link rel="stylesheet" href="<?php echo BASE_URL; ?>/style/css/css.css?v=10">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
 </head>
 
 <body>
 
+  <?php if ($promoText !== ''): ?>
+    <?php if ($promoLink !== ''): ?>
+      <a href="<?php echo htmlspecialchars($promoLink, ENT_QUOTES, 'UTF-8'); ?>"
+         class="site-promo-bar site-promo-bar--clickable"
+         <?php echo $isExternalPromoLink ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>
+         aria-label="<?php echo htmlspecialchars($promoText, ENT_QUOTES, 'UTF-8'); ?>">
+    <?php else: ?>
+      <div class="site-promo-bar" role="region" aria-label="Special Promotion">
+    <?php endif; ?>
+        <div class="site-promo-track">
+          <?php for ($pGroup = 0; $pGroup < 2; $pGroup++): ?>
+            <div class="site-promo-group"<?php echo $pGroup === 1 ? ' aria-hidden="true"' : ''; ?>>
+              <?php for ($pRepeat = 0; $pRepeat < 4; $pRepeat++): ?>
+                <span class="site-promo-item">
+                  <i class="bi bi-megaphone-fill site-promo-icon" aria-hidden="true"></i>
+                  <span class="site-promo-text"><?php echo htmlspecialchars($promoText, ENT_QUOTES, 'UTF-8'); ?></span>
+                  <?php if ($promoLink !== ''): ?>
+                    <span class="site-promo-cta">View Offer <i class="bi bi-arrow-right-short" aria-hidden="true"></i></span>
+                  <?php endif; ?>
+                </span>
+                <span class="site-promo-sep" aria-hidden="true">&#10022;</span>
+              <?php endfor; ?>
+            </div>
+          <?php endfor; ?>
+        </div>
+    <?php echo $promoLink !== '' ? '</a>' : '</div>'; ?>
+  <?php endif; ?>
 
   <nav class="navbar navbar-expand-lg navbar-dark bg-transparent position-absolute w-100 site-navbar">
     <div class="container">

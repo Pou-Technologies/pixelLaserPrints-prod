@@ -5,9 +5,8 @@ require_once __DIR__ . '/PortalApiClient.php';
 $heroTitle = "Laser Precision Meets Artistry";
 $heroSubtitle = "Transform your ideas into reality with our cutting-edge laser engraving.";
 $heroImage = "";
-$heroPromotionalText = "";
 
-$heroResponse = PortalApiClient::getHeroContent();
+$heroResponse = $GLOBALS['plpHeroResponse'] ?? PortalApiClient::getHeroContent();
 
 if (!empty($heroResponse['success']) && !empty($heroResponse['data'])) {
     $data = $heroResponse['data'];
@@ -22,20 +21,6 @@ if (!empty($heroResponse['success']) && !empty($heroResponse['data'])) {
     }
     if (!empty($content['hero_image'])) {
         $heroImage = $content['hero_image'];
-    }
-    $promotionEnabled = array_key_exists('promotion_enabled', $content)
-        ? filter_var($content['promotion_enabled'], FILTER_VALIDATE_BOOLEAN)
-        : true;
-
-    if ($promotionEnabled) {
-        $rawPromo = $content['promotion_text']
-            ?? $content['promotional_text']
-            ?? $content['promo_text']
-            ?? '';
-        $trimmedPromo = trim((string) $rawPromo);
-        if ($trimmedPromo !== '') {
-            $heroPromotionalText = $trimmedPromo;
-        }
     }
 }
 
@@ -65,19 +50,10 @@ $heroServices = [
     <div class="container text-white position-relative z-1">
         <div class="row justify-content-center">
             <div class="col-12 col-lg-9 text-center">
-                <?php if (!empty($heroPromotionalText)): ?>
-                <div class="d-inline-flex align-items-center rounded-pill px-4 py-2 mb-4 hero-promo-badge">
-                    <img src="<?php echo BASE_URL; ?>/images/general/canada-flag.svg" alt="Canada Flag" class="canada-flag-icon me-2">
-                    <span class="small fw-semibold"><?php echo htmlspecialchars($heroPromotionalText); ?></span>
-                    <span class="badge-separator mx-2">&bull;</span>
-                    <span class="small fw-semibold">Made in Canada</span>
-                </div>
-                <?php else: ?>
                 <div class="d-inline-flex align-items-center rounded-pill px-4 py-2 mb-4 hero-promo-badge">
                     <img src="<?php echo BASE_URL; ?>/images/general/canada-flag.svg" alt="Canada Flag" class="canada-flag-icon me-2">
                     <span class="small fw-semibold text-uppercase tracking-wide">Made in Canada &bull; PEI Studio</span>
                 </div>
-                <?php endif; ?>
                 <h1 class="py-2 hero-title text-white mx-auto"><?php echo htmlspecialchars($heroTitle); ?></h1>
                 <p class="hero-description text-white-50 mx-auto mb-5"><?php echo htmlspecialchars($heroSubtitle); ?></p>
                 <div class="d-flex justify-content-center gap-3 flex-wrap">
