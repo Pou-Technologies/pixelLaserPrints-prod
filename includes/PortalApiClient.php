@@ -154,9 +154,9 @@ class PortalApiClient {
     }
 
     /**
-     * GET /content/hero (cached for 5 minutes to avoid rate-limiting)
+     * GET /content/hero (cached for 60s so Hero Editor / Promotion Banner updates go live quickly without burst API calls)
      */
-    public static function getHeroContent($ttl = 300) {
+    public static function getHeroContent($ttl = 60) {
         return self::requestCached('/content/hero', 'plp_hero_cache.json', $ttl);
     }
 

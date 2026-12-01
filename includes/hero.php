@@ -23,10 +23,19 @@ if (!empty($heroResponse['success']) && !empty($heroResponse['data'])) {
     if (!empty($content['hero_image'])) {
         $heroImage = $content['hero_image'];
     }
-    if (!empty($content['promotional_text'])) {
-        $heroPromotionalText = $content['promotional_text'];
-    } elseif (!empty($content['promo_text'])) {
-        $heroPromotionalText = $content['promo_text'];
+    $promotionEnabled = array_key_exists('promotion_enabled', $content)
+        ? filter_var($content['promotion_enabled'], FILTER_VALIDATE_BOOLEAN)
+        : true;
+
+    if ($promotionEnabled) {
+        $rawPromo = $content['promotion_text']
+            ?? $content['promotional_text']
+            ?? $content['promo_text']
+            ?? '';
+        $trimmedPromo = trim((string) $rawPromo);
+        if ($trimmedPromo !== '') {
+            $heroPromotionalText = $trimmedPromo;
+        }
     }
 }
 
