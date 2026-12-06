@@ -66,9 +66,9 @@ include '../includes/header.php';
   }
 
   .viewer-card {
-    background: #141312;
+    background: #191816;
     border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 18px;
+    border-radius: 14px;
     overflow: hidden;
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
   }
@@ -122,78 +122,118 @@ include '../includes/header.php';
     pointer-events: auto;
   }
 
-  .cam-btn-group {
-    display: inline-flex;
-    background: rgba(24, 24, 27, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
-    padding: 4px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-    gap: 4px;
-  }
-
-  .cam-btn {
-    background: transparent;
-    border: none;
-    color: #e4e4e7;
-    font-size: 0.76rem;
-    font-weight: 600;
-    padding: 6px 13px;
-    border-radius: 999px;
-    transition: all 0.2s ease;
-  }
-
-  .cam-btn:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.12);
-  }
-
-  .cam-btn.active {
-    background: #3f3f46;
-    color: #ffffff;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
-  }
-
-  .assembly-switch-pill {
+  .viewer-rect-badge {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    background: rgba(24, 24, 27, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    padding: 7px 15px;
-    border-radius: 999px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    background: #333333;
+    color: #ffffff;
+    border-radius: 7px;
+    padding: 7px 14px;
     font-size: 0.78rem;
-    font-weight: 600;
-    color: #f4f4f5;
-    cursor: pointer;
-    user-select: none;
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
   }
 
-  .assembly-switch-pill input {
-    cursor: pointer;
-  }
-
-  .viewer-hint-pill {
+  .cam-rect-group {
     display: inline-flex;
     align-items: center;
-    background: rgba(24, 24, 27, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #f4f4f5;
-    padding: 6px 13px;
-    border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    gap: 6px;
+    flex-wrap: wrap;
   }
 
-  .price-breakdown-bar {
-    background: #141312;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
-    padding: 18px 22px;
+  .cam-rect-btn {
+    background: #333333;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 7px;
+    padding: 8px 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+
+  .cam-rect-btn:hover {
+    background: #424242;
+  }
+
+  .cam-rect-btn.active {
+    background: #242424;
+    border-color: rgba(245, 184, 0, 0.7);
+  }
+
+  .viewer-footer-bar {
+    background: #191816;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .viewer-footer-caption {
+    color: #a8a29e;
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+
+  .viewer-mode-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .viewer-mode-btn {
+    background: #22201d;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .viewer-mode-btn:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .viewer-mode-btn.active {
+    background: #f5b800;
+    color: #111111;
+    border-color: #f5b800;
+  }
+
+  .plaque-price-card {
+    max-width: 240px;
+    margin: 18px auto 0;
+    padding: 14px 26px;
+    background: #191816;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  .plaque-price-label {
+    color: #d6d3d1;
+    font-size: 0.84rem;
+    font-weight: 500;
+    margin-bottom: 3px;
+  }
+
+  .plaque-price-value {
+    color: #f5b800;
+    font-size: 1.48rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
   }
 
   /* ─── 4-Step Studio Right Panel Card ────────────────────────────────── */
@@ -928,70 +968,47 @@ include '../includes/header.php';
           <div class="viewer-card">
             <!-- 3D WebGL Canvas Wrapper -->
             <div id="plaque-canvas-container">
-              <!-- Top Overlay: Live Specs & Assembly View Switch -->
+              <!-- Top Overlay -->
               <div class="viewer-overlay-top">
-                <span class="badge rounded-pill px-3 py-2" id="viewer-spec-pill" style="background: rgba(24, 24, 27, 0.88); border: 1px solid rgba(255, 255, 255, 0.14); color: #f4f4f5; backdrop-filter: blur(10px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);">
-                  <i class="bi bi-layers me-1 text-warning"></i>
-                  <span id="viewer-spec-text">House Plaque &bull; Medium (10" &times; 15")</span>
-                </span>
-
-                <label class="assembly-switch-pill" for="assemblyToggle">
-                  <div class="form-check form-switch m-0 d-flex align-items-center">
-                    <input class="form-check-input me-2" type="checkbox" role="switch" id="assemblyToggle">
-                    <span>Assembly View (Exploded)</span>
-                  </div>
-                </label>
+                <span class="viewer-rect-badge">Interactive 3D preview</span>
+                <span class="viewer-rect-badge" id="viewer-size-pill">10&quot; &times; 13&quot;</span>
               </div>
 
-              <!-- Exploded Layer Order Legend (shown in Assembly View) -->
+              <!-- Exploded Layer Order Legend (shown in Exploded View) -->
               <div id="assemblyLegendPill" class="assembly-legend-pill d-none">
-                <i class="bi bi-layers-half text-info me-1"></i>
+                <i class="bi bi-layers-half text-warning me-1"></i>
                 Back &rarr; Front: <strong>1. Rear Standoffs</strong> &rarr; <strong>2. Solid ACM Plate</strong> &rarr; <strong>3. Raised Acrylic Digits</strong> &rarr; <strong>4. Front Caps</strong>
               </div>
 
-              <!-- Bottom Overlay: Quick Camera Angle Presets -->
+              <!-- Bottom Overlay -->
               <div class="viewer-overlay-bottom">
-                <div class="cam-btn-group" role="group" aria-label="Camera Angles">
-                  <button type="button" class="cam-btn active" data-cam="front">Front</button>
-                  <button type="button" class="cam-btn" data-cam="angle">3D Angle</button>
-                  <button type="button" class="cam-btn" data-cam="profile">Profile</button>
-                  <button type="button" class="cam-btn" data-cam="mounts">Mounts</button>
-                </div>
+                <span class="viewer-rect-badge">Drag to rotate</span>
 
-                <span class="viewer-hint-pill d-none d-sm-inline-flex">
-                  <i class="bi bi-arrows-move me-1"></i> Drag to orbit &bull; Scroll to zoom
-                </span>
+                <div class="cam-rect-group" role="group" aria-label="Camera Angles">
+                  <button type="button" class="cam-rect-btn active" data-cam="front">Front</button>
+                  <button type="button" class="cam-rect-btn" data-cam="angle">Angled</button>
+                  <button type="button" class="cam-rect-btn" data-cam="back">Back</button>
+                  <button type="button" class="cam-rect-btn" id="btnSpin360">Spin 360&deg;</button>
+                </div>
               </div>
             </div>
 
-            <!-- Bottom Price Breakdown Bar (CAD + 15% PEI HST) -->
-            <div class="price-breakdown-bar">
-              <div class="row align-items-center g-3">
-                <div class="col-sm-6">
-                  <div class="text-secondary small text-uppercase fw-bold" style="font-size: 0.7rem; letter-spacing: 1px;">
-                    Selected Configuration
-                  </div>
-                  <div class="fw-bold text-white" id="summary-finish-name">Raised 3D Acrylic &bull; Matte Black ACM + Mirror Gold</div>
-                  <div class="small text-secondary" id="summary-size-dims">Medium (10" &times; 15") &bull; Athletic Block &bull; 2 Lateral Silver Standoffs</div>
-                </div>
-                <div class="col-sm-6">
-                  <div class="d-flex flex-column align-items-sm-end">
-                    <div class="d-flex justify-content-between justify-content-sm-end gap-4 small text-secondary w-100" style="max-width: 260px;">
-                      <span>Subtotal (CAD):</span>
-                      <span class="text-light fw-semibold" id="price-subtotal">$60.00</span>
-                    </div>
-                    <div class="d-flex justify-content-between justify-content-sm-end gap-4 small text-secondary w-100" style="max-width: 260px;">
-                      <span>PEI HST (15%):</span>
-                      <span class="text-light fw-semibold" id="price-hst">$9.00</span>
-                    </div>
-                    <div class="d-flex justify-content-between justify-content-sm-end gap-4 mt-1 pt-1 border-top border-secondary border-opacity-25 w-100" style="max-width: 260px;">
-                      <span class="fw-bold text-white">Total (CAD):</span>
-                      <span class="fw-bold text-info fs-5" id="price-total">$69.00 CAD</span>
-                    </div>
-                  </div>
-                </div>
+            <!-- Viewer Bottom Construction & Exploded/Assemble Bar -->
+            <div class="viewer-footer-bar">
+              <div class="viewer-footer-caption" id="viewer-construction-desc">
+                ACM with raised acrylic digits, plus standoffs.
+              </div>
+              <div class="viewer-mode-group" role="group" aria-label="Assembly Mode">
+                <button type="button" id="btnViewExploded" class="viewer-mode-btn">Exploded</button>
+                <button type="button" id="btnViewAssemble" class="viewer-mode-btn active">Assemble</button>
               </div>
             </div>
+          </div>
+
+          <!-- Centered Plaque Price Box (No $ Sign) -->
+          <div class="plaque-price-card">
+            <div class="plaque-price-label">Plaque price</div>
+            <div class="plaque-price-value" id="plaque-price-hero">60 CAD</div>
           </div>
         </div>
       </div>
@@ -1031,7 +1048,7 @@ include '../includes/header.php';
                 <label for="selectConstructionStyle" class="min-label">Number style</label>
                 <select id="selectConstructionStyle" class="min-select">
                   <option value="raised_acrylic" selected>Raised acrylic</option>
-                  <option value="cnc_cut_acm">CNC cut ACM (+$10 CAD)</option>
+                  <option value="cnc_cut_acm">CNC cut ACM (+10 CAD)</option>
                 </select>
                 <input type="hidden" id="selectFontStyle" value="athletic_block">
                 <input type="hidden" id="selectPlaqueType" value="house">
@@ -1061,9 +1078,9 @@ include '../includes/header.php';
               <div class="col-12">
                 <label for="selectStandoffFinish" class="min-label">Standoff finish</label>
                 <select id="selectStandoffFinish" class="min-select">
-                  <option value="black" selected>Black</option>
+                  <option value="black">Black</option>
                   <option value="silver">Silver</option>
-                  <option value="gold">Gold</option>
+                  <option value="gold" selected>Gold</option>
                 </select>
               </div>
 
@@ -1217,14 +1234,14 @@ include '../includes/header.php';
     acm_finish: 'matte_black',
     acrylic_finish: 'mirror_gold',
     sintra_color: 'black',
-    standoff_finish: 'black',
+    standoff_finish: 'gold',
     size: 'small',
     exploded: false,
-    base_price_cad: 55.00,
+    base_price_cad: 60.00,
     cnc_surcharge_cad: 0.00,
-    subtotal_cad: 55.00,
-    hst_cad: 8.25,
-    total_cad: 63.25
+    subtotal_cad: 60.00,
+    hst_cad: 9.00,
+    total_cad: 69.00
   };
 
   let activeHelcimOrder = null;
@@ -1283,11 +1300,11 @@ include '../includes/header.php';
       }
     },
     sizes: {
-      small:       { price: 55.00, cncSurcharge: 10.00, label: 'Small (10" × 13" / 25 × 33 cm)',         shortLabel: 'Small (10" × 13")',    w: 4.20, h: 3.20, camScale: 0.96 },
-      medium:      { price: 60.00, cncSurcharge: 10.00, label: 'Medium (10" × 15" / 25 × 38 cm)',        shortLabel: 'Medium (10" × 15")',   w: 4.80, h: 3.20, camScale: 1.00 },
-      large:       { price: 70.00, cncSurcharge: 15.00, label: 'Large (10" × 17" / 25 × 43 cm)',         shortLabel: 'Large (10" × 17")',    w: 5.44, h: 3.20, camScale: 1.08 },
-      extra_large: { price: 80.00, cncSurcharge: 15.00, label: 'Extra Large (10" × 23.5" / 25 × 60 cm)', shortLabel: 'XL (10" × 23.5")',     w: 7.52, h: 3.20, camScale: 1.28 },
-      vertical:    { price: 55.00, cncSurcharge: 10.00, label: 'Vertical (5" × 17" / 13 × 43 cm)',      shortLabel: 'Vertical (5" × 17")',  w: 2.10, h: 6.40, isVertical: true, camScale: 1.40 }
+      small:       { price: 60.00, cncSurcharge: 10.00, dimsLabel: '10" × 13"',   label: 'Small (10" × 13" / 25 × 33 cm)',         shortLabel: 'Small · 10" × 13"',          w: 4.20, h: 3.20, camScale: 0.96 },
+      medium:      { price: 70.00, cncSurcharge: 10.00, dimsLabel: '10" × 15"',   label: 'Medium (10" × 15" / 25 × 38 cm)',        shortLabel: 'Medium · 10" × 15"',         w: 4.80, h: 3.20, camScale: 1.00 },
+      large:       { price: 80.00, cncSurcharge: 15.00, dimsLabel: '10" × 17"',   label: 'Large (10" × 17" / 25 × 43 cm)',         shortLabel: 'Large · 10" × 17"',          w: 5.44, h: 3.20, camScale: 1.08 },
+      extra_large: { price: 90.00, cncSurcharge: 15.00, dimsLabel: '10" × 23.5"', label: 'Extra Large (10" × 23.5" / 25 × 60 cm)', shortLabel: 'Extra Large · 10" × 23.5"', w: 7.52, h: 3.20, camScale: 1.28 },
+      vertical:    { price: 60.00, cncSurcharge: 10.00, dimsLabel: '5" × 17"',    label: 'Vertical (5" × 17" / 13 × 43 cm)',      shortLabel: 'Vertical Column · 5" × 17"', w: 2.10, h: 6.40, isVertical: true, camScale: 1.40 }
     },
     acm_finishes: {
       matte_black: {
@@ -1910,7 +1927,7 @@ include '../includes/header.php';
     bCtx.fillStyle = '#808080';
     bCtx.fillRect(0, 0, size, size);
 
-    const numBoards = 6;
+    const numBoards = 8;
     const boardH = size / numBoards;
 
     for (let b = 0; b < numBoards; b++) {
@@ -1920,8 +1937,8 @@ include '../includes/header.php';
       const boardGrad = cCtx.createLinearGradient(0, y, 0, y + boardH);
       boardGrad.addColorStop(0.00, '#fdfdfd');
       boardGrad.addColorStop(0.55, '#f6f6f4');
-      boardGrad.addColorStop(0.96, '#ededeb');
-      boardGrad.addColorStop(1.00, '#d8d8d4');
+      boardGrad.addColorStop(0.95, '#ecece9');
+      boardGrad.addColorStop(1.00, '#d6d6d2');
       cCtx.fillStyle = boardGrad;
       cCtx.fillRect(0, y, size, boardH - 3);
 
@@ -1933,35 +1950,43 @@ include '../includes/header.php';
       bCtx.fillStyle = bumpGrad;
       bCtx.fillRect(0, y, size, boardH);
 
-      // Fine horizontal brushed wood/vinyl siding striations
-      for (let i = 0; i < 160; i++) {
+      // Dense continuous full-width horizontal brushed siding grain lines (matches reference texture)
+      for (let l = 0; l < 55; l++) {
+        const sy = y + 6 + ((l / 55) * (boardH - 12));
+        const isLight = l % 2 === 0;
+        const alpha = isLight ? 0.55 : (0.06 + ((l * 7 + b * 3) % 8) * 0.011);
+        cCtx.fillStyle = isLight ? `rgba(255, 255, 255, ${alpha})` : `rgba(130, 130, 125, ${alpha})`;
+        cCtx.fillRect(0, sy, size, isLight ? 1 : 1.2);
+
+        bCtx.fillStyle = isLight ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)';
+        bCtx.fillRect(0, sy, size, 1);
+      }
+
+      // Fine overlapping short striations for organic depth
+      for (let i = 0; i < 120; i++) {
         const sx = (i * 173 + b * 41) % size;
         const sy = y + 5 + ((i * 29) % Math.max(8, boardH - 12));
-        const sw = 70 + (i % 190);
+        const sw = 120 + (i % 240);
         const h = 1 + (i % 2);
         const isLight = i % 3 === 0;
-        cCtx.fillStyle = isLight ? 'rgba(255, 255, 255, 0.45)' : 'rgba(155, 155, 150, 0.085)';
+        cCtx.fillStyle = isLight ? 'rgba(255, 255, 255, 0.42)' : 'rgba(135, 135, 130, 0.08)';
         cCtx.fillRect(sx, sy, sw, h);
         if (sx + sw > size) cCtx.fillRect(0, sy, (sx + sw) - size, h);
-
-        bCtx.fillStyle = isLight ? 'rgba(255, 255, 255, 0.07)' : 'rgba(0, 0, 0, 0.07)';
-        bCtx.fillRect(sx, sy, sw, h);
-        if (sx + sw > size) bCtx.fillRect(0, sy, (sx + sw) - size, h);
       }
 
       // Soft drop shadow cast under the lip of the previous board above
-      const lipShadow = cCtx.createLinearGradient(0, y, 0, y + 9);
-      lipShadow.addColorStop(0.0, 'rgba(0, 0, 0, 0.14)');
+      const lipShadow = cCtx.createLinearGradient(0, y, 0, y + 10);
+      lipShadow.addColorStop(0.0, 'rgba(0, 0, 0, 0.17)');
       lipShadow.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
       cCtx.fillStyle = lipShadow;
-      cCtx.fillRect(0, y, size, 9);
+      cCtx.fillRect(0, y, size, 10);
 
       // Crisp 1.5px top highlight along the plank edge
       cCtx.fillStyle = '#ffffff';
       cCtx.fillRect(0, y + boardH - 4.5, size, 1.5);
 
       // Sharp underside bevel line between siding planks
-      cCtx.fillStyle = '#a4a4a1';
+      cCtx.fillStyle = '#8e8e8a';
       cCtx.fillRect(0, y + boardH - 3, size, 3);
       bCtx.fillStyle = '#202020';
       bCtx.fillRect(0, y + boardH - 3, size, 3);
@@ -1972,18 +1997,43 @@ include '../includes/header.php';
     const colorMap = new THREE.CanvasTexture(colorCanvas);
     colorMap.wrapS = THREE.RepeatWrapping;
     colorMap.wrapT = THREE.RepeatWrapping;
-    colorMap.repeat.set(1.5, 1.35);
+    colorMap.repeat.set(3.0, 4.3);
     colorMap.anisotropy = maxAniso;
     colorMap.colorSpace = THREE.SRGBColorSpace;
 
     const bumpMap = new THREE.CanvasTexture(bumpCanvas);
     bumpMap.wrapS = THREE.RepeatWrapping;
     bumpMap.wrapT = THREE.RepeatWrapping;
-    bumpMap.repeat.set(1.5, 1.35);
+    bumpMap.repeat.set(3.0, 4.3);
     bumpMap.anisotropy = maxAniso;
 
     return { colorMap, bumpMap };
   }
+
+  function createRadialBrushedCapMap() {
+    const size = 256;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    const cx = size / 2;
+    const cy = size / 2;
+    const grad = ctx.createConicGradient(0.4, cx, cy);
+    grad.addColorStop(0.00, '#c29238');
+    grad.addColorStop(0.18, '#fbe39e');
+    grad.addColorStop(0.32, '#fff5d1');
+    grad.addColorStop(0.50, '#b5842a');
+    grad.addColorStop(0.68, '#fae096');
+    grad.addColorStop(0.84, '#fff2c4');
+    grad.addColorStop(1.00, '#c29238');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  const radialBrushedCapMap = createRadialBrushedCapMap();
 
   const whiteSidingMaps = createWhiteSidingTextures();
   const whiteSidingWallMat = new THREE.MeshStandardMaterial({
@@ -2645,6 +2695,15 @@ include '../includes/header.php';
       envMapIntensity: standoffSpec.envMapIntensity ?? 1.25
     });
 
+    const standoffCapMat = standoffMat.clone();
+    if (state.standoff_finish === 'gold' || state.standoff_finish === 'silver') {
+      standoffCapMat.map = radialBrushedCapMap;
+      if (state.standoff_finish === 'gold') {
+        standoffCapMat.color.setHex(0xffffff);
+      }
+      standoffCapMat.needsUpdate = true;
+    }
+
     const gasketMat = new THREE.MeshStandardMaterial({
       color: 0x0b0c0e,
       roughness: 0.88,
@@ -2706,7 +2765,7 @@ include '../includes/header.php';
       frontWasher.position.set(cx, cy, frontFaceZ + 0.006);
       standoffsCapLayer.add(frontWasher);
 
-      const cap = new THREE.Mesh(capGeo.clone(), standoffMat.clone());
+      const cap = new THREE.Mesh(capGeo.clone(), standoffCapMat.clone());
       cap.position.set(cx, cy, frontFaceZ + 0.012);
       cap.castShadow = true;
       standoffsCapLayer.add(cap);
@@ -2730,6 +2789,7 @@ include '../includes/header.php';
     capGeo.dispose();
     contactGeo.dispose();
     standoffMat.dispose();
+    standoffCapMat.dispose();
     gasketMat.dispose();
 
     // ─── 2. Black Sintra PVC Backing Layer (CNC Cut Mode Only) ───────────
@@ -2982,9 +3042,13 @@ include '../includes/header.php';
   const CAM_PRESETS = {
     front:   { pos: [0, 0.05, 8.6],   look: [0, 0, 0] },
     angle:   { pos: [4.3, 2.1, 7.5],  look: [0, 0, 0] },
+    back:    { pos: [0, 0.05, -8.6],  look: [0, 0, 0] },
     profile: { pos: [7.8, 0.35, 2.2], look: [0, 0, 0] },
     mounts:  { pos: [2.6, 1.65, 3.6], look: [1.8, 1.0, 0] }
   };
+
+  controls.autoRotate = false;
+  controls.autoRotateSpeed = 3.2;
 
   function applyCameraPreset(camKey) {
     currentCamKey = camKey || 'front';
@@ -3012,16 +3076,32 @@ include '../includes/header.php';
     cameraAnimating = true;
   }
 
-  document.querySelectorAll('.cam-btn').forEach(btn => {
+  const btnSpin360 = document.getElementById('btnSpin360');
+
+  document.querySelectorAll('.cam-rect-btn[data-cam]').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+      controls.autoRotate = false;
+      btnSpin360?.classList.remove('active');
+      document.querySelectorAll('.cam-rect-btn[data-cam]').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       applyCameraPreset(btn.dataset.cam);
     });
   });
 
+  btnSpin360?.addEventListener('click', () => {
+    const nextSpin = !controls.autoRotate;
+    controls.autoRotate = nextSpin;
+    cameraAnimating = false;
+    btnSpin360.classList.toggle('active', nextSpin);
+    if (nextSpin) {
+      document.querySelectorAll('.cam-rect-btn[data-cam]').forEach(b => b.classList.remove('active'));
+    }
+  });
+
   controls.addEventListener('start', () => {
     cameraAnimating = false;
+    controls.autoRotate = false;
+    btnSpin360?.classList.remove('active');
   });
 
   let explodeProgress = 0;
@@ -3060,6 +3140,7 @@ include '../includes/header.php';
       wallGroup.position.z          = -0.62 - explodeProgress * 1.50;
     }
 
+    wallGroup.visible = (camera.position.z > -0.45);
     controls.update();
     renderer.render(scene, camera);
   }
@@ -3092,6 +3173,10 @@ include '../includes/header.php';
     state.hst_cad = Math.round(state.subtotal_cad * 0.15 * 100) / 100;
     state.total_cad = Math.round((state.subtotal_cad + state.hst_cad) * 100) / 100;
 
+    const fmtDisplayPrice = (Number.isInteger(state.subtotal_cad) ? String(state.subtotal_cad) : state.subtotal_cad.toFixed(2)) + ' CAD';
+    const elPriceHero = document.getElementById('plaque-price-hero');
+    if (elPriceHero) elPriceHero.textContent = fmtDisplayPrice;
+
     const fmtSub = '$' + state.subtotal_cad.toFixed(2);
     const fmtHst = '$' + state.hst_cad.toFixed(2);
     const fmtTot = '$' + state.total_cad.toFixed(2) + ' CAD';
@@ -3112,12 +3197,12 @@ include '../includes/header.php';
       submitLabel.textContent = state.payment_method === 'interac' ? 'Order via Interac' : 'Order now';
     }
 
-    // Update dynamic prices inside size & construction selects
+    // Update dynamic prices inside size & construction selects (without $ sign)
     const selectConstruction = document.getElementById('selectConstructionStyle');
     if (selectConstruction) {
       const cncOpt = selectConstruction.querySelector('option[value="cnc_cut_acm"]');
       if (cncOpt) {
-        cncOpt.textContent = `CNC cut ACM (+$${sizeSpec.cncSurcharge || 10} CAD)`;
+        cncOpt.textContent = `CNC cut ACM (+${sizeSpec.cncSurcharge || 10} CAD)`;
       }
     }
 
@@ -3126,13 +3211,24 @@ include '../includes/header.php';
       Array.from(selectSize.options).forEach(opt => {
         const sSpec = CATALOG.sizes[opt.value];
         if (sSpec) {
-          const displayPrice = sSpec.price + (isCncCut ? (sSpec.cncSurcharge || 0) : 0);
-          opt.textContent = `${sSpec.shortLabel} ($${displayPrice})`;
+          opt.textContent = sSpec.shortLabel;
         }
       });
     }
 
-    // Update viewer footer summaries
+    const elSizePill = document.getElementById('viewer-size-pill');
+    if (elSizePill && sizeSpec.dimsLabel) {
+      elSizePill.textContent = sizeSpec.dimsLabel;
+    }
+
+    const elConstructionDesc = document.getElementById('viewer-construction-desc');
+    if (elConstructionDesc) {
+      elConstructionDesc.textContent = isCncCut
+        ? 'CNC cut ACM with inlaid acrylic & Sintra backing, plus standoffs.'
+        : 'ACM with raised acrylic digits, plus standoffs.';
+    }
+
+    // Update viewer footer summaries (kept safe if removed)
     const backingDetail = isCncCut
       ? `${sintraSpec.shortName} • 2 Lateral ${standoffSpec.shortName} Standoffs`
       : `2 Lateral ${standoffSpec.shortName} Standoffs`;
@@ -3309,19 +3405,28 @@ include '../includes/header.php';
     updatePricingAndSummaryUI();
   });
 
-  // Assembly Exploded View Toggle
-  document.getElementById('assemblyToggle')?.addEventListener('change', (e) => {
-    state.exploded = e.target.checked;
+  // Assembly Exploded / Assemble Mode Buttons
+  const btnViewExploded = document.getElementById('btnViewExploded');
+  const btnViewAssemble = document.getElementById('btnViewAssemble');
+
+  function setExplodedMode(isExploded) {
+    state.exploded = Boolean(isExploded);
+    btnViewExploded?.classList.toggle('active', state.exploded);
+    btnViewAssemble?.classList.toggle('active', !state.exploded);
+
     const legendPill = document.getElementById('assemblyLegendPill');
     if (legendPill) {
       legendPill.classList.toggle('d-none', !state.exploded);
     }
-    if (state.exploded) {
-      const angleBtn = document.querySelector('[data-cam="angle"]');
+    if (state.exploded && currentCamKey === 'front') {
+      const angleBtn = document.querySelector('.cam-rect-btn[data-cam="angle"]');
       if (angleBtn) angleBtn.click();
     }
     dispatchPlaqueUpdate();
-  });
+  }
+
+  btnViewExploded?.addEventListener('click', () => setExplodedMode(true));
+  btnViewAssemble?.addEventListener('click', () => setExplodedMode(false));
 
   ['shippingAddress1', 'shippingAddress2', 'shippingCity', 'shippingProvince', 'shippingPostal', 'customerName', 'customerEmail', 'customerPhone', 'shippingCountry', 'shippingNotes'].forEach(id => {
     const el = document.getElementById(id);
