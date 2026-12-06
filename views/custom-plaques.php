@@ -26,8 +26,12 @@ include '../includes/header.php';
 </script>
 
 <style>
+  body {
+    background-color: #000000 !important;
+  }
+
   .plaque-config-page {
-    background: radial-gradient(circle at 15% 15%, #1e293b 0%, #0b0f19 60%, #060911 100%);
+    background: #000000;
     min-height: 100vh;
     padding-top: 180px;
     padding-bottom: 64px;
@@ -62,18 +66,18 @@ include '../includes/header.php';
   }
 
   .viewer-card {
-    background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(9, 13, 24, 0.96));
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 24px;
+    background: #141312;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
   }
 
   #plaque-canvas-container {
     position: relative;
     width: 100%;
     height: 510px;
-    background: radial-gradient(circle at 50% 42%, #263248 0%, #111827 65%, #090d16 100%);
+    background: #f3f3f1;
     cursor: grab;
     overflow: hidden;
   }
@@ -120,18 +124,19 @@ include '../includes/header.php';
 
   .cam-btn-group {
     display: inline-flex;
-    background: rgba(15, 23, 42, 0.82);
+    background: rgba(24, 24, 27, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
     padding: 4px;
     backdrop-filter: blur(10px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     gap: 4px;
   }
 
   .cam-btn {
     background: transparent;
     border: none;
-    color: #cbd5e1;
+    color: #e4e4e7;
     font-size: 0.76rem;
     font-weight: 600;
     padding: 6px 13px;
@@ -141,27 +146,28 @@ include '../includes/header.php';
 
   .cam-btn:hover {
     color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.12);
   }
 
   .cam-btn.active {
-    background: #3b82f6;
+    background: #3f3f46;
     color: #ffffff;
-    box-shadow: 0 2px 10px rgba(59, 130, 246, 0.45);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
   }
 
   .assembly-switch-pill {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(24, 24, 27, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.15);
     padding: 7px 15px;
     border-radius: 999px;
     backdrop-filter: blur(10px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     font-size: 0.78rem;
     font-weight: 600;
-    color: #e2e8f0;
+    color: #f4f4f5;
     cursor: pointer;
     user-select: none;
   }
@@ -170,52 +176,22 @@ include '../includes/header.php';
     cursor: pointer;
   }
 
-  /* Real-World Environment Simulation Toolbar */
-  .viewer-env-bar {
-    background: linear-gradient(90deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 10px 16px;
-  }
-
-  .env-btn-group {
-    display: inline-flex;
-    background: rgba(15, 23, 42, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 999px;
-    padding: 3px;
-    gap: 3px;
-  }
-
-  .env-btn {
-    background: transparent;
-    border: none;
-    color: #94a3b8;
-    font-size: 0.73rem;
-    font-weight: 600;
-    padding: 5px 12px;
-    border-radius: 999px;
-    transition: all 0.2s ease;
+  .viewer-hint-pill {
     display: inline-flex;
     align-items: center;
-    cursor: pointer;
-    user-select: none;
-    line-height: 1.2;
-    white-space: nowrap;
-  }
-
-  .env-btn:hover {
-    color: #f8fafc;
-    background: rgba(255, 255, 255, 0.08);
-  }
-
-  .env-btn.active {
-    background: #0284c7;
-    color: #ffffff;
-    box-shadow: 0 2px 10px rgba(2, 132, 199, 0.45);
+    background: rgba(24, 24, 27, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f4f4f5;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   }
 
   .price-breakdown-bar {
-    background: rgba(15, 23, 42, 0.96);
+    background: #141312;
     border-top: 1px solid rgba(255, 255, 255, 0.09);
     padding: 18px 22px;
   }
@@ -950,38 +926,12 @@ include '../includes/header.php';
       <div class="col-lg-7">
         <div class="viewer-sticky-wrap">
           <div class="viewer-card">
-            <!-- Architectural Environment Simulation Bar -->
-            <div class="viewer-env-bar d-flex align-items-center justify-content-between flex-wrap gap-2">
-              <div class="d-flex align-items-center gap-2 flex-wrap">
-                <span class="small text-secondary text-uppercase fw-bold d-flex align-items-center" style="font-size: 0.69rem; letter-spacing: 0.8px;">
-                  <i class="bi bi-eye-fill text-info me-1"></i> Real Environment:
-                </span>
-                <div class="env-btn-group" role="group" aria-label="Preview in real-world environment">
-                  <button type="button" class="env-btn active" data-env="studio" title="Neutral 3D studio backdrop">
-                    <i class="bi bi-display me-1"></i> Studio
-                  </button>
-                  <button type="button" class="env-btn" data-env="casa" title="Modern residential siding facade with wall sconce">
-                    <i class="bi bi-house-door-fill me-1"></i> House Facade
-                  </button>
-                  <button type="button" class="env-btn" data-env="barda" title="Stacked stone perimeter wall with concrete coping">
-                    <i class="bi bi-bricks me-1"></i> Stone Wall
-                  </button>
-                  <button type="button" class="env-btn" data-env="entrada" title="Modern entrance door with stainless pull bar & doorbell">
-                    <i class="bi bi-door-closed-fill me-1"></i> Front Entry
-                  </button>
-                </div>
-              </div>
-              <span class="small text-secondary d-none d-md-inline" id="env-description-hint" style="font-size: 0.72rem;">
-                Neutral 3D studio backdrop
-              </span>
-            </div>
-
             <!-- 3D WebGL Canvas Wrapper -->
             <div id="plaque-canvas-container">
               <!-- Top Overlay: Live Specs & Assembly View Switch -->
               <div class="viewer-overlay-top">
-                <span class="badge bg-dark bg-opacity-75 border border-secondary border-opacity-50 rounded-pill px-3 py-2" id="viewer-spec-pill">
-                  <i class="bi bi-layers me-1 text-info"></i>
+                <span class="badge rounded-pill px-3 py-2" id="viewer-spec-pill" style="background: rgba(24, 24, 27, 0.88); border: 1px solid rgba(255, 255, 255, 0.14); color: #f4f4f5; backdrop-filter: blur(10px); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);">
+                  <i class="bi bi-layers me-1 text-warning"></i>
                   <span id="viewer-spec-text">House Plaque &bull; Medium (10" &times; 15")</span>
                 </span>
 
@@ -1008,7 +958,7 @@ include '../includes/header.php';
                   <button type="button" class="cam-btn" data-cam="mounts">Mounts</button>
                 </div>
 
-                <span class="small text-light opacity-75 d-none d-sm-inline" style="font-size: 0.75rem;">
+                <span class="viewer-hint-pill d-none d-sm-inline-flex">
                   <i class="bi bi-arrows-move me-1"></i> Drag to orbit &bull; Scroll to zoom
                 </span>
               </div>
@@ -1258,7 +1208,7 @@ include '../includes/header.php';
   const state = {
     delivery_method: '',
     payment_method: 'helcim',
-    environment: 'studio',
+    environment: 'white_siding',
     plaque_type: 'house',
     construction_style: 'raised_acrylic',
     font_style: 'athletic_block',
@@ -1375,13 +1325,13 @@ include '../includes/header.php';
       mirror_gold: {
         name: 'Mirror Gold Acrylic',
         shortName: 'Mirror Gold',
-        color: 0xd99b16,
-        metalness: 0.96,
-        roughness: 0.08,
-        envMapIntensity: 1.35,
+        color: 0xd9a84a,
+        metalness: 0.95,
+        roughness: 0.09,
+        envMapIntensity: 1.30,
         isMirror: true,
         mirrorTint: 'gold',
-        mirrorSpecular: 0xd99e1a
+        mirrorSpecular: 0xffe4a0
       },
       mirror_silver: {
         name: 'Mirror Silver Acrylic',
@@ -1443,10 +1393,10 @@ include '../includes/header.php';
       gold: {
         name: 'Gold Standoffs',
         shortName: 'Gold',
-        color: 0xc9931a,
+        color: 0xdcb056,
         metalness: 0.94,
-        roughness: 0.20,
-        envMapIntensity: 1.30
+        roughness: 0.22,
+        envMapIntensity: 1.25
       },
       silver: {
         name: 'Silver Standoffs',
@@ -1458,21 +1408,9 @@ include '../includes/header.php';
       }
     },
     environments: {
-      studio: {
-        name: 'Studio',
-        hint: 'Neutral 3D studio backdrop with balanced lighting'
-      },
-      casa: {
-        name: 'House Facade',
-        hint: 'Modern residential siding facade with warm exterior wall sconce'
-      },
-      barda: {
-        name: 'Stone Wall',
-        hint: 'Exterior stacked stone masonry wall with concrete coping cap'
-      },
-      entrada: {
-        name: 'Front Entry',
-        hint: 'Modern front door entryway with tall pull bar handle & smart doorbell'
+      white_siding: {
+        name: 'White Siding',
+        hint: 'Exterior white horizontal clapboard siding backdrop'
       }
     }
   };
@@ -1562,6 +1500,7 @@ include '../includes/header.php';
   // ─── Three.js Scene & Studio Reflection Environment Setup ──────────────
   const container = document.getElementById('plaque-canvas-container');
   const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf3f3f1);
 
   const camera = new THREE.PerspectiveCamera(36, container.clientWidth / container.clientHeight, 0.1, 100);
   camera.position.set(0, 0.05, 8.6);
@@ -1572,7 +1511,7 @@ include '../includes/header.php';
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.96;
+  renderer.toneMappingExposure = 1.0;
   container.appendChild(renderer.domElement);
 
   // PMREM + RoomEnvironment for realistic metallic & beveled-edge reflections
@@ -1591,11 +1530,12 @@ include '../includes/header.php';
     const lut = new Uint8ClampedArray(256 * 3);
     const stops = finishKey === 'mirror_gold'
       ? [
-          { t: 0.00, r: 18,  g: 10,  b: 0   }, // Deep dark espresso-gold shadows
-          { t: 0.25, r: 88,  g: 52,  b: 4   }, // Warm bronze-gold mid-shadows
-          { t: 0.52, r: 176, g: 120, b: 12  }, // Rich 24K burnished gold
-          { t: 0.78, r: 224, g: 168, b: 26  }, // Radiant yellow mirror gold
-          { t: 1.00, r: 244, g: 194, b: 48  }  // Warm saturated gold highlight (never clips white)
+          { t: 0.00, r: 78,  g: 55,  b: 20  }, // Deep warm bronze-gold shadows (dark windows/roofs)
+          { t: 0.28, r: 146, g: 108, b: 44  }, // Shaded building facades & road
+          { t: 0.56, r: 206, g: 159, b: 74  }, // Dominant warm sunlit architectural gold
+          { t: 0.80, r: 238, g: 199, b: 118 }, // Bright champagne gold sky & sunlit walls
+          { t: 0.94, r: 252, g: 228, b: 168 }, // Bright golden sheen
+          { t: 1.00, r: 255, g: 249, b: 226 }  // Crisp localized sunflare peak
         ]
       : [
           { t: 0.00, r: 16,  g: 20,  b: 28  }, // Deep chrome charcoal
@@ -1640,119 +1580,7 @@ include '../includes/header.php';
     return canvas;
   }
 
-  function paintStudioCubeFace(faceIndex, size) {
-    const canvas = document.createElement('canvas');
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext('2d');
-    const S = size;
-
-    // Gallery walls with balanced dynamic range so gold reflections never clip white
-    const wallGrad = ctx.createLinearGradient(0, 0, 0, S);
-    wallGrad.addColorStop(0.0, '#101218');
-    wallGrad.addColorStop(0.55, '#1d222b');
-    wallGrad.addColorStop(1.0, '#090a0d');
-    ctx.fillStyle = wallGrad;
-    ctx.fillRect(0, 0, S, S);
-
-    if (faceIndex === 2) {
-      // +Y Ceiling with soft diffused studio light panels
-      ctx.fillStyle = '#14171d';
-      ctx.fillRect(0, 0, S, S);
-      ctx.fillStyle = '#cfd6df';
-      ctx.fillRect(S * 0.16, S * 0.22, S * 0.68, S * 0.16);
-      ctx.fillRect(S * 0.16, S * 0.62, S * 0.68, S * 0.16);
-    } else if (faceIndex === 3) {
-      // -Y Satin studio floor
-      const floorGrad = ctx.createRadialGradient(S * 0.5, S * 0.5, S * 0.05, S * 0.5, S * 0.5, S * 0.65);
-      floorGrad.addColorStop(0, '#505764');
-      floorGrad.addColorStop(1, '#101216');
-      ctx.fillStyle = floorGrad;
-      ctx.fillRect(0, 0, S, S);
-    } else if (faceIndex === 4) {
-      // +Z Directly IN FRONT of the plaque: Architectural studio window + controlled highlights
-      const winLeft = S * 0.14;
-      const winTop = S * 0.06;
-      const winW = S * 0.72;
-      const winH = S * 0.76;
-
-      // Balanced overcast-daylight glass gradient (preserves saturated gold reflection)
-      const skyGrad = ctx.createLinearGradient(0, winTop, 0, winTop + winH);
-      skyGrad.addColorStop(0.0, '#728094');
-      skyGrad.addColorStop(0.48, '#b8c3cf');
-      skyGrad.addColorStop(0.74, '#95a1ae');
-      skyGrad.addColorStop(1.0, '#363e49');
-      ctx.fillStyle = skyGrad;
-      ctx.fillRect(winLeft, winTop, winW, winH);
-
-      // Soft sculpted clouds inside upper window panes
-      ctx.fillStyle = 'rgba(222, 228, 236, 0.85)';
-      [[0.32, 0.24, 0.14, 0.06], [0.58, 0.20, 0.17, 0.07], [0.46, 0.34, 0.16, 0.05]].forEach(([cx, cy, rx, ry]) => {
-        ctx.beginPath();
-        ctx.ellipse(S * cx, S * cy, S * rx, S * ry, 0, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Architectural city/treeline silhouette across lower window panes
-      ctx.fillStyle = '#1c222a';
-      ctx.beginPath();
-      ctx.moveTo(winLeft, winTop + winH);
-      const pts = [[0.14, 0.68], [0.22, 0.58], [0.29, 0.62], [0.36, 0.53], [0.44, 0.56], [0.52, 0.65], [0.60, 0.52], [0.68, 0.55], [0.76, 0.60], [0.86, 0.64]];
-      pts.forEach(([px, py]) => ctx.lineTo(S * px, S * py));
-      ctx.lineTo(winLeft + winW, winTop + winH);
-      ctx.closePath();
-      ctx.fill();
-
-      // Razor-sharp dark steel window frame & mullions
-      ctx.strokeStyle = '#090a0d';
-      ctx.lineWidth = Math.max(4, S * 0.024);
-      ctx.strokeRect(winLeft, winTop, winW, winH);
-
-      ctx.lineWidth = Math.max(3, S * 0.015);
-      [0.38, 0.62].forEach(vx => {
-        ctx.beginPath();
-        ctx.moveTo(S * vx, winTop);
-        ctx.lineTo(S * vx, winTop + winH);
-        ctx.stroke();
-      });
-      [0.31, 0.56].forEach(hy => {
-        ctx.beginPath();
-        ctx.moveTo(winLeft, S * hy);
-        ctx.lineTo(winLeft + winW, S * hy);
-        ctx.stroke();
-      });
-
-      // Thin crisp diagonal glare reflection across window
-      ctx.fillStyle = 'rgba(232, 237, 244, 0.25)';
-      ctx.beginPath();
-      ctx.moveTo(S * 0.20, winTop);
-      ctx.lineTo(S * 0.31, winTop);
-      ctx.lineTo(S * 0.62, winTop + winH);
-      ctx.lineTo(S * 0.51, winTop + winH);
-      ctx.closePath();
-      ctx.fill();
-
-      // Flanking vertical studio rim strips
-      ctx.fillStyle = '#c8d0da';
-      ctx.fillRect(S * 0.04, S * 0.12, S * 0.042, S * 0.72);
-      ctx.fillRect(S * 0.918, S * 0.12, S * 0.042, S * 0.72);
-    } else if (faceIndex === 0 || faceIndex === 1) {
-      // +X / -X Side gallery walls with architectural light columns
-      ctx.fillStyle = '#bcc6d2';
-      ctx.fillRect(S * 0.18, S * 0.12, S * 0.08, S * 0.72);
-      ctx.fillRect(S * 0.74, S * 0.12, S * 0.08, S * 0.72);
-      ctx.fillStyle = '#788290';
-      ctx.fillRect(S * 0.42, S * 0.16, S * 0.16, S * 0.64);
-    } else {
-      // -Z Rear dark wall
-      ctx.fillStyle = '#181c24';
-      ctx.fillRect(0, 0, S, S);
-    }
-
-    return canvas;
-  }
-
-  function paintOutdoorCubeFace(faceIndex, size) {
+  function paintStreetMirrorCubeFace(faceIndex, size) {
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
@@ -1760,96 +1588,193 @@ include '../includes/header.php';
     const S = size;
 
     if (faceIndex === 2) {
-      // +Y Open sky canopy with soft clouds
-      const skyGrad = ctx.createRadialGradient(S * 0.5, S * 0.35, S * 0.05, S * 0.5, S * 0.5, S * 0.75);
-      skyGrad.addColorStop(0.0, '#d8e0ea');
-      skyGrad.addColorStop(0.45, '#a8b8ca');
-      skyGrad.addColorStop(1.0, '#5e7088');
+      // +Y Open bright sky canopy
+      const skyGrad = ctx.createRadialGradient(S * 0.5, S * 0.4, S * 0.05, S * 0.5, S * 0.5, S * 0.78);
+      skyGrad.addColorStop(0.0, '#eff3f8');
+      skyGrad.addColorStop(0.55, '#cfd8e4');
+      skyGrad.addColorStop(1.0, '#9ba8b8');
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, S, S);
       return canvas;
     }
 
     if (faceIndex === 3) {
-      // -Y Pavement & lawn below
+      // -Y Sunlit street asphalt
       const groundGrad = ctx.createLinearGradient(0, 0, 0, S);
-      groundGrad.addColorStop(0.0, '#2c333b');
-      groundGrad.addColorStop(0.5, '#1d2228');
-      groundGrad.addColorStop(1.0, '#121519');
+      groundGrad.addColorStop(0.0, '#727982');
+      groundGrad.addColorStop(0.5, '#596069');
+      groundGrad.addColorStop(1.0, '#3e434a');
       ctx.fillStyle = groundGrad;
       ctx.fillRect(0, 0, S, S);
       return canvas;
     }
 
-    // Horizon faces (+X, -X, +Z front, -Z rear)
-    const horizonY = S * 0.58;
+    // Horizon faces (+X, -X, +Z front heritage streetscape, -Z rear)
+    const horizonY = S * 0.72;
     const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
-    skyGrad.addColorStop(0.0, '#4d6078');
-    skyGrad.addColorStop(0.45, '#8697aa');
-    skyGrad.addColorStop(0.85, '#bcc6d2');
-    skyGrad.addColorStop(1.0, '#cfd6df');
+    skyGrad.addColorStop(0.0, '#dce2ea');
+    skyGrad.addColorStop(0.55, '#e8edf3');
+    skyGrad.addColorStop(1.0, '#eef2f6');
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, S, horizonY);
 
-    const groundGrad = ctx.createLinearGradient(0, horizonY, 0, S);
-    groundGrad.addColorStop(0.0, '#444c56');
-    groundGrad.addColorStop(0.45, '#252a30');
-    groundGrad.addColorStop(1.0, '#111317');
-    ctx.fillStyle = groundGrad;
+    // Subtle sunlit street across lower third
+    const roadGrad = ctx.createLinearGradient(0, horizonY, 0, S);
+    roadGrad.addColorStop(0.0, '#7e8690');
+    roadGrad.addColorStop(0.35, '#68707a');
+    roadGrad.addColorStop(1.0, '#50565f');
+    ctx.fillStyle = roadGrad;
     ctx.fillRect(0, horizonY, S, S - horizonY);
 
-    if (faceIndex === 4) {
-      // +Z Front-facing outdoor scene directly across from the plaque
-      const sunGrad = ctx.createRadialGradient(S * 0.72, S * 0.22, S * 0.02, S * 0.72, S * 0.22, S * 0.26);
-      sunGrad.addColorStop(0.0, 'rgba(235,240,245,0.9)');
-      sunGrad.addColorStop(0.35, 'rgba(210,220,230,0.5)');
-      sunGrad.addColorStop(1.0, 'rgba(210,220,230,0)');
-      ctx.fillStyle = sunGrad;
-      ctx.fillRect(0, 0, S, horizonY);
+    // Sidewalk & curb line
+    ctx.fillStyle = '#aeb6c0';
+    ctx.fillRect(0, horizonY - S * 0.015, S, S * 0.022);
+    ctx.fillStyle = '#484e56';
+    ctx.fillRect(0, horizonY + S * 0.007, S, S * 0.008);
 
-      // Sculpted clouds across sky
-      ctx.fillStyle = '#dde3ea';
-      [[0.22, 0.26, 0.16, 0.05], [0.34, 0.23, 0.14, 0.06], [0.52, 0.30, 0.19, 0.055], [0.80, 0.34, 0.13, 0.045]].forEach(([cx, cy, rx, ry]) => {
-        ctx.beginPath();
-        ctx.ellipse(S * cx, S * cy, S * rx, S * ry, 0, 0, Math.PI * 2);
-        ctx.fill();
+    if (faceIndex === 4) {
+      // +Z Directly across the street from the plaque: heritage 2-story townhouses + utility pole + sunlit gleam
+
+      // Left 2.5-story corner heritage building (x: 0.06..0.46, y: 0.24..0.72)
+      const b1X = S * 0.06;
+      const b1Y = S * 0.24;
+      const b1W = S * 0.40;
+      const b1H = horizonY - b1Y;
+
+      // Side shaded wall + front sunlit wall
+      ctx.fillStyle = '#636a73';
+      ctx.fillRect(b1X, b1Y, b1W * 0.24, b1H);
+      ctx.fillStyle = '#a8afb8';
+      ctx.fillRect(b1X + b1W * 0.24, b1Y, b1W * 0.76, b1H);
+
+      // Horizontal clapboard siding lines across building facade
+      ctx.fillStyle = 'rgba(40, 45, 52, 0.14)';
+      for (let sy = b1Y + S * 0.03; sy < horizonY; sy += S * 0.016) {
+        ctx.fillRect(b1X, sy, b1W, Math.max(1, S * 0.002));
+      }
+
+      // Roof cornice & parapet
+      ctx.fillStyle = '#2d3239';
+      ctx.fillRect(b1X - S * 0.008, b1Y - S * 0.02, b1W + S * 0.016, S * 0.026);
+      ctx.fillStyle = '#3d434c';
+      ctx.fillRect(b1X + b1W * 0.12, b1Y - S * 0.065, S * 0.045, S * 0.045);
+      ctx.fillRect(b1X + b1W * 0.72, b1Y - S * 0.055, S * 0.04, S * 0.035);
+
+      // Dark framed sash window grid (2 upper stories × 4 bays)
+      const b1FaceX = b1X + b1W * 0.27;
+      const b1FaceW = b1W * 0.70;
+      [0.29, 0.46].forEach((wyFrac) => {
+        for (let col = 0; col < 4; col++) {
+          const wx = b1FaceX + col * (b1FaceW / 4) + S * 0.012;
+          const wy = S * wyFrac;
+          const ww = S * 0.048;
+          const wh = S * 0.115;
+          ctx.fillStyle = '#23282e';
+          ctx.fillRect(wx, wy, ww, wh);
+          ctx.strokeStyle = '#d8dee6';
+          ctx.lineWidth = Math.max(1.5, S * 0.004);
+          ctx.strokeRect(wx, wy, ww, wh);
+          // Window sash divider
+          ctx.beginPath();
+          ctx.moveTo(wx, wy + wh * 0.48);
+          ctx.lineTo(wx + ww, wy + wh * 0.48);
+          ctx.stroke();
+        }
       });
 
-      // Architectural neighboring house silhouette across the street
-      ctx.fillStyle = '#181c22';
+      // Lower porch doorway & shaded steps
+      ctx.fillStyle = '#2e333b';
+      ctx.fillRect(b1FaceX + S * 0.015, S * 0.60, S * 0.055, S * 0.11);
+      ctx.fillRect(b1FaceX + b1FaceW * 0.54, S * 0.60, S * 0.11, S * 0.11);
+
+      // Right heritage townhouses receding in gentle perspective (x: 0.52..0.98)
+      const rightBuildings = [
+        { x: 0.52, w: 0.21, y: 0.30, wall: '#8f96a0', roof: '#343942' },
+        { x: 0.73, w: 0.25, y: 0.35, wall: '#787f8a', roof: '#2c3138' }
+      ];
+      rightBuildings.forEach((rb) => {
+        const rx = S * rb.x;
+        const ry = S * rb.y;
+        const rw = S * rb.w;
+        const rh = horizonY - ry;
+        ctx.fillStyle = rb.wall;
+        ctx.fillRect(rx, ry, rw, rh);
+
+        // Pitched gable roof silhouette
+        ctx.fillStyle = rb.roof;
+        ctx.beginPath();
+        ctx.moveTo(rx - S * 0.006, ry);
+        ctx.lineTo(rx + rw * 0.5, ry - S * 0.08);
+        ctx.lineTo(rx + rw + S * 0.006, ry);
+        ctx.closePath();
+        ctx.fill();
+
+        // Gable dormer & chimney
+        ctx.fillStyle = '#474d57';
+        ctx.fillRect(rx + rw * 0.74, ry - S * 0.10, S * 0.032, S * 0.05);
+
+        // 2 rows of dark framed townhouse windows
+        [ry + S * 0.035, ry + S * 0.175].forEach((wy) => {
+          for (let c = 0; c < 3; c++) {
+            const wx = rx + rw * (0.14 + c * 0.28);
+            const ww = rw * 0.19;
+            const wh = S * 0.095;
+            ctx.fillStyle = '#21252b';
+            ctx.fillRect(wx, wy, ww, wh);
+            ctx.strokeStyle = '#cbd2dc';
+            ctx.lineWidth = Math.max(1.2, S * 0.003);
+            ctx.strokeRect(wx, wy, ww, wh);
+          }
+        });
+      });
+
+      // Utility pole & crossarm between left building and townhouses
+      ctx.fillStyle = '#2a2e34';
+      ctx.fillRect(S * 0.482, S * 0.16, S * 0.015, horizonY - S * 0.15);
+      ctx.fillRect(S * 0.455, S * 0.21, S * 0.070, S * 0.008);
+      ctx.strokeStyle = 'rgba(42, 46, 52, 0.45)';
+      ctx.lineWidth = Math.max(1, S * 0.002);
       ctx.beginPath();
-      ctx.moveTo(S * 0.28, horizonY);
-      ctx.lineTo(S * 0.28, S * 0.43);
-      ctx.lineTo(S * 0.48, S * 0.33);
-      ctx.lineTo(S * 0.68, S * 0.43);
-      ctx.lineTo(S * 0.68, horizonY);
+      ctx.moveTo(0, S * 0.214);
+      ctx.quadraticCurveTo(S * 0.24, S * 0.245, S * 0.488, S * 0.214);
+      ctx.quadraticCurveTo(S * 0.74, S * 0.245, S, S * 0.22);
+      ctx.stroke();
+
+      // Sunlit perspective curb & street shadow lines
+      ctx.fillStyle = 'rgba(35, 40, 48, 0.22)';
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY + S * 0.015);
+      ctx.lineTo(S, horizonY + S * 0.055);
+      ctx.lineTo(S, horizonY + S * 0.085);
+      ctx.lineTo(0, horizonY + S * 0.035);
       ctx.closePath();
       ctx.fill();
 
-      // Reflected window panes on neighboring house
-      ctx.fillStyle = '#cbd5e1';
-      ctx.fillRect(S * 0.36, S * 0.44, S * 0.09, S * 0.10);
-      ctx.fillRect(S * 0.51, S * 0.44, S * 0.09, S * 0.10);
-      ctx.fillRect(S * 0.45, S * 0.37, S * 0.06, S * 0.04);
-
-      // Tree canopies framing neighboring home
-      ctx.fillStyle = '#0f1216';
-      [[0.08, 0.49, 0.11], [0.18, 0.45, 0.12], [0.25, 0.51, 0.09], [0.74, 0.48, 0.11], [0.85, 0.44, 0.13], [0.94, 0.50, 0.10]].forEach(([tx, ty, tr]) => {
-        ctx.beginPath();
-        ctx.arc(S * tx, S * ty, S * tr, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      // Curb reflection stripe
-      ctx.fillStyle = '#7e8896';
-      ctx.fillRect(0, horizonY + S * 0.04, S, S * 0.035);
+      // Localized warm solar gleam across the building facade (matches reference glint)
+      const flareGrad = ctx.createRadialGradient(S * 0.56, S * 0.52, S * 0.005, S * 0.56, S * 0.52, S * 0.24);
+      flareGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.96)');
+      flareGrad.addColorStop(0.18, 'rgba(255, 252, 240, 0.78)');
+      flareGrad.addColorStop(0.50, 'rgba(248, 242, 224, 0.28)');
+      flareGrad.addColorStop(1.0, 'rgba(248, 242, 224, 0)');
+      ctx.fillStyle = flareGrad;
+      ctx.fillRect(S * 0.26, S * 0.22, S * 0.60, S * 0.60);
     } else {
-      // Side / rear horizon trees for seamless orbiting reflection
-      ctx.fillStyle = '#161a20';
-      for (let t = 0; t < 6; t++) {
-        ctx.beginPath();
-        ctx.arc(S * (0.08 + t * 0.17), horizonY - S * (0.04 + (t % 2) * 0.05), S * 0.11, 0, Math.PI * 2);
-        ctx.fill();
+      // Side & rear neighborhood buildings & trees for continuous orbiting reflections
+      for (let b = 0; b < 4; b++) {
+        const bx = S * (0.04 + b * 0.24);
+        const bh = S * (0.28 + (b % 2) * 0.08);
+        const by = horizonY - bh;
+        const bw = S * 0.20;
+        ctx.fillStyle = b % 2 === 0 ? '#858d98' : '#6f7782';
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.fillStyle = '#2d3239';
+        ctx.fillRect(bx, by - S * 0.015, bw, S * 0.018);
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 2; c++) {
+            ctx.fillStyle = '#22262c';
+            ctx.fillRect(bx + bw * (0.20 + c * 0.42), by + S * (0.04 + r * 0.11), bw * 0.24, S * 0.075);
+          }
+        }
       }
     }
 
@@ -1857,9 +1782,8 @@ include '../includes/header.php';
   }
 
   function getMirrorCubeMap(envKey, finishKey) {
-    const mode = envKey === 'studio' ? 'studio' : 'outdoor';
     const tier = finishKey === 'mirror_silver' ? 'mirror_silver' : 'mirror_gold';
-    const cacheKey = `${mode}_${tier}`;
+    const cacheKey = `white_siding_${tier}`;
     if (mirrorCubeMapCache[cacheKey]) {
       return mirrorCubeMapCache[cacheKey];
     }
@@ -1869,9 +1793,7 @@ include '../includes/header.php';
     const faces = [];
 
     for (let i = 0; i < 6; i++) {
-      const rawCanvas = mode === 'studio'
-        ? paintStudioCubeFace(i, size)
-        : paintOutdoorCubeFace(i, size);
+      const rawCanvas = paintStreetMirrorCubeFace(i, size);
       faces.push(applyMirrorLut(rawCanvas, lut));
     }
 
@@ -1894,12 +1816,12 @@ include '../includes/header.php';
   controls.maxDistance = 19.0;
   controls.maxPolarAngle = Math.PI * 0.85;
 
-  // Balanced Studio Lighting preserving rich gold saturation without white clipping
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.32);
+  // Calibrated Studio + Exterior Lighting for crisp white siding and rich champagne-gold mirror acrylic
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.82);
   scene.add(ambientLight);
 
-  const keyLight = new THREE.DirectionalLight(0xfff6e0, 1.48);
-  keyLight.position.set(3.8, 5.2, 6.2);
+  const keyLight = new THREE.DirectionalLight(0xfffbf2, 1.32);
+  keyLight.position.set(2.2, 4.0, 7.6);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.width = 2048;
   keyLight.shadow.mapSize.height = 2048;
@@ -1913,12 +1835,12 @@ include '../includes/header.php';
   keyLight.shadow.camera.bottom = -4.5;
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xbfd7f7, 0.60);
-  fillLight.position.set(-6, 3, 4);
+  const fillLight = new THREE.DirectionalLight(0xf5f7fa, 0.52);
+  fillLight.position.set(-5.5, 2.5, 5.0);
   scene.add(fillLight);
 
-  const rimLight = new THREE.DirectionalLight(0xfde68a, 0.42);
-  rimLight.position.set(0, -5, -4);
+  const rimLight = new THREE.DirectionalLight(0xffeec2, 0.32);
+  rimLight.position.set(0, -4, -3);
   scene.add(rimLight);
 
   // Subtle architectural wall + standoff contact shadow + floating plaque ambient shadow
@@ -1970,9 +1892,9 @@ include '../includes/header.php';
   const wallContactShadowsLayer = new THREE.Group();
   wallGroup.add(wallContactShadowsLayer);
 
-  // ─── Procedural Architectural Environment Textures & Groups ───────────
-  function createCasaTextures() {
-    const size = 512;
+  // ─── Permanent Photorealistic White Horizontal Clapboard Siding Backdrop ───────────
+  function createWhiteSidingTextures() {
+    const size = 1024;
     const colorCanvas = document.createElement('canvas');
     colorCanvas.width = size;
     colorCanvas.height = size;
@@ -1983,372 +1905,100 @@ include '../includes/header.php';
     bumpCanvas.height = size;
     const bCtx = bumpCanvas.getContext('2d');
 
-    cCtx.fillStyle = '#22262f';
+    cCtx.fillStyle = '#f6f6f4';
     cCtx.fillRect(0, 0, size, size);
     bCtx.fillStyle = '#808080';
     bCtx.fillRect(0, 0, size, size);
 
-    const boardH = size / 8;
-    for (let b = 0; b < 8; b++) {
+    const numBoards = 6;
+    const boardH = size / numBoards;
+
+    for (let b = 0; b < numBoards; b++) {
       const y = b * boardH;
+
+      // Subtle downward clapboard slope shading across each plank
       const boardGrad = cCtx.createLinearGradient(0, y, 0, y + boardH);
-      boardGrad.addColorStop(0, '#2b313d');
-      boardGrad.addColorStop(0.85, '#232731');
-      boardGrad.addColorStop(1, '#1b1e25');
+      boardGrad.addColorStop(0.00, '#fdfdfd');
+      boardGrad.addColorStop(0.55, '#f6f6f4');
+      boardGrad.addColorStop(0.96, '#ededeb');
+      boardGrad.addColorStop(1.00, '#d8d8d4');
       cCtx.fillStyle = boardGrad;
-      cCtx.fillRect(0, y, size, boardH - 4);
+      cCtx.fillRect(0, y, size, boardH - 3);
 
-      cCtx.fillStyle = '#3f4756';
-      cCtx.fillRect(0, y, size, 2);
-      bCtx.fillStyle = '#b0b0b0';
-      bCtx.fillRect(0, y, size, 2);
+      // Sloped bump profile per plank
+      const bumpGrad = bCtx.createLinearGradient(0, y, 0, y + boardH);
+      bumpGrad.addColorStop(0.00, '#969696');
+      bumpGrad.addColorStop(0.95, '#b6b6b6');
+      bumpGrad.addColorStop(1.00, '#4a4a4a');
+      bCtx.fillStyle = bumpGrad;
+      bCtx.fillRect(0, y, size, boardH);
 
-      cCtx.fillStyle = '#0f1217';
-      cCtx.fillRect(0, y + boardH - 4, size, 4);
-      bCtx.fillStyle = '#1c1c1c';
-      bCtx.fillRect(0, y + boardH - 4, size, 4);
+      // Fine horizontal brushed wood/vinyl siding striations
+      for (let i = 0; i < 160; i++) {
+        const sx = (i * 173 + b * 41) % size;
+        const sy = y + 5 + ((i * 29) % Math.max(8, boardH - 12));
+        const sw = 70 + (i % 190);
+        const h = 1 + (i % 2);
+        const isLight = i % 3 === 0;
+        cCtx.fillStyle = isLight ? 'rgba(255, 255, 255, 0.45)' : 'rgba(155, 155, 150, 0.085)';
+        cCtx.fillRect(sx, sy, sw, h);
+        if (sx + sw > size) cCtx.fillRect(0, sy, (sx + sw) - size, h);
 
-      for (let i = 0; i < 90; i++) {
-        const sx = (i * 97) % size;
-        const sy = y + 3 + ((i * 31) % (boardH - 8));
-        const sw = 40 + (i % 120);
-        cCtx.fillStyle = 'rgba(255, 255, 255, 0.04)';
-        cCtx.fillRect(sx, sy, sw, 1);
-        if (sx + sw > size) cCtx.fillRect(0, sy, (sx + sw) - size, 1);
+        bCtx.fillStyle = isLight ? 'rgba(255, 255, 255, 0.07)' : 'rgba(0, 0, 0, 0.07)';
+        bCtx.fillRect(sx, sy, sw, h);
+        if (sx + sw > size) bCtx.fillRect(0, sy, (sx + sw) - size, h);
       }
+
+      // Soft drop shadow cast under the lip of the previous board above
+      const lipShadow = cCtx.createLinearGradient(0, y, 0, y + 9);
+      lipShadow.addColorStop(0.0, 'rgba(0, 0, 0, 0.14)');
+      lipShadow.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+      cCtx.fillStyle = lipShadow;
+      cCtx.fillRect(0, y, size, 9);
+
+      // Crisp 1.5px top highlight along the plank edge
+      cCtx.fillStyle = '#ffffff';
+      cCtx.fillRect(0, y + boardH - 4.5, size, 1.5);
+
+      // Sharp underside bevel line between siding planks
+      cCtx.fillStyle = '#a4a4a1';
+      cCtx.fillRect(0, y + boardH - 3, size, 3);
+      bCtx.fillStyle = '#202020';
+      bCtx.fillRect(0, y + boardH - 3, size, 3);
     }
+
+    const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 4);
 
     const colorMap = new THREE.CanvasTexture(colorCanvas);
     colorMap.wrapS = THREE.RepeatWrapping;
     colorMap.wrapT = THREE.RepeatWrapping;
-    colorMap.repeat.set(2.4, 2.8);
+    colorMap.repeat.set(1.5, 1.35);
+    colorMap.anisotropy = maxAniso;
     colorMap.colorSpace = THREE.SRGBColorSpace;
 
     const bumpMap = new THREE.CanvasTexture(bumpCanvas);
     bumpMap.wrapS = THREE.RepeatWrapping;
     bumpMap.wrapT = THREE.RepeatWrapping;
-    bumpMap.repeat.set(2.4, 2.8);
+    bumpMap.repeat.set(1.5, 1.35);
+    bumpMap.anisotropy = maxAniso;
 
     return { colorMap, bumpMap };
   }
 
-  function createBardaTextures() {
-    const size = 512;
-    const colorCanvas = document.createElement('canvas');
-    colorCanvas.width = size;
-    colorCanvas.height = size;
-    const cCtx = colorCanvas.getContext('2d');
-
-    const bumpCanvas = document.createElement('canvas');
-    bumpCanvas.width = size;
-    bumpCanvas.height = size;
-    const bCtx = bumpCanvas.getContext('2d');
-
-    cCtx.fillStyle = '#181a1e';
-    cCtx.fillRect(0, 0, size, size);
-    bCtx.fillStyle = '#151515';
-    bCtx.fillRect(0, 0, size, size);
-
-    const stonePalette = ['#2d323a', '#363c46', '#3f4551', '#282c33', '#393f4a', '#444b57', '#323740'];
-    const rows = 10;
-    const rowH = size / rows;
-
-    for (let r = 0; r < rows; r++) {
-      const y = r * rowH;
-      let x = (r % 2 === 0 ? 0 : -25);
-      let sIdx = 0;
-      while (x < size + 60) {
-        const stoneW = 55 + ((r * 37 + sIdx * 53) % 75);
-        const col = stonePalette[(r * 5 + sIdx * 3) % stonePalette.length];
-        const pad = 3;
-
-        cCtx.fillStyle = col;
-        cCtx.fillRect(x + pad, y + pad, stoneW - (pad * 2), rowH - (pad * 2));
-
-        cCtx.fillStyle = 'rgba(255, 255, 255, 0.10)';
-        cCtx.fillRect(x + pad, y + pad, stoneW - (pad * 2), 2);
-        cCtx.fillStyle = 'rgba(0, 0, 0, 0.22)';
-        cCtx.fillRect(x + pad, y + rowH - pad - 2, stoneW - (pad * 2), 2);
-
-        bCtx.fillStyle = '#9e9e9e';
-        bCtx.fillRect(x + pad, y + pad, stoneW - (pad * 2), rowH - (pad * 2));
-        bCtx.fillStyle = '#bfbfbf';
-        bCtx.fillRect(x + pad, y + pad, stoneW - (pad * 2), 2);
-
-        for (let s = 0; s < 25; s++) {
-          const px = x + pad + ((s * 31) % Math.max(1, stoneW - pad * 2));
-          const py = y + pad + ((s * 19) % Math.max(1, rowH - pad * 2));
-          cCtx.fillStyle = s % 2 === 0 ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)';
-          cCtx.fillRect(px, py, 2, 2);
-        }
-
-        x += stoneW;
-        sIdx++;
-      }
-    }
-
-    const colorMap = new THREE.CanvasTexture(colorCanvas);
-    colorMap.wrapS = THREE.RepeatWrapping;
-    colorMap.wrapT = THREE.RepeatWrapping;
-    colorMap.repeat.set(2.0, 2.0);
-    colorMap.colorSpace = THREE.SRGBColorSpace;
-
-    const bumpMap = new THREE.CanvasTexture(bumpCanvas);
-    bumpMap.wrapS = THREE.RepeatWrapping;
-    bumpMap.wrapT = THREE.RepeatWrapping;
-    bumpMap.repeat.set(2.0, 2.0);
-
-    return { colorMap, bumpMap };
-  }
-
-  function createEntradaTextures() {
-    const size = 512;
-    const stuccoCanvas = document.createElement('canvas');
-    stuccoCanvas.width = size;
-    stuccoCanvas.height = size;
-    const sCtx = stuccoCanvas.getContext('2d');
-    sCtx.fillStyle = '#343841';
-    sCtx.fillRect(0, 0, size, size);
-
-    const bumpCanvas = document.createElement('canvas');
-    bumpCanvas.width = size;
-    bumpCanvas.height = size;
-    const bCtx = bumpCanvas.getContext('2d');
-    bCtx.fillStyle = '#808080';
-    bCtx.fillRect(0, 0, size, size);
-
-    for (let i = 0; i < 2500; i++) {
-      const x = (i * 97) % size;
-      const y = (i * 131) % size;
-      const bright = i % 2 === 0;
-      sCtx.fillStyle = bright ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.06)';
-      sCtx.fillRect(x, y, 2, 2);
-      bCtx.fillStyle = bright ? '#949494' : '#6c6c6c';
-      bCtx.fillRect(x, y, 2, 2);
-    }
-
-    const stuccoMap = new THREE.CanvasTexture(stuccoCanvas);
-    stuccoMap.wrapS = THREE.RepeatWrapping;
-    stuccoMap.wrapT = THREE.RepeatWrapping;
-    stuccoMap.repeat.set(3, 3);
-    stuccoMap.colorSpace = THREE.SRGBColorSpace;
-
-    const stuccoBump = new THREE.CanvasTexture(bumpCanvas);
-    stuccoBump.wrapS = THREE.RepeatWrapping;
-    stuccoBump.wrapT = THREE.RepeatWrapping;
-    stuccoBump.repeat.set(3, 3);
-
-    const doorCanvas = document.createElement('canvas');
-    doorCanvas.width = 512;
-    doorCanvas.height = 1024;
-    const dCtx = doorCanvas.getContext('2d');
-
-    const doorGrad = dCtx.createLinearGradient(0, 0, 0, 1024);
-    doorGrad.addColorStop(0, '#241f1c');
-    doorGrad.addColorStop(0.5, '#2b2521');
-    doorGrad.addColorStop(1, '#1e1a17');
-    dCtx.fillStyle = doorGrad;
-    dCtx.fillRect(0, 0, 512, 1024);
-
-    for (let i = 0; i < 400; i++) {
-      const x = (i * 19) % 512;
-      const w = 1 + (i % 3);
-      dCtx.fillStyle = `rgba(${i % 2 === 0 ? 200 : 30}, ${i % 2 === 0 ? 180 : 25}, 160, 0.04)`;
-      dCtx.fillRect(x, 0, w, 1024);
-    }
-
-    for (let g = 1; g <= 5; g++) {
-      const gy = Math.round(g * (1024 / 6));
-      dCtx.fillStyle = '#0c0a09';
-      dCtx.fillRect(0, gy - 2, 512, 4);
-      dCtx.fillStyle = 'rgba(255, 255, 255, 0.12)';
-      dCtx.fillRect(0, gy + 2, 512, 1);
-    }
-
-    const doorMap = new THREE.CanvasTexture(doorCanvas);
-    doorMap.colorSpace = THREE.SRGBColorSpace;
-
-    return { stuccoMap, stuccoBump, doorMap };
-  }
-
-  // ─── Environment Subgroups inside wallGroup ────────────────────────────
-  const envStudioGroup  = new THREE.Group();
-  const envCasaGroup    = new THREE.Group();
-  const envBardaGroup   = new THREE.Group();
-  const envEntradaGroup = new THREE.Group();
-
-  wallGroup.add(envStudioGroup);
-  wallGroup.add(envCasaGroup);
-  wallGroup.add(envBardaGroup);
-  wallGroup.add(envEntradaGroup);
-
-  // 1. Studio Backdrop (transparent ShadowMaterial receiver)
-  envStudioGroup.add(wallMesh);
-
-  // 2. Casa: Modern Architectural Siding + Exterior Wall Sconce + Soffit
-  const casaMaps = createCasaTextures();
-  const casaWallMat = new THREE.MeshStandardMaterial({
+  const whiteSidingMaps = createWhiteSidingTextures();
+  const whiteSidingWallMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
-    map: casaMaps.colorMap,
-    bumpMap: casaMaps.bumpMap,
-    bumpScale: 0.05,
-    roughness: 0.72,
-    metalness: 0.08
+    map: whiteSidingMaps.colorMap,
+    bumpMap: whiteSidingMaps.bumpMap,
+    bumpScale: 0.025,
+    roughness: 0.78,
+    metalness: 0.02,
+    envMapIntensity: 0.25
   });
-  const casaWallMesh = new THREE.Mesh(new THREE.PlaneGeometry(34, 24), casaWallMat);
-  casaWallMesh.position.z = -0.002;
-  casaWallMesh.receiveShadow = true;
-  envCasaGroup.add(casaWallMesh);
-
-  const sconceGroup = new THREE.Group();
-  sconceGroup.position.set(-4.2, 0.75, 0.22);
-  const sconceBody = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.18, 0.18, 0.95, 24),
-    new THREE.MeshStandardMaterial({ color: 0x18181b, metalness: 0.88, roughness: 0.32 })
-  );
-  sconceBody.castShadow = true;
-  sconceGroup.add(sconceBody);
-
-  const sconceLensMat = new THREE.MeshStandardMaterial({
-    color: 0xffedd5,
-    emissive: 0xffedd5,
-    emissiveIntensity: 2.5,
-    roughness: 0.2
-  });
-  const sconceTopLens = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.07, 24), sconceLensMat);
-  sconceTopLens.position.y = 0.45;
-  sconceGroup.add(sconceTopLens);
-  const sconceBottomLens = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.07, 24), sconceLensMat);
-  sconceBottomLens.position.y = -0.45;
-  sconceGroup.add(sconceBottomLens);
-
-  const sconceLight = new THREE.PointLight(0xffedd5, 2.2, 9.0, 2.0);
-  sconceLight.position.set(-4.2, 0.75, 0.45);
-  envCasaGroup.add(sconceLight);
-  envCasaGroup.add(sconceGroup);
-
-  const casaOverhang = new THREE.Mesh(
-    new THREE.BoxGeometry(34, 0.55, 0.75),
-    new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.75 })
-  );
-  casaOverhang.position.set(0, 5.2, 0.37);
-  casaOverhang.castShadow = true;
-  envCasaGroup.add(casaOverhang);
-
-  // 3. Barda: Stacked Slate/Stone Wall + Concrete Coping Ledge
-  const bardaMaps = createBardaTextures();
-  const bardaWallMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    map: bardaMaps.colorMap,
-    bumpMap: bardaMaps.bumpMap,
-    bumpScale: 0.08,
-    roughness: 0.88,
-    metalness: 0.04
-  });
-  const bardaWallMesh = new THREE.Mesh(new THREE.PlaneGeometry(34, 24), bardaWallMat);
-  bardaWallMesh.position.z = -0.002;
-  bardaWallMesh.receiveShadow = true;
-  envBardaGroup.add(bardaWallMesh);
-
-  const bardaCoping = new THREE.Mesh(
-    new THREE.BoxGeometry(34, 0.48, 0.65),
-    new THREE.MeshStandardMaterial({ color: 0x717986, roughness: 0.82, metalness: 0.05 })
-  );
-  bardaCoping.position.set(0, 3.8, 0.30);
-  bardaCoping.castShadow = true;
-  envBardaGroup.add(bardaCoping);
-
-  // 4. Entrada: Stucco Wall + Contemporary Entry Door + Stainless Pull Bar + Smart Doorbell
-  const entradaMaps = createEntradaTextures();
-  const entradaWallMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    map: entradaMaps.stuccoMap,
-    bumpMap: entradaMaps.stuccoBump,
-    bumpScale: 0.04,
-    roughness: 0.82,
-    metalness: 0.05
-  });
-  const entradaWallMesh = new THREE.Mesh(new THREE.PlaneGeometry(34, 24), entradaWallMat);
-  entradaWallMesh.position.z = -0.002;
-  entradaWallMesh.receiveShadow = true;
-  envEntradaGroup.add(entradaWallMesh);
-
-  const doorFrame = new THREE.Mesh(
-    new THREE.BoxGeometry(4.4, 11.2, 0.18),
-    new THREE.MeshStandardMaterial({ color: 0x111113, roughness: 0.65 })
-  );
-  doorFrame.position.set(5.2, 0.5, 0.08);
-  envEntradaGroup.add(doorFrame);
-
-  const doorSlab = new THREE.Mesh(
-    new THREE.BoxGeometry(4.1, 10.8, 0.14),
-    new THREE.MeshStandardMaterial({
-      map: entradaMaps.doorMap,
-      roughness: 0.58,
-      metalness: 0.08
-    })
-  );
-  doorSlab.position.set(5.2, 0.5, 0.11);
-  doorSlab.castShadow = true;
-  doorSlab.receiveShadow = true;
-  envEntradaGroup.add(doorSlab);
-
-  const handleGeo = new THREE.CylinderGeometry(0.042, 0.042, 2.5, 24);
-  const handleMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.95, roughness: 0.18 });
-  const doorHandle = new THREE.Mesh(handleGeo, handleMat);
-  doorHandle.position.set(3.45, -0.2, 0.35);
-  doorHandle.castShadow = true;
-  envEntradaGroup.add(doorHandle);
-
-  const bracketGeo = new THREE.CylinderGeometry(0.035, 0.035, 0.18, 16);
-  bracketGeo.rotateX(Math.PI / 2);
-  const hBracketTop = new THREE.Mesh(bracketGeo, handleMat);
-  hBracketTop.position.set(3.45, 0.95, 0.25);
-  envEntradaGroup.add(hBracketTop);
-  const hBracketBottom = new THREE.Mesh(bracketGeo, handleMat);
-  hBracketBottom.position.set(3.45, -1.35, 0.25);
-  envEntradaGroup.add(hBracketBottom);
-
-  const doorbellBody = new THREE.Mesh(
-    new THREE.BoxGeometry(0.25, 0.75, 0.10),
-    new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.45, metalness: 0.6 })
-  );
-  doorbellBody.position.set(2.55, -0.45, 0.05);
-  doorbellBody.castShadow = true;
-  envEntradaGroup.add(doorbellBody);
-
-  const doorbellRing = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.065, 0.065, 0.03, 20),
-    new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      emissive: 0x0284c7,
-      emissiveIntensity: 2.2,
-      roughness: 0.2
-    })
-  );
-  doorbellRing.rotateX(Math.PI / 2);
-  doorbellRing.position.set(2.55, -0.62, 0.11);
-  envEntradaGroup.add(doorbellRing);
-
-  const porchBeam = new THREE.Mesh(
-    new THREE.BoxGeometry(34, 0.65, 1.4),
-    new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.72 })
-  );
-  porchBeam.position.set(0, 5.4, 0.68);
-  porchBeam.castShadow = true;
-  envEntradaGroup.add(porchBeam);
-
-  const porchSpot = new THREE.SpotLight(0xfff7ed, 2.5, 14, Math.PI / 3.5, 0.45, 1.8);
-  porchSpot.position.set(1.5, 5.1, 0.9);
-  porchSpot.target.position.set(1.5, 0, 0);
-  envEntradaGroup.add(porchSpot);
-  envEntradaGroup.add(porchSpot.target);
-
-  // Default: studio active
-  envStudioGroup.visible  = true;
-  envCasaGroup.visible    = false;
-  envBardaGroup.visible   = false;
-  envEntradaGroup.visible = false;
+  const whiteSidingWallMesh = new THREE.Mesh(new THREE.PlaneGeometry(34, 24), whiteSidingWallMat);
+  whiteSidingWallMesh.position.z = -0.002;
+  whiteSidingWallMesh.receiveShadow = true;
+  wallGroup.add(whiteSidingWallMesh);
 
   // ─── Multi-Layer Plaque Hierarchy (Back → Front) ───────────────────────
   const rootGroup = new THREE.Group();
@@ -2900,23 +2550,23 @@ include '../includes/header.php';
       const isGold = acrylicSpec.mirrorTint === 'gold';
 
       const mirrorFaceMat = new THREE.MeshPhongMaterial({
-        color: isGold ? 0x7a5204 : 0x22262c,
+        color: isGold ? 0xb8862e : 0x22262c,
         emissive: 0x000000,
-        specular: acrylicSpec.mirrorSpecular || (isGold ? 0xd99e1a : 0xe2e8f0),
-        shininess: isGold ? 165 : 240,
+        specular: acrylicSpec.mirrorSpecular || (isGold ? 0xffe4a0 : 0xe2e8f0),
+        shininess: isGold ? 185 : 240,
         envMap: mirrorCubeMap,
         combine: THREE.MixOperation,
-        reflectivity: isGold ? 0.91 : 0.94
+        reflectivity: 0.94
       });
       activeMirrorMaterials.push(mirrorFaceMat);
 
       const mirrorEdgeMat = new THREE.MeshPhysicalMaterial({
-        color: isGold ? 0xd49614 : acrylicSpec.color,
-        metalness: isGold ? 0.96 : 1.0,
-        roughness: isGold ? 0.11 : 0.05,
-        clearcoat: isGold ? 0.85 : 1.0,
-        clearcoatRoughness: isGold ? 0.08 : 0.03,
-        envMapIntensity: isGold ? 1.35 : 1.75
+        color: isGold ? 0xd9a84a : acrylicSpec.color,
+        metalness: isGold ? 0.95 : 1.0,
+        roughness: isGold ? 0.13 : 0.05,
+        clearcoat: isGold ? 0.80 : 1.0,
+        clearcoatRoughness: isGold ? 0.09 : 0.03,
+        envMapIntensity: isGold ? 1.25 : 1.75
       });
 
       return [mirrorFaceMat, mirrorEdgeMat];
@@ -3007,11 +2657,11 @@ include '../includes/header.php';
       new THREE.MeshBasicMaterial({
         map: plaqueFloatShadowTexture,
         transparent: true,
-        opacity: 0.58,
+        opacity: 0.42,
         depthWrite: false
       })
     );
-    floatShadowPlane.position.set(0.08, -0.10, 0.001);
+    floatShadowPlane.position.set(0.03, -0.08, 0.004);
     wallContactShadowsLayer.add(floatShadowPlane);
 
     // ─── 1. Two Machined Lateral Standoffs + Chamfered Caps + Cushion Washers ───
@@ -3351,7 +3001,7 @@ include '../includes/header.php';
       targetCameraPos.set(cx + 1.15, cy + 0.55, 3.20);
     } else {
       const preset = CAM_PRESETS[currentCamKey] || CAM_PRESETS.front;
-      const offsetX = state.environment === 'entrada' ? 0.65 : 0;
+      const offsetX = 0;
       targetCameraPos.set(
         preset.pos[0] * camScale + offsetX,
         preset.pos[1] * camScale,
@@ -3367,68 +3017,6 @@ include '../includes/header.php';
       document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       applyCameraPreset(btn.dataset.cam);
-    });
-  });
-
-  // ─── Real-World Environment Switcher (Studio, Casa, Barda, Entrada) ───
-  function setEnvironment(envKey) {
-    state.environment = envKey;
-    envStudioGroup.visible  = (envKey === 'studio');
-    envCasaGroup.visible    = (envKey === 'casa');
-    envBardaGroup.visible   = (envKey === 'barda');
-    envEntradaGroup.visible = (envKey === 'entrada');
-
-    // Adapt directional & ambient lighting per environment (calibrated to preserve gold saturation)
-    if (envKey === 'barda') {
-      keyLight.intensity = 1.95;
-      ambientLight.intensity = 0.48;
-      fillLight.intensity = 0.58;
-    } else if (envKey === 'casa') {
-      keyLight.intensity = 1.42;
-      ambientLight.intensity = 0.32;
-      fillLight.intensity = 0.60;
-    } else if (envKey === 'entrada') {
-      keyLight.intensity = 1.42;
-      ambientLight.intensity = 0.34;
-      fillLight.intensity = 0.60;
-    } else {
-      keyLight.intensity = 1.48;
-      ambientLight.intensity = 0.32;
-      fillLight.intensity = 0.60;
-    }
-
-    // Refresh optical mirror CubeMap on Mirror Gold & Mirror Silver acrylic faces
-    const acrylicSpec = CATALOG.acrylic_finishes[state.acrylic_finish];
-    if (acrylicSpec && acrylicSpec.isMirror && activeMirrorMaterials.length > 0) {
-      const updatedEnvMap = getMirrorCubeMap(envKey, state.acrylic_finish);
-      activeMirrorMaterials.forEach(mat => {
-        if (mat) {
-          mat.envMap = updatedEnvMap;
-          mat.needsUpdate = true;
-        }
-      });
-    }
-
-    // Re-frame camera smoothly if needed
-    if (currentCamKey !== 'mounts') {
-      applyCameraPreset(currentCamKey);
-    }
-
-    document.querySelectorAll('[data-env]').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.env === envKey);
-    });
-
-    const hintEl = document.getElementById('env-description-hint');
-    if (hintEl) {
-      hintEl.textContent = (CATALOG.environments && CATALOG.environments[envKey])
-        ? CATALOG.environments[envKey].hint
-        : '';
-    }
-  }
-
-  document.querySelectorAll('[data-env]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      setEnvironment(btn.dataset.env);
     });
   });
 
@@ -3777,11 +3365,7 @@ include '../includes/header.php';
           exportCanvas.height = Math.round(exportCanvas.width * (h / w));
           const ctx = exportCanvas.getContext('2d');
           if (ctx) {
-            const grad = ctx.createLinearGradient(0, 0, 0, exportCanvas.height);
-            grad.addColorStop(0, '#151922');
-            grad.addColorStop(0.5, '#0e1219');
-            grad.addColorStop(1, '#090b10');
-            ctx.fillStyle = grad;
+            ctx.fillStyle = '#f3f3f1';
             ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
             ctx.drawImage(renderer.domElement, 0, 0, exportCanvas.width, exportCanvas.height);
             return exportCanvas.toDataURL('image/jpeg', 0.82);
