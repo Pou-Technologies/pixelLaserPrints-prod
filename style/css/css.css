@@ -1515,6 +1515,107 @@ body {
   border: 1px solid rgba(212, 175, 55, 0.4);
 }
 
+/* Trust Highlights Strip (Google 5 Stars + 3 Pillars) */
+.trust-highlights-bar {
+  padding: 2rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.trust-highlight-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0.45rem 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .trust-highlight-divider {
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+  }
+}
+
+.trust-highlight-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.12);
+  color: #b88a14;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.trust-highlight-stars {
+  color: #f5b800;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.trust-highlight-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #111111;
+  line-height: 1.25;
+}
+
+.trust-highlight-sub {
+  font-size: 0.78rem;
+  color: #6c757d;
+  line-height: 1.3;
+}
+
+/* Testimonials Minimal */
+.testimonials-minimal-section {
+  background: #fafafa;
+  padding: 3.25rem 0;
+}
+
+.testimonial-minimal-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 14px;
+  padding: 1.35rem 1.4rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.testimonial-minimal-card:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+}
+
+.testimonial-minimal-stars {
+  color: #f5b800;
+  font-size: 0.82rem;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.65rem;
+}
+
+.testimonial-minimal-quote {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #374151;
+  margin-bottom: 1rem;
+}
+
+.testimonial-minimal-author {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #111111;
+}
+
+.testimonial-minimal-meta {
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
 /* Testimonials Modern */
 .testimonials-modern-section {
   background: linear-gradient(180deg, #f8f9fa 0%, #f1f3f5 100%);

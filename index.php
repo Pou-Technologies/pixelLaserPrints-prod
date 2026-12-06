@@ -9,6 +9,50 @@ include 'includes/header.php';
 include 'includes/hero.php';
 ?>
 
+<!-- Trust Highlights Strip (Google 5 Stars + 3 Core Pillars) -->
+<section class="trust-highlights-bar bg-white" aria-label="Studio Highlights">
+  <div class="container">
+    <div class="row g-3 g-md-0 align-items-center justify-content-center">
+      <div class="col-12 col-md-4">
+        <div class="trust-highlight-item trust-highlight-divider">
+          <div class="trust-highlight-icon">
+            <i class="bi bi-google" aria-hidden="true"></i>
+          </div>
+          <div class="text-start">
+            <div class="trust-highlight-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="trust-highlight-title">5.0 Stars on Google</div>
+            <div class="trust-highlight-sub">Top-rated by our local clients</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="trust-highlight-item trust-highlight-divider">
+          <div class="trust-highlight-icon">
+            <i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+          </div>
+          <div class="text-start">
+            <div class="trust-highlight-title">Made in Charlottetown, PEI</div>
+            <div class="trust-highlight-sub">Precision laser engraving &amp; signage</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="trust-highlight-item">
+          <div class="trust-highlight-icon">
+            <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+          </div>
+          <div class="text-start">
+            <div class="trust-highlight-title">Fast Local Turnaround</div>
+            <div class="trust-highlight-sub">Custom designs with quality finishes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- SECTION 3: Our Commitment to Every Project (Full Width Black & Gold Gradient) -->
 <section class="modern-section commitment-fullwidth-section text-white position-relative overflow-hidden">
   <div class="container-fluid px-4 px-lg-5 py-lg-3 position-relative z-1" style="max-width: 1500px;">
@@ -63,81 +107,50 @@ include 'includes/hero.php';
   </div>
 </section>
 
-<!-- SECTION 4: Testimonials -->
-<section class="modern-section testimonials-modern-section position-relative">
-  <div class="container position-relative z-1">
-    <div class="text-center mx-auto mb-5" style="max-width: 680px;">
-      <span class="section-badge mb-2">Testimonials</span>
-      <h2 class="section-heading fw-bold text-black mb-3">What Our Clients Say</h2>
-      <p class="text-secondary fs-6 mb-0">Real experiences from people who trusted Pixel Laser Prints to create something unique.</p>
+<!-- SECTION 4: Minimalist Testimonials -->
+<section class="testimonials-minimal-section">
+  <div class="container" style="max-width: 1060px;">
+    <div class="text-center mx-auto mb-4" style="max-width: 560px;">
+      <span class="text-uppercase text-muted fw-semibold d-block mb-1" style="font-size: 0.72rem; letter-spacing: 0.14em;">Reviews</span>
+      <h2 class="fw-bold text-black mb-1 fs-3">What Our Clients Say</h2>
+      <p class="text-secondary small mb-0">
+        <span style="color: #f5b800;">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 average on Google
+      </p>
     </div>
 
-    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
-      <div class="carousel-inner py-2">
-
-        <!-- Testimonial 1 -->
-        <div class="carousel-item active">
-          <div class="card testimonial-card border-0 mx-auto" style="max-width: 720px;">
-            <div class="card-body text-center p-4 p-md-5">
-              <div class="testimonial-quote-icon mb-3">
-                <i class="bi bi-quote"></i>
-              </div>
-              <div class="stars mb-3">
-                ★★★★★
-              </div>
-              <p class="text-dark fs-5 fst-italic mb-4">“The custom signage we ordered was stunning and delivered quickly. Our
-                office space feels so much more professional.”</p>
-              <h6 class="fw-bold mb-1 text-black">Sarah M.</h6>
-              <small class="text-secondary"><i class="bi bi-geo-alt me-1"></i>Charlottetown, PEI</small>
-            </div>
+    <div class="row g-3 justify-content-center">
+      <div class="col-12 col-md-4">
+        <div class="testimonial-minimal-card">
+          <div class="testimonial-minimal-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-minimal-quote">“The custom signage we ordered was stunning and delivered quickly. Our office space feels so much more professional.”</p>
+          <div class="mt-auto">
+            <div class="testimonial-minimal-author">Sarah M.</div>
+            <div class="testimonial-minimal-meta">Charlottetown, PEI</div>
           </div>
         </div>
-
-        <!-- Testimonial 2 -->
-        <div class="carousel-item">
-          <div class="card testimonial-card border-0 mx-auto" style="max-width: 720px;">
-            <div class="card-body text-center p-4 p-md-5">
-              <div class="testimonial-quote-icon mb-3">
-                <i class="bi bi-quote"></i>
-              </div>
-              <div class="stars mb-3">
-                ★★★★★
-              </div>
-              <p class="text-dark fs-5 fst-italic mb-4">“Pixel created beautiful wedding décor for us. Every detail was perfect —
-                we couldn’t have asked for more.”</p>
-              <h6 class="fw-bold mb-1 text-black">James &amp; Emily</h6>
-              <small class="text-secondary"><i class="bi bi-geo-alt me-1"></i>Summerside, PEI</small>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimonial 3 -->
-        <div class="carousel-item">
-          <div class="card testimonial-card border-0 mx-auto" style="max-width: 720px;">
-            <div class="card-body text-center p-4 p-md-5">
-              <div class="testimonial-quote-icon mb-3">
-                <i class="bi bi-quote"></i>
-              </div>
-              <div class="stars mb-3">
-                ★★★★★
-              </div>
-              <p class="text-dark fs-5 fst-italic mb-4">“The engraved tumblers we gifted to our team were a huge hit. High
-                quality and very professional.”</p>
-              <h6 class="fw-bold mb-1 text-black">Michael R.</h6>
-              <small class="text-secondary"><i class="bi bi-briefcase me-1"></i>Business Owner</small>
-            </div>
-          </div>
-        </div>
-
       </div>
 
-      <!-- Controls -->
-      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev" aria-label="Previous testimonial">
-        <span class="carousel-control-prev-icon"></span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next" aria-label="Next testimonial">
-        <span class="carousel-control-next-icon"></span>
-      </button>
+      <div class="col-12 col-md-4">
+        <div class="testimonial-minimal-card">
+          <div class="testimonial-minimal-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-minimal-quote">“Pixel created beautiful wedding décor for us. Every detail was perfect — we couldn’t have asked for more.”</p>
+          <div class="mt-auto">
+            <div class="testimonial-minimal-author">James &amp; Emily</div>
+            <div class="testimonial-minimal-meta">Summerside, PEI</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="testimonial-minimal-card">
+          <div class="testimonial-minimal-stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-minimal-quote">“The engraved tumblers we gifted to our team were a huge hit. High quality and very professional.”</p>
+          <div class="mt-auto">
+            <div class="testimonial-minimal-author">Michael R.</div>
+            <div class="testimonial-minimal-meta">Business Owner</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
