@@ -118,6 +118,24 @@
             }
         });
 
+        // Pre-fill quote request when coming from catalog ?product=...&title=...
+        const queryParams = new URLSearchParams(window.location.search);
+        const prefillProduct = (queryParams.get('product') || '').trim();
+        const prefillTitle = (queryParams.get('title') || '').trim();
+        if (prefillProduct || prefillTitle) {
+            serviceSelect.value = 'Quote';
+            idSection.style.display = 'block';
+            if (prefillProduct) {
+                projectIDInput.value = prefillProduct;
+            }
+            const messageField = document.getElementById('message');
+            if (messageField && !messageField.value.trim()) {
+                const label = prefillTitle || 'Custom Product';
+                const idPart = prefillProduct ? ` (ID: ${prefillProduct})` : '';
+                messageField.value = `Hi, I would like to request a quote for: ${label}${idPart}.`;
+            }
+        }
+
         // Lógica de Validación de Bootstrap y Envío (reCAPTCHA)
         if (submitButton) {
             submitButton.addEventListener('click', function (e) {

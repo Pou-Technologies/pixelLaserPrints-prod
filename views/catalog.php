@@ -44,27 +44,83 @@ $catalogItems = [
         'id' => '4001',
         'category' => 'business-signs',
         'title' => 'LED Illuminated Acrylic Sign',
+        'tagline' => 'Designed to stand out, day or night.',
         'image' => '/images/general/catalog/4001.JPG',
+        'gallery' => [
+            '/images/general/catalog/4001.JPG',
+            '/images/general/index/restaurants.png',
+            '/images/general/index/singage.png',
+            '/images/general/index/laserP.JPG',
+        ],
         'alt' => 'LED Illuminated Acrylic Sign',
         'description' => 'Ideal uses for restaurants, bars, shops, boutiques, salons, hotels, offices, events, and trade shows.',
+        'long_description' => 'Precision laser-cut acrylic illuminated with clean, low-voltage LED halo or edge lighting for maximum storefront and interior visibility. Built with smooth polished edges, custom brand colors, and hidden or standoff mounting hardware suited for high-traffic commercial spaces.',
+        'applications' => [
+            'Restaurants, Cafés & Cocktail Bars',
+            'Boutiques, Salons & Retail Storefronts',
+            'Corporate Reception Walls & Lobbies',
+            'Trade Show Booths & Event Backdrops',
+            'Hospitality Suites & Hotel Corridors',
+        ],
+        'reference_note' => 'For reference only. Dimensions, LED color temperature, acrylic finishes, and mounting hardware are tailored to your space before production.',
+        'quality_note' => 'Crafted in Charlottetown, PEI — Commercial-grade cast acrylic, UL-listed LED components & precision laser finishing.',
+        'production_time' => '5–8 business days (rush orders available)',
+        'shipping_time' => 'Local Charlottetown pickup or Canada-wide shipping',
         'modal' => '#productModal4',
     ],
     [
         'id' => '4002',
         'category' => 'business-signs',
         'title' => 'Storefront, Counter & Interior Signage',
+        'tagline' => 'Clear brand presence at every customer touchpoint.',
         'image' => '/images/general/index/singage.png',
+        'gallery' => [
+            '/images/general/index/singage.png',
+            '/images/general/catalog/Sen%20ales%20ban%20os.jpeg',
+            '/images/general/index/localIndex.png',
+            '/images/general/index/modernDesigns.jpg',
+        ],
         'alt' => 'Storefront and Interior Business Signage',
         'description' => 'Vinyl store hours, wall logos, 3D lettering, checkout & pickup counter signs, vehicle graphics, and vertical display rentals.',
+        'long_description' => 'Complete interior and exterior visual branding packages engineered for clarity and daily durability. From dimensional wall logos and checkout directionals to custom vinyl store hours, restroom signs, vehicle graphics, and vertical display rentals.',
+        'applications' => [
+            'Section, Checkout & Order Pickup Counters',
+            'Vinyl Window Store Hours & Door Graphics',
+            'Dimensional Wall Logos & 3D Acrylic Lettering',
+            'Restroom, Suite & Directional Office Plaques',
+            'Fleet Vehicle Decals & Vertical Display Rentals',
+        ],
+        'reference_note' => 'For reference only. Indoor signage packages, exterior vinyl ratings, and dimensional thicknesses are matched to your brand guidelines.',
+        'quality_note' => 'Crafted in Charlottetown, PEI — UV-stable architectural vinyl, brushed ACM & layered acrylic systems.',
+        'production_time' => '3–7 business days (installation support available)',
+        'shipping_time' => 'Local Charlottetown pickup, PEI install or Canada-wide shipping',
         'modal' => '#productModal9',
     ],
     [
         'id' => '8001',
         'category' => 'business-signs',
         'title' => 'Maple Leaf Wooden Structure',
+        'tagline' => 'Architectural centerpiece crafted for memorable spaces.',
         'image' => '/images/general/catalog/8001.jpeg',
+        'gallery' => [
+            '/images/general/catalog/8001.jpeg',
+            '/images/general/index/restaurantsIndex.png',
+            '/images/general/index/decor.png',
+            '/images/general/index/laserP.JPG',
+        ],
         'alt' => 'Maple Leaf Wooden Structure',
         'description' => 'Trade shows, festivals, and public events; store displays and showcases; hotel and restaurant installations; themed photo spots.',
+        'long_description' => 'Freestanding or wall-mounted wooden sculptural displays precision-cut and assembled for visual impact in retail, hospitality, and public events. Custom scaled to your venue footprint with stained, natural, or sealed architectural finishes.',
+        'applications' => [
+            'Trade Shows, Festivals & Tourism Attractions',
+            'Retail Window Displays & Feature Showcases',
+            'Hotel Lobbies & Restaurant Feature Walls',
+            'Themed Event Backdrops & Photo Installations',
+        ],
+        'reference_note' => 'For reference only. Overall height, wood species, stain finish, and indoor/outdoor sealing are customized per venue.',
+        'quality_note' => 'Crafted in Charlottetown, PEI — Structural CNC & laser woodwork built for repeat event handling.',
+        'production_time' => '5–10 business days based on scale',
+        'shipping_time' => 'Local Charlottetown delivery or custom crated freight',
         'modal' => '#productModal8',
     ],
 
@@ -73,9 +129,27 @@ $catalogItems = [
         'id' => '9001',
         'category' => 'house-numbers',
         'title' => '3D Architectural House Number Plaques',
+        'tagline' => 'Precision-cut for lasting curb appeal.',
         'image' => '/images/general/index/homeDecor.png',
+        'gallery' => [
+            '/images/general/index/homeDecor.png',
+            '/images/general/index/homeIndex.png',
+            '/images/general/index/modernDesigns.jpg',
+            '/images/general/index/customIndex.png',
+        ],
         'alt' => '3D Architectural House Number Plaque',
         'description' => 'Exterior house numbers in four standard sizes with brushed ACM backing, mirror or matte acrylic digits, and stainless standoffs.',
+        'long_description' => 'Weatherproof architectural address plaques crafted with a rigid brushed aluminum composite backplate, raised precision-cut digits, and stainless steel mounting standoffs. Available in four standard proportions (Small 10"×13", Medium 10"×15", Large 10"×17", Extra Large 10"×23.5") designed in our interactive 3D studio.',
+        'applications' => [
+            'Modern Residential Front Porches & Garages',
+            'Cottages, Coastal Homes & Vacation Rentals',
+            'Townhouse, Condo & Multi-Unit Entrances',
+            'Mailbox Posts, Gates & Driveway Monuments',
+        ],
+        'reference_note' => 'Design live in our 3D studio with instant size, finish, font, and layout preview before ordering.',
+        'quality_note' => 'Crafted in Charlottetown, PEI — Maritime-weather tested ACM backplate, UV acrylic & rust-resistant standoffs.',
+        'production_time' => '3–5 business days from 3D order approval',
+        'shipping_time' => 'Local Charlottetown pickup or Canada-wide shipping',
         'modal' => '#productModal10',
         'primary_cta_url' => (BASE_URL ?: '') . '/custom-plaques',
         'primary_cta_label' => 'Design Your Own',
@@ -84,9 +158,27 @@ $catalogItems = [
         'id' => '9002',
         'category' => 'house-numbers',
         'title' => 'High-Contrast Exterior & Property Signs',
+        'tagline' => 'Readable from the street, built for PEI weather.',
         'image' => '/images/general/index/localIndex.png',
+        'gallery' => [
+            '/images/general/index/localIndex.png',
+            '/images/general/index/homeDecor.png',
+            '/images/general/index/singage.png',
+            '/images/general/index/modernDesigns.jpg',
+        ],
         'alt' => 'High-Contrast Exterior & Property Signs',
         'description' => 'Weatherproof replacement numbers, driveway & cottage plaques, custom finishes, and high-visibility reflective options.',
+        'long_description' => 'High-contrast exterior signage and replacement house numbers engineered for day and night legibility in maritime conditions. Ideal for long rural driveways, cottage lanes, property rules, and emergency-visible reflective civic numbering.',
+        'applications' => [
+            'Rural Driveway & Emergency-Visible Civic Numbers',
+            'Custom Cottage Name & Beach House Plaques',
+            'Replacement Digits & Heritage Property Signage',
+            'Parking, Private Lane & Trail Wayfinding Markers',
+        ],
+        'reference_note' => 'For reference only. Reflective sheeting grades, substrate thickness, and hole patterns match existing or new posts.',
+        'quality_note' => 'Crafted in Charlottetown, PEI — Fade-resistant exterior aluminum composite & high-contrast reflective films.',
+        'production_time' => '3–6 business days',
+        'shipping_time' => 'Local Charlottetown pickup or Canada-wide shipping',
         'modal' => '#productModal11',
     ],
 
@@ -95,27 +187,81 @@ $catalogItems = [
         'id' => '1001',
         'category' => 'awards-team',
         'title' => 'Acrylic Commemorative Trophy',
+        'tagline' => 'Layered depth crafted for standout milestones.',
         'image' => '/images/general/catalog/1001.png',
+        'gallery' => [
+            '/images/general/catalog/1001.png',
+            '/images/general/index/corporate.png',
+            '/images/general/index/corporateIndex.png',
+            '/images/general/index/laserP.JPG',
+        ],
         'alt' => 'Acrylic Commemorative Trophy',
         'description' => 'Ideal for corporate recognition, special event awards, anniversary celebrations, and luxury corporate gifts.',
+        'long_description' => 'Freestanding commemorative trophy combining thick optical acrylic layers with crisp 2D laser engraving and raised mirror-acrylic accents. Individually personalized per recipient for galas, service milestones, and executive recognition.',
+        'applications' => [
+            'Annual Corporate Excellence & Gala Awards',
+            'Years of Service & Retirement Milestones',
+            'Industry Association & Chamber Recognitions',
+            'Donor Appreciation & VIP Sponsor Keepsakes',
+        ],
+        'reference_note' => 'For reference only. Standard 6"×8" profile with custom silhouettes, mirror accents, and individual recipient engraving.',
+        'quality_note' => 'Crafted in Charlottetown, PEI — Optical-grade 3mm & 6mm cast acrylic with precision multi-layer bonding.',
+        'production_time' => '4–7 business days (batch team pricing available)',
+        'shipping_time' => 'Local Charlottetown pickup or Canada-wide shipping',
         'modal' => '#productModal1',
     ],
     [
         'id' => '2001',
         'category' => 'awards-team',
         'title' => 'Acrylic Recognition Plaque',
+        'tagline' => 'Clean architectural framing for lasting honors.',
         'image' => '/images/general/catalog/2001.jpeg',
+        'gallery' => [
+            '/images/general/catalog/2001.jpeg',
+            '/images/general/index/corporateIndex.png',
+            '/images/general/index/corporate.png',
+            '/images/general/catalog/1001.png',
+        ],
         'alt' => 'Acrylic Recognition Plaque',
         'description' => 'Ideal for employee recognition, corporate awards, educational or sports tributes, and commemorative gifts.',
+        'long_description' => 'Wall-mounted or desk-display recognition plaque cut from crystal-clear acrylic with permanent frost-white laser engraving and stainless steel standoffs. Available with straight or beveled corners and mirror-accented backplates.',
+        'applications' => [
+            'Employee of the Year & Team Member Tributes',
+            'Academic Scholarships & School Honors',
+            'Hospitality, Sponsor & Community Appreciation',
+            'Clinic & Office Certification Displays',
+        ],
+        'reference_note' => 'For reference only. Available in 7.5"×10" or custom wall sizes with gold, silver, or rose-gold mirror highlights.',
+        'quality_note' => 'Crafted in Charlottetown, PEI — Permanent laser-etched typography with brushed stainless mounting standoffs.',
+        'production_time' => '3–6 business days',
+        'shipping_time' => 'Local Charlottetown pickup or Canada-wide shipping',
         'modal' => '#productModal2',
     ],
     [
         'id' => '2002',
         'category' => 'awards-team',
         'title' => 'Custom Name Tags, Medals & Team Orders',
+        'tagline' => 'Consistent batch quality delivered on schedule.',
         'image' => '/images/general/index/sports.png',
+        'gallery' => [
+            '/images/general/index/sports.png',
+            '/images/general/catalog/2001.jpeg',
+            '/images/general/index/corporate.png',
+            '/images/general/index/skuP.JPG',
+        ],
         'alt' => 'Custom Name Tags, Medals & Team Orders',
         'description' => 'Magnetic or pin-back staff name tags, tournament medals, and streamlined batch orders for schools, teams, and associations.',
+        'long_description' => 'Streamlined group personalization for sports leagues, schools, hospitality teams, and conferences. Upload your roster or name list once and receive uniformly crisp engraved name tags, tournament medals, or event badges with tiered batch pricing.',
+        'applications' => [
+            'Retail, Healthcare & Hospitality Staff Name Tags',
+            'Youth Sports Tournaments & League Medals',
+            'School Graduation & Club Member Badges',
+            'Corporate Conferences, Workshops & Staff Onboarding',
+        ],
+        'reference_note' => 'For reference only. Batch pricing scales with quantity, magnetic or pin backing choice, and your roster spreadsheet.',
+        'quality_note' => 'Crafted in Charlottetown, PEI — Scratch-resistant two-tone engraving stock & heavy-duty magnetic fasteners.',
+        'production_time' => '3–7 business days depending on roster size',
+        'shipping_time' => 'Local Charlottetown pickup or Canada-wide shipping',
         'modal' => '#productModal12',
     ],
 
@@ -124,36 +270,108 @@ $catalogItems = [
         'id' => '3001',
         'category' => 'engraving-gifts',
         'title' => 'Personalized Tumblers with Laser Engraving',
+        'tagline' => 'Permanent branding wrapped around everyday essentials.',
         'image' => '/images/general/catalog/3001.jpeg',
+        'gallery' => [
+            '/images/general/catalog/3001.jpeg',
+            '/images/general/index/customIndex.png',
+            '/images/general/index/corporate.png',
+            '/images/general/index/laserP.JPG',
+        ],
         'alt' => 'Personalized Tumblers with Laser Engraving',
         'description' => 'Corporate gifts, client appreciation, school or sports events, personalized souvenirs, and everyday insulated drinkware.',
+        'long_description' => 'Double-wall, vacuum-insulated stainless steel tumblers precision-engraved directly through the powder coat for a crisp metallic finish that never peels or fades. Great for individual gifts or wholesale branded sets starting from 3 pieces.',
+        'applications' => [
+            'Client Appreciation & Real Estate Closing Gifts',
+            'Corporate Welcome Kits & Employee Milestones',
+            'Sports Team Rosters & Coach Thank-You Gifts',
+            'Wedding Party Keepsakes & PEI Souvenirs',
+        ],
+        'reference_note' => 'For reference only. Available in 20 oz and custom capacities across matte black, white, blue, pink, and mint finishes.',
+        'quality_note' => 'Crafted in Charlottetown, PEI — BPA-free food-grade stainless steel with rotary-aligned permanent laser engraving.',
+        'production_time' => '2–5 business days (wholesale tiers from 3+ units)',
+        'shipping_time' => 'Local Charlottetown pickup or Canada-wide shipping',
         'modal' => '#productModal3',
     ],
     [
         'id' => '5001',
         'category' => 'engraving-gifts',
         'title' => 'Personalized Agendas',
+        'tagline' => 'Executive stationery tailored to every recipient.',
         'image' => '/images/general/catalog/5001.jpeg',
+        'gallery' => [
+            '/images/general/catalog/5001.jpeg',
+            '/images/general/index/corporateIndex.png',
+            '/images/general/index/customIndex.png',
+            '/images/general/index/weddingIndex.png',
+        ],
         'alt' => 'Personalized Agendas',
         'description' => 'Employee recognition, corporate and business gifts, special events and anniversaries, personalized client notebooks.',
+        'long_description' => 'Tactile leatherette notebooks and daily agendas deeply debossed by laser with company crests, monograms, or event branding. Available in classic matte black, camel, navy, burgundy, or gray with individual name customization.',
+        'applications' => [
+            'Executive Onboarding & Conference Notebooks',
+            'Client Holiday Gifts & Branded Stationery Sets',
+            'Real Estate, Legal & Advisory Welcome Folders',
+            'Custom Monogrammed Journals & Wedding Planners',
+        ],
+        'reference_note' => 'For reference only. Hardcover and flexible bindings stocked; customer-supplied notebooks can also be engraved.',
+        'quality_note' => 'Crafted in Charlottetown, PEI — Crisp tonal laser contrast without inks or transfers that wear off.',
+        'production_time' => '2–5 business days',
+        'shipping_time' => 'Local Charlottetown pickup or Canada-wide shipping',
         'modal' => '#productModal5',
     ],
     [
         'id' => '6001',
         'category' => 'engraving-gifts',
         'title' => 'Custom Acrylic Keychains',
+        'tagline' => 'Compact, precision-cut brand keepsakes built for scale.',
         'image' => '/images/general/catalog/6001.jpeg',
+        'gallery' => [
+            '/images/general/catalog/6001.jpeg',
+            '/images/general/catalog/6002.jpeg',
+            '/images/general/index/customIndex.png',
+            '/images/general/index/skuP.JPG',
+        ],
         'alt' => 'Custom Acrylic Keychains',
         'description' => 'Tourist souvenirs, brand promotions, school and sports club keychains, metal & engraved business cards, and personalized gifts.',
+        'long_description' => 'Custom-shaped keychains, hotel room tags, bag tags, and engraved metal business cards cut and etched with crisp line detail. Lightweight, durable, and ideal for bulk tourist merch, club fundraisers, and hospitality branding.',
+        'applications' => [
+            'Boutique Hotels, Inns & Cottage Key Tags',
+            'Local Tourism Souvenirs & Gift Shop Merch',
+            'School Clubs, Team Fundraisers & Event Favors',
+            'Metal & Acrylic Branded Giveaways',
+        ],
+        'reference_note' => 'For reference only. Custom die-cut contours, frosted/clear/mirror/wood materials, and split-ring or clasp hardware.',
+        'quality_note' => 'Crafted in Charlottetown, PEI — High-detail laser cutting with smooth flame-clean edges.',
+        'production_time' => '2–5 business days',
+        'shipping_time' => 'Local Charlottetown pickup or Canada-wide shipping',
         'modal' => '#productModal6',
     ],
     [
         'id' => '7001',
         'category' => 'engraving-gifts',
         'title' => 'Custom NFC Keychains',
+        'tagline' => 'Tap-to-connect smart hardware with tailored branding.',
         'image' => '/images/general/catalog/7001.jpeg',
+        'gallery' => [
+            '/images/general/catalog/7001.jpeg',
+            '/images/general/index/nfc.png',
+            '/images/general/index/qr.JPG',
+            '/images/general/index/corporate.png',
+        ],
         'alt' => 'Custom NFC Keychains',
         'description' => 'Smart NFC keychains and cards for digital business profiles, restaurant menus, brand promotions, and instant contact sharing.',
+        'long_description' => 'Laser-engraved NFC smart keychains, Google review tap stands, and metal/acrylic digital business cards that launch your website, vCard, menu, or review page with a single phone tap—no app required on iOS or Android.',
+        'applications' => [
+            'Tap-to-Save Digital Business Cards & Networking',
+            'Restaurant Table Menus & Wi-Fi Tap Stands',
+            'Instant Google Review Counter Plaques',
+            'Smart Event Badges & Portfolio Sharing Tags',
+        ],
+        'reference_note' => 'For reference only. Pre-programmed with your chosen URL or vCard before shipping, or delivered ready to encode.',
+        'quality_note' => 'Crafted in Charlottetown, PEI — Genuine NTAG chips sealed inside durable acrylic, wood, or anodized metal.',
+        'production_time' => '2–4 business days',
+        'shipping_time' => 'Local Charlottetown pickup or Canada-wide shipping',
         'modal' => '#productModal7',
     ],
 ];
@@ -216,30 +434,131 @@ include '../includes/header.php';
         </p>
     </div>
 
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <div class="catalog-showcase-section">
         <?php foreach ($visibleItems as $item): ?>
-            <div class="col" data-category="<?php echo htmlspecialchars($item['category']); ?>">
-                <div class="card product-card h-100">
-                    <img src="<?php echo BASE_URL . htmlspecialchars($item['image']); ?>" class="card-img-top product-image"
-                        alt="<?php echo htmlspecialchars($item['alt']); ?>">
-                    <div class="card-body product-body d-flex flex-column">
-                        <span class="product-id">ID: <?php echo htmlspecialchars($item['id']); ?></span>
-                        <h5 class="product-title"><?php echo htmlspecialchars($item['title']); ?></h5>
-                        <p class="product-description flex-grow-1"><?php echo htmlspecialchars($item['description']); ?></p>
-                        <div class="d-flex justify-content-between align-items-center mt-auto pt-2 gap-2 flex-wrap">
-                            <?php if (!empty($item['primary_cta_url'])): ?>
-                                <a href="<?php echo htmlspecialchars($item['primary_cta_url'], ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-gold btn-sm rounded-pill px-3 fw-semibold">
-                                    <?php echo htmlspecialchars($item['primary_cta_label']); ?>
-                                </a>
-                            <?php endif; ?>
-                            <a href="#" class="btn <?php echo !empty($item['primary_cta_url']) ? 'btn-outline-dark rounded-pill px-3' : 'btn-gold'; ?> btn-sm"
-                               data-bs-toggle="modal" data-bs-target="<?php echo htmlspecialchars($item['modal']); ?>">
-                                View Details
-                            </a>
+            <?php
+            $galleryImages = !empty($item['gallery']) ? $item['gallery'] : [$item['image']];
+            $primaryUrl = !empty($item['primary_cta_url'])
+                ? $item['primary_cta_url']
+                : BASE_URL . '/views/contact.php?product=' . rawurlencode($item['id']) . '&title=' . rawurlencode($item['title']);
+            $primaryLabel = !empty($item['primary_cta_label']) ? $item['primary_cta_label'] : 'Request a Quote';
+            $expertHelpUrl = BASE_URL . '/views/contact.php?product=' . rawurlencode($item['id']) . '&title=' . rawurlencode($item['title']);
+            ?>
+            <article class="product-showcase-item"
+                     data-category="<?php echo htmlspecialchars($item['category'], ENT_QUOTES, 'UTF-8'); ?>"
+                     data-product-id="<?php echo htmlspecialchars($item['id'], ENT_QUOTES, 'UTF-8'); ?>">
+                <!-- Left Column: Vertical Thumbnail Rail + Dominant Hero Photo -->
+                <div class="product-showcase-media">
+                    <div class="product-gallery-layout">
+                        <div class="product-thumb-rail" role="list" aria-label="<?php echo htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8'); ?> gallery thumbnails">
+                            <?php foreach ($galleryImages as $thumbIndex => $thumbPath): ?>
+                                <?php $thumbUrl = BASE_URL . $thumbPath; ?>
+                                <button type="button"
+                                        class="product-thumb-btn<?php echo $thumbIndex === 0 ? ' is-active' : ''; ?>"
+                                        data-full-src="<?php echo htmlspecialchars($thumbUrl, ENT_QUOTES, 'UTF-8'); ?>"
+                                        data-full-alt="<?php echo htmlspecialchars($item['alt'] . ' - View ' . ($thumbIndex + 1), ENT_QUOTES, 'UTF-8'); ?>"
+                                        aria-label="Show <?php echo htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8'); ?> view <?php echo $thumbIndex + 1; ?>"
+                                        aria-pressed="<?php echo $thumbIndex === 0 ? 'true' : 'false'; ?>">
+                                    <img src="<?php echo htmlspecialchars($thumbUrl, ENT_QUOTES, 'UTF-8'); ?>"
+                                         alt="<?php echo htmlspecialchars($item['alt'] . ' thumbnail ' . ($thumbIndex + 1), ENT_QUOTES, 'UTF-8'); ?>"
+                                         loading="lazy">
+                                </button>
+                            <?php endforeach; ?>
+                            <span class="product-thumb-chevron" aria-hidden="true">
+                                <i class="bi bi-chevron-down"></i>
+                            </span>
+                        </div>
+
+                        <div class="product-main-stage">
+                            <img src="<?php echo htmlspecialchars(BASE_URL . $galleryImages[0], ENT_QUOTES, 'UTF-8'); ?>"
+                                 class="product-main-img"
+                                 alt="<?php echo htmlspecialchars($item['alt'], ENT_QUOTES, 'UTF-8'); ?>"
+                                 loading="lazy">
                         </div>
                     </div>
                 </div>
-            </div>
+
+                <!-- Right Column: Architectural Specification Details -->
+                <div class="product-showcase-details">
+                    <h2 class="product-showcase-title">
+                        <span class="product-showcase-code"><?php echo htmlspecialchars($item['id'], ENT_QUOTES, 'UTF-8'); ?></span>
+                        <span aria-hidden="true">&middot;</span>
+                        <?php echo htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8'); ?>
+                    </h2>
+
+                    <p class="product-showcase-tagline">
+                        <?php echo htmlspecialchars($item['tagline'], ENT_QUOTES, 'UTF-8'); ?>
+                    </p>
+
+                    <p class="product-showcase-desc">
+                        <?php echo htmlspecialchars($item['long_description'], ENT_QUOTES, 'UTF-8'); ?>
+                    </p>
+
+                    <h3 class="product-showcase-subheading">Commonly Used In These Applications</h3>
+                    <ul class="product-showcase-apps">
+                        <?php foreach ($item['applications'] as $appItem): ?>
+                            <li><?php echo htmlspecialchars($appItem, ENT_QUOTES, 'UTF-8'); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+
+                    <p class="product-showcase-ref-note">
+                        <?php echo htmlspecialchars($item['reference_note'], ENT_QUOTES, 'UTF-8'); ?>
+                    </p>
+
+                    <div class="product-showcase-ctas">
+                        <a href="<?php echo htmlspecialchars($primaryUrl, ENT_QUOTES, 'UTF-8'); ?>"
+                           class="btn-showcase-primary">
+                            <span><?php echo htmlspecialchars($primaryLabel, ENT_QUOTES, 'UTF-8'); ?></span>
+                            <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                        </a>
+                        <button type="button"
+                                class="btn-showcase-outline"
+                                data-bs-toggle="modal"
+                                data-bs-target="<?php echo htmlspecialchars($item['modal'], ENT_QUOTES, 'UTF-8'); ?>">
+                            <span>View Full Specs</span>
+                            <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="product-quality-line">
+                        <i class="bi bi-patch-check" aria-hidden="true"></i>
+                        <span><?php echo htmlspecialchars($item['quality_note'], ENT_QUOTES, 'UTF-8'); ?></span>
+                    </div>
+
+                    <div class="product-trust-block">
+                        <div class="product-trust-title">WHY BUYERS TRUST US</div>
+                        <div class="product-trust-grid">
+                            <div class="product-trust-item">
+                                <i class="bi bi-shop" aria-hidden="true"></i>
+                                <span>PEI Studio Direct</span>
+                            </div>
+                            <div class="product-trust-item">
+                                <i class="bi bi-sliders" aria-hidden="true"></i>
+                                <span>Custom Precision</span>
+                            </div>
+                            <div class="product-trust-item">
+                                <i class="bi bi-lightning-charge" aria-hidden="true"></i>
+                                <span>Fast Turnaround</span>
+                            </div>
+                            <div class="product-trust-item">
+                                <i class="bi bi-headset" aria-hidden="true"></i>
+                                <span>Direct Support</span>
+                            </div>
+                        </div>
+
+                        <div class="product-logistics-meta">
+                            <div>Production Time: <?php echo htmlspecialchars($item['production_time'], ENT_QUOTES, 'UTF-8'); ?></div>
+                            <div>Pickup &amp; Shipping: <?php echo htmlspecialchars($item['shipping_time'], ENT_QUOTES, 'UTF-8'); ?></div>
+                            <div class="product-logistics-subnote">Note: Digital proof provided for your approval before production.</div>
+                        </div>
+
+                        <a href="<?php echo htmlspecialchars($expertHelpUrl, ENT_QUOTES, 'UTF-8'); ?>" class="product-expert-help">
+                            <i class="bi bi-question-circle" aria-hidden="true"></i>
+                            <span>Need Expert Help?</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
         <?php endforeach; ?>
     </div>
 
@@ -580,22 +899,50 @@ include '../includes/header.php';
 </div>
 
 <script>
-    // Search filter via ?q=
     document.addEventListener('DOMContentLoaded', function () {
+        // Gallery thumbnail switching per product showcase
+        document.querySelectorAll('.product-showcase-item').forEach(showcase => {
+            const mainImg = showcase.querySelector('.product-main-img');
+            const thumbButtons = showcase.querySelectorAll('.product-thumb-btn');
+            if (!mainImg || thumbButtons.length === 0) return;
+
+            thumbButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const nextSrc = this.getAttribute('data-full-src');
+                    const nextAlt = this.getAttribute('data-full-alt');
+                    if (nextSrc) {
+                        mainImg.src = nextSrc;
+                    }
+                    if (nextAlt) {
+                        mainImg.alt = nextAlt;
+                    }
+                    thumbButtons.forEach(sibling => {
+                        sibling.classList.remove('is-active');
+                        sibling.setAttribute('aria-pressed', 'false');
+                    });
+                    this.classList.add('is-active');
+                    this.setAttribute('aria-pressed', 'true');
+                });
+            });
+        });
+
+        // Search filter via ?q=
         const urlParams = new URLSearchParams(window.location.search);
         const searchQuery = (urlParams.get('q') || '').trim().toLowerCase();
         if (searchQuery) {
             let matchCount = 0;
-            document.querySelectorAll('.product-card').forEach(card => {
-                const title = (card.querySelector('.product-title')?.textContent || '').toLowerCase();
-                const desc = (card.querySelector('.product-description')?.textContent || '').toLowerCase();
-                const id = (card.querySelector('.product-id')?.textContent || '').toLowerCase();
-                const col = card.closest('.col');
-                if (title.includes(searchQuery) || desc.includes(searchQuery) || id.includes(searchQuery)) {
-                    if (col) col.style.display = '';
+            document.querySelectorAll('.product-showcase-item').forEach(item => {
+                const title = (item.querySelector('.product-showcase-title')?.textContent || '').toLowerCase();
+                const tagline = (item.querySelector('.product-showcase-tagline')?.textContent || '').toLowerCase();
+                const desc = (item.querySelector('.product-showcase-desc')?.textContent || '').toLowerCase();
+                const apps = (item.querySelector('.product-showcase-apps')?.textContent || '').toLowerCase();
+                const id = (item.getAttribute('data-product-id') || '').toLowerCase();
+
+                if (title.includes(searchQuery) || tagline.includes(searchQuery) || desc.includes(searchQuery) || apps.includes(searchQuery) || id.includes(searchQuery)) {
+                    item.style.display = '';
                     matchCount++;
                 } else {
-                    if (col) col.style.display = 'none';
+                    item.style.display = 'none';
                 }
             });
 
