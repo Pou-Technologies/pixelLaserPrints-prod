@@ -144,7 +144,7 @@ $heroServices = [
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="<?php echo BASE_URL; ?>/style/css/css.css?v=12">
+  <link rel="stylesheet" href="<?php echo BASE_URL; ?>/style/css/css.css?v=13">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
 </head>
 
@@ -207,10 +207,43 @@ $heroServices = [
           <li class="nav-item"><a class="nav-link text-white" href="<?php echo BASE_URL; ?>/index.php">Home</a></li>
           <li class="nav-item"><a class="nav-link text-white"
               href="<?php echo (BASE_URL ?: ''); ?>/store">Store</a></li>
-          <li class="nav-item"><a class="nav-link text-white"
-              href="<?php echo BASE_URL; ?>/views/services.php">Services</a></li>
-           <li class="nav-item"><a class="nav-link text-white"
-              href="<?php echo BASE_URL; ?>/views/catalog.php">Catalog</a></li>   
+          <li class="nav-item dropdown site-nav-dropdown">
+            <a class="nav-link dropdown-toggle text-white" href="<?php echo BASE_URL; ?>/views/services.php" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Services
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark site-dropdown-menu services-dropdown-menu" aria-labelledby="servicesDropdown">
+              <li>
+                <a class="dropdown-item" href="<?php echo BASE_URL; ?>/views/catalog.php?category=business-signs">
+                  <span class="services-dropdown-title">Business Signs &amp; Displays</span>
+                  <span class="services-dropdown-sub">Storefront, interior, 3D &amp; LED signage</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="<?php echo BASE_URL; ?>/views/catalog.php?category=house-numbers">
+                  <span class="services-dropdown-title">House Numbers &amp; Property Signs</span>
+                  <span class="services-dropdown-sub">4 standard sizes &amp; custom 3D plaques</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="<?php echo BASE_URL; ?>/views/catalog.php?category=awards-team">
+                  <span class="services-dropdown-title">Awards, Name Tags &amp; Team Orders</span>
+                  <span class="services-dropdown-sub">Plaques, trophies, medals &amp; batch orders</span>
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="<?php echo BASE_URL; ?>/views/catalog.php?category=engraving-gifts">
+                  <span class="services-dropdown-title">Engraving &amp; Personalized Gifts</span>
+                  <span class="services-dropdown-sub">Tumblers, notebooks, NFC &amp; keepsakes</span>
+                </a>
+              </li>
+              <li><hr class="dropdown-divider opacity-25 my-1"></li>
+              <li>
+                <a class="dropdown-item" href="<?php echo BASE_URL; ?>/views/services.php">
+                  <span class="services-dropdown-title text-gold">All Services Overview &rarr;</span>
+                </a>
+              </li>
+            </ul>
+          </li>
           <li class="nav-item dropdown site-nav-dropdown">
             <a class="nav-link dropdown-toggle text-white" href="<?php echo BASE_URL; ?>/views/about.php" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               About

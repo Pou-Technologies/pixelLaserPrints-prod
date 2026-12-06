@@ -23,13 +23,13 @@
           </li>
           <li><a href="<?php echo BASE_URL; ?>/views/contact.php" class="text-light text-decoration-none">Contact</a>
           </li>
-          <li><a href="<?php echo BASE_URL; ?>/views/catalog.php" class="text-light text-decoration-none">Catalog</a>
+          <li><a href="<?php echo BASE_URL; ?>/views/services.php" class="text-light text-decoration-none">Services</a>
           </li>
           <li><a href="<?php echo (BASE_URL ?: ''); ?>/custom-plaques" class="text-light text-decoration-none">Custom House Numbers</a>
           </li>
           <li><a href="<?php echo BASE_URL; ?>/views/blog.php" class="text-light text-decoration-none">Blog</a>
           </li>
-          <li><a href="#" class="text-light text-decoration-none">FAQ</a></li>
+          <li><a href="<?php echo BASE_URL; ?>/views/faqs.php" class="text-light text-decoration-none">FAQ</a></li>
           <li><a href="<?php echo BASE_URL; ?>/views/copyright.php"
               class="text-light text-decoration-none">Copyright</a></li>
         </ul>
@@ -37,16 +37,12 @@
 
       <!-- Columna 3 -->
       <div class="col-lg-2 col-md-3 mb-4">
-        <h6 class="fw-bold">Products</h6>
+        <h6 class="fw-bold">Services</h6>
         <ul class="list-unstyled">
-          <li><a href="#" class="text-light text-decoration-none">Signage</a></li>
-          <li><a href="#" class="text-light text-decoration-none">Corporate Gifts</a></li>
-          <li><a href="#" class="text-light text-decoration-none">Wedding Décor</a></li>
-          <li><a href="#" class="text-light text-decoration-none">Trophies & Awards</a></li>
-          <li><a href="#" class="text-light text-decoration-none">Home Décor</a></li>
-          <li><a href="#" class="text-light text-decoration-none">Restaurants</a></li>
-          <li><a href="#" class="text-light text-decoration-none">NFC</a></li>
-          <li><a href="#" class="text-light text-decoration-none">Local Stores</a></li>
+          <li><a href="<?php echo BASE_URL; ?>/views/catalog.php?category=business-signs" class="text-light text-decoration-none">Business Signs &amp; Displays</a></li>
+          <li><a href="<?php echo BASE_URL; ?>/views/catalog.php?category=house-numbers" class="text-light text-decoration-none">House Numbers &amp; Property Signs</a></li>
+          <li><a href="<?php echo BASE_URL; ?>/views/catalog.php?category=awards-team" class="text-light text-decoration-none">Awards, Name Tags &amp; Team Orders</a></li>
+          <li><a href="<?php echo BASE_URL; ?>/views/catalog.php?category=engraving-gifts" class="text-light text-decoration-none">Engraving &amp; Personalized Gifts</a></li>
         </ul>
       </div>
 

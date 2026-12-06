@@ -2107,3 +2107,158 @@ body {
     display: none;
   }
 }
+
+/* =================================
+   MINIMALIST SERVICES DROPDOWN, CARDS & CATEGORY CATALOG
+================================= */
+.services-dropdown-menu {
+  min-width: 310px;
+  padding: 0.5rem;
+}
+
+.services-dropdown-menu .dropdown-item {
+  border-radius: 6px;
+  padding: 0.55rem 0.85rem;
+}
+
+.services-dropdown-menu .dropdown-item:hover,
+.services-dropdown-menu .dropdown-item:focus {
+  padding-left: 1rem;
+}
+
+.services-dropdown-title {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.services-dropdown-menu .dropdown-item:hover .services-dropdown-title {
+  color: var(--primary-color);
+}
+
+.services-dropdown-sub {
+  display: block;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.58);
+  white-space: normal;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.service-min-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  padding: 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.service-min-card:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.service-min-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.service-min-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(212, 175, 55, 0.12);
+  color: #b88a14;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.service-min-index {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(0, 0, 0, 0.28);
+}
+
+.service-min-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 0.35rem;
+}
+
+.service-min-subtitle {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #9a7412;
+  margin-bottom: 0.85rem;
+  line-height: 1.45;
+}
+
+.service-min-desc {
+  font-size: 0.92rem;
+  color: #4b5563;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
+}
+
+.service-min-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  padding-top: 1.1rem;
+}
+
+.service-min-note {
+  font-size: 0.8rem;
+  color: #6c757d;
+  line-height: 1.45;
+  margin-bottom: 1rem;
+}
+
+.service-min-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.catalog-hero-minimal {
+  padding: 165px 0 64px;
+  background: radial-gradient(circle at top center, #241d0a 0%, #0a0a0a 65%, #000000 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.catalog-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #374151;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.catalog-filter-pill:hover {
+  color: #111111;
+  border-color: rgba(212, 175, 55, 0.6);
+  background: #fffdf5;
+}
+
+.catalog-filter-pill.active {
+  background: #111111;
+  color: #f3d467;
+  border-color: #111111;
+}
