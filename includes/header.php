@@ -35,6 +35,22 @@ if ($rawPromoLink !== '' && !preg_match('/^\s*(?:javascript|data|vbscript):/i', 
             : $rawPromoLink;
     }
 }
+
+$heroServices = [
+    ['icon' => 'bi-vector-pen', 'label' => 'Custom Engraving'],
+    ['icon' => 'bi-wifi', 'label' => 'NFC Products'],
+    ['icon' => 'bi-heart', 'label' => 'Wedding & Event Decor'],
+    ['icon' => 'bi-lightbulb', 'label' => 'LED Lamps'],
+    ['icon' => 'bi-easel', 'label' => 'Custom Signs'],
+    ['icon' => 'bi-layers', 'label' => 'Dimensional Lettering'],
+    ['icon' => 'bi-brightness-high', 'label' => 'Illuminated Signs'],
+    ['icon' => 'bi-gift', 'label' => 'Personalized Gifts'],
+    ['icon' => 'bi-box', 'label' => 'Custom 3D Printing'],
+    ['icon' => 'bi-cup-straw', 'label' => 'Tumbler Engraving'],
+    ['icon' => 'bi-house', 'label' => 'Home Decor'],
+    ['icon' => 'bi-palette', 'label' => 'Charcuterie Boards'],
+    ['icon' => 'bi-fonts', 'label' => 'Vinyl Lettering'],
+];
 ?>
 <!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/html">
@@ -128,7 +144,7 @@ if ($rawPromoLink !== '' && !preg_match('/^\s*(?:javascript|data|vbscript):/i', 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="<?php echo BASE_URL; ?>/style/css/css.css?v=10">
+  <link rel="stylesheet" href="<?php echo BASE_URL; ?>/style/css/css.css?v=11">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
 </head>
 
@@ -161,6 +177,22 @@ if ($rawPromoLink !== '' && !preg_match('/^\s*(?:javascript|data|vbscript):/i', 
         </div>
     <?php echo $promoLink !== '' ? '</a>' : '</div>'; ?>
   <?php endif; ?>
+
+  <div class="hero-services-ticker" role="region" aria-label="Featured Services">
+    <div class="hero-services-track">
+      <?php for ($group = 0; $group < 2; $group++): ?>
+      <div class="hero-services-group"<?php echo $group === 1 ? ' aria-hidden="true"' : ''; ?>>
+        <?php foreach ($heroServices as $service): ?>
+        <span class="hero-service-item">
+          <i class="bi <?php echo htmlspecialchars($service['icon']); ?>"></i>
+          <span><?php echo htmlspecialchars($service['label']); ?></span>
+        </span>
+        <span class="hero-service-sep" aria-hidden="true">&#10022;</span>
+        <?php endforeach; ?>
+      </div>
+      <?php endfor; ?>
+    </div>
+  </div>
 
   <nav class="navbar navbar-expand-lg navbar-dark bg-transparent position-absolute w-100 site-navbar">
     <div class="container">

@@ -1726,10 +1726,10 @@ body {
   overflow: hidden;
   position: relative;
   background: linear-gradient(90deg, #080808 0%, #171308 50%, #080808 100%);
-  border-top: 1px solid rgba(212, 175, 55, 0.45);
+  border-top: none;
   border-bottom: 1px solid rgba(212, 175, 55, 0.45);
-  padding: 0.9rem 0;
-  z-index: 2;
+  padding: 0.65rem 0;
+  z-index: 25;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
@@ -1809,7 +1809,7 @@ body {
 
 @media (max-width: 768px) {
   .hero-services-ticker {
-    padding: 0.75rem 0;
+    padding: 0.55rem 0;
   }
 
   .hero-services-ticker::before,
