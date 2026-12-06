@@ -139,82 +139,84 @@ $servicesOverview = [
   </div>
 </section>
 
-<!-- Section 2: Alternating Architectural Service Showcases -->
+<!-- Section 2: Symmetrical 2x2 Architectural Visual Grid -->
 <section class="services-editorial-section">
   <div class="container-xxl">
-    <?php foreach ($servicesOverview as $idx => $srv): ?>
-      <?php $isReverse = ($idx % 2 === 1); ?>
-      <article id="service-<?php echo htmlspecialchars($srv['slug'], ENT_QUOTES, 'UTF-8'); ?>"
-               class="service-editorial-row<?php echo $isReverse ? ' service-editorial-row--reverse' : ''; ?>">
-        <!-- Visual Gallery Column -->
-        <div class="service-editorial-media">
-          <div class="service-editorial-stage">
-            <img src="<?php echo htmlspecialchars(BASE_URL . $srv['gallery'][0], ENT_QUOTES, 'UTF-8'); ?>"
-                 class="service-editorial-main-img"
-                 alt="<?php echo htmlspecialchars($srv['alt'], ENT_QUOTES, 'UTF-8'); ?>"
-                 loading="lazy">
+    <div class="services-visual-grid">
+      <?php foreach ($servicesOverview as $srv): ?>
+        <article id="service-<?php echo htmlspecialchars($srv['slug'], ENT_QUOTES, 'UTF-8'); ?>"
+                 class="service-visual-card">
+          <!-- Top Visual Gallery Stage -->
+          <div class="service-visual-media">
+            <div class="service-visual-stage">
+              <img src="<?php echo htmlspecialchars(BASE_URL . $srv['gallery'][0], ENT_QUOTES, 'UTF-8'); ?>"
+                   class="service-visual-main-img"
+                   alt="<?php echo htmlspecialchars($srv['alt'], ENT_QUOTES, 'UTF-8'); ?>"
+                   loading="lazy">
+              <div class="service-visual-badge">
+                <span class="service-visual-badge-num"><?php echo htmlspecialchars($srv['index'], ENT_QUOTES, 'UTF-8'); ?></span>
+                <span class="service-visual-badge-tag"><?php echo htmlspecialchars($srv['tag'], ENT_QUOTES, 'UTF-8'); ?></span>
+              </div>
+            </div>
+
+            <div class="service-visual-thumbs" role="list" aria-label="<?php echo htmlspecialchars($srv['title'], ENT_QUOTES, 'UTF-8'); ?> preview images">
+              <?php foreach ($srv['gallery'] as $thumbIdx => $imgPath): ?>
+                <?php $fullUrl = BASE_URL . $imgPath; ?>
+                <button type="button"
+                        class="service-visual-thumb<?php echo $thumbIdx === 0 ? ' is-active' : ''; ?>"
+                        data-full-src="<?php echo htmlspecialchars($fullUrl, ENT_QUOTES, 'UTF-8'); ?>"
+                        data-full-alt="<?php echo htmlspecialchars($srv['title'] . ' preview ' . ($thumbIdx + 1), ENT_QUOTES, 'UTF-8'); ?>"
+                        aria-label="Preview <?php echo htmlspecialchars($srv['title'], ENT_QUOTES, 'UTF-8'); ?> photo <?php echo $thumbIdx + 1; ?>"
+                        aria-pressed="<?php echo $thumbIdx === 0 ? 'true' : 'false'; ?>">
+                  <img src="<?php echo htmlspecialchars($fullUrl, ENT_QUOTES, 'UTF-8'); ?>"
+                       alt="<?php echo htmlspecialchars($srv['title'] . ' thumbnail ' . ($thumbIdx + 1), ENT_QUOTES, 'UTF-8'); ?>"
+                       loading="lazy">
+                </button>
+              <?php endforeach; ?>
+            </div>
           </div>
 
-          <div class="service-editorial-thumbs" role="list" aria-label="<?php echo htmlspecialchars($srv['title'], ENT_QUOTES, 'UTF-8'); ?> preview images">
-            <?php foreach ($srv['gallery'] as $thumbIdx => $imgPath): ?>
-              <?php $fullUrl = BASE_URL . $imgPath; ?>
-              <button type="button"
-                      class="service-editorial-thumb<?php echo $thumbIdx === 0 ? ' is-active' : ''; ?>"
-                      data-full-src="<?php echo htmlspecialchars($fullUrl, ENT_QUOTES, 'UTF-8'); ?>"
-                      data-full-alt="<?php echo htmlspecialchars($srv['title'] . ' preview ' . ($thumbIdx + 1), ENT_QUOTES, 'UTF-8'); ?>"
-                      aria-label="Preview <?php echo htmlspecialchars($srv['title'], ENT_QUOTES, 'UTF-8'); ?> photo <?php echo $thumbIdx + 1; ?>"
-                      aria-pressed="<?php echo $thumbIdx === 0 ? 'true' : 'false'; ?>">
-                <img src="<?php echo htmlspecialchars($fullUrl, ENT_QUOTES, 'UTF-8'); ?>"
-                     alt="<?php echo htmlspecialchars($srv['title'] . ' thumbnail ' . ($thumbIdx + 1), ENT_QUOTES, 'UTF-8'); ?>"
-                     loading="lazy">
-              </button>
-            <?php endforeach; ?>
+          <!-- Uniform Editorial Body -->
+          <div class="service-visual-body">
+            <h2 class="service-visual-title">
+              <?php echo htmlspecialchars($srv['title'], ENT_QUOTES, 'UTF-8'); ?>
+            </h2>
+
+            <p class="service-visual-subtitle">
+              <?php echo htmlspecialchars($srv['subtitle'], ENT_QUOTES, 'UTF-8'); ?>
+            </p>
+
+            <p class="service-visual-desc">
+              <?php echo htmlspecialchars($srv['description'], ENT_QUOTES, 'UTF-8'); ?>
+            </p>
+
+            <ul class="service-editorial-highlights">
+              <?php foreach ($srv['highlights'] as $highlight): ?>
+                <li><?php echo htmlspecialchars($highlight, ENT_QUOTES, 'UTF-8'); ?></li>
+              <?php endforeach; ?>
+            </ul>
+
+            <div class="service-visual-footer">
+              <p class="service-editorial-note">
+                <i class="bi bi-info-circle" aria-hidden="true"></i>
+                <span><?php echo htmlspecialchars($srv['footer_note'], ENT_QUOTES, 'UTF-8'); ?></span>
+              </p>
+
+              <div class="service-editorial-actions">
+                <a href="<?php echo htmlspecialchars($srv['primary_url'], ENT_QUOTES, 'UTF-8'); ?>" class="btn-showcase-primary">
+                  <span><?php echo htmlspecialchars($srv['primary_label'], ENT_QUOTES, 'UTF-8'); ?></span>
+                  <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                </a>
+                <a href="<?php echo htmlspecialchars($srv['secondary_url'], ENT_QUOTES, 'UTF-8'); ?>" class="btn-showcase-outline">
+                  <span><?php echo htmlspecialchars($srv['secondary_label'], ENT_QUOTES, 'UTF-8'); ?></span>
+                  <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
           </div>
-        </div>
-
-        <!-- Editorial Copy Column -->
-        <div class="service-editorial-content">
-          <div class="service-editorial-eyebrow">
-            <span class="service-editorial-index"><?php echo htmlspecialchars($srv['index'], ENT_QUOTES, 'UTF-8'); ?></span>
-            <span class="service-editorial-tag"><?php echo htmlspecialchars($srv['tag'], ENT_QUOTES, 'UTF-8'); ?></span>
-          </div>
-
-          <h2 class="service-editorial-title">
-            <?php echo htmlspecialchars($srv['title'], ENT_QUOTES, 'UTF-8'); ?>
-          </h2>
-
-          <p class="service-editorial-subtitle">
-            <?php echo htmlspecialchars($srv['subtitle'], ENT_QUOTES, 'UTF-8'); ?>
-          </p>
-
-          <p class="service-editorial-desc">
-            <?php echo htmlspecialchars($srv['description'], ENT_QUOTES, 'UTF-8'); ?>
-          </p>
-
-          <ul class="service-editorial-highlights">
-            <?php foreach ($srv['highlights'] as $highlight): ?>
-              <li><?php echo htmlspecialchars($highlight, ENT_QUOTES, 'UTF-8'); ?></li>
-            <?php endforeach; ?>
-          </ul>
-
-          <p class="service-editorial-note">
-            <i class="bi bi-info-circle" aria-hidden="true"></i>
-            <span><?php echo htmlspecialchars($srv['footer_note'], ENT_QUOTES, 'UTF-8'); ?></span>
-          </p>
-
-          <div class="service-editorial-actions">
-            <a href="<?php echo htmlspecialchars($srv['primary_url'], ENT_QUOTES, 'UTF-8'); ?>" class="btn-showcase-primary">
-              <span><?php echo htmlspecialchars($srv['primary_label'], ENT_QUOTES, 'UTF-8'); ?></span>
-              <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
-            </a>
-            <a href="<?php echo htmlspecialchars($srv['secondary_url'], ENT_QUOTES, 'UTF-8'); ?>" class="btn-showcase-outline">
-              <span><?php echo htmlspecialchars($srv['secondary_label'], ENT_QUOTES, 'UTF-8'); ?></span>
-              <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
-            </a>
-          </div>
-        </div>
-      </article>
-    <?php endforeach; ?>
+        </article>
+      <?php endforeach; ?>
+    </div>
   </div>
 </section>
 
@@ -275,9 +277,9 @@ $servicesOverview = [
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    document.querySelectorAll('.service-editorial-row').forEach(row => {
-      const mainImg = row.querySelector('.service-editorial-main-img');
-      const thumbs = row.querySelectorAll('.service-editorial-thumb');
+    document.querySelectorAll('.service-visual-card').forEach(card => {
+      const mainImg = card.querySelector('.service-visual-main-img');
+      const thumbs = card.querySelectorAll('.service-visual-thumb');
       if (!mainImg || thumbs.length === 0) return;
 
       thumbs.forEach(btn => {
