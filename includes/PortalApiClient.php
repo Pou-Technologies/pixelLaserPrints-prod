@@ -211,6 +211,13 @@ class PortalApiClient {
     }
 
     /**
+     * POST /plaques/shipping-quote (Canada Post lowest-rate hybrid quote for 3D plaques)
+     */
+    public static function quotePlaqueShipping($payload) {
+        return self::request('POST', '/plaques/shipping-quote', $payload);
+    }
+
+    /**
      * POST /plaques/order (Create 3D Custom Plaque Order & Initialize Helcim / Interac)
      */
     public static function createPlaqueOrder($payload) {

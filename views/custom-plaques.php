@@ -211,7 +211,7 @@ include '../includes/header.php';
   }
 
   .plaque-price-card {
-    max-width: 240px;
+    max-width: 290px;
     margin: 18px auto 0;
     padding: 14px 26px;
     background: #191816;
@@ -234,6 +234,44 @@ include '../includes/header.php';
     font-weight: 800;
     letter-spacing: 0.01em;
     line-height: 1.2;
+  }
+
+  .plaque-price-breakdown {
+    color: #a8a29e;
+    font-size: 0.72rem;
+    margin-top: 5px;
+    line-height: 1.3;
+  }
+
+  .cp-quote-banner {
+    background: rgba(245, 184, 0, 0.08);
+    border: 1px solid rgba(245, 184, 0, 0.32);
+    border-radius: 8px;
+    padding: 9px 11px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .cp-quote-service {
+    color: #f5f5f4;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .cp-quote-eta {
+    color: #a8a29e;
+    font-size: 0.7rem;
+  }
+
+  .cp-quote-rate {
+    color: #f5b800;
+    font-size: 0.9rem;
+    font-weight: 800;
+    white-space: nowrap;
   }
 
   /* ─── 4-Step Studio Right Panel Card ────────────────────────────────── */
@@ -1007,8 +1045,9 @@ include '../includes/header.php';
 
           <!-- Centered Plaque Price Box (No $ Sign) -->
           <div class="plaque-price-card">
-            <div class="plaque-price-label">Plaque price</div>
+            <div class="plaque-price-label" id="plaque-price-label">Plaque price</div>
             <div class="plaque-price-value" id="plaque-price-hero">60 CAD</div>
+            <div class="plaque-price-breakdown d-none" id="plaque-price-breakdown"></div>
           </div>
         </div>
       </div>
@@ -1172,6 +1211,21 @@ include '../includes/header.php';
                       <label for="shippingNotes" class="min-label">Delivery notes</label>
                       <input type="text" id="shippingNotes" class="min-control" placeholder="Optional instructions">
                     </div>
+                    <div class="col-12">
+                      <div id="shippingQuoteBox" class="cp-quote-banner">
+                        <div class="d-flex align-items-center gap-2">
+                          <i class="bi bi-truck text-warning"></i>
+                          <div>
+                            <div class="cp-quote-service" id="shippingQuoteService">Canada Post Regular Parcel</div>
+                            <div class="cp-quote-eta" id="shippingQuoteEta">Enter postal code for Canada Post lowest rate</div>
+                          </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                          <span class="spinner-border spinner-border-sm text-warning d-none" id="shippingQuoteSpinner"></span>
+                          <span class="cp-quote-rate" id="shippingQuoteRate">-- CAD</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1239,6 +1293,11 @@ include '../includes/header.php';
     exploded: false,
     base_price_cad: 60.00,
     cnc_surcharge_cad: 0.00,
+    plaque_subtotal_cad: 60.00,
+    shipping_cad: 0.00,
+    shipping_service: 'Canada Post Regular Parcel',
+    shipping_eta: '',
+    shipping_source: 'canada_post_estimate',
     subtotal_cad: 60.00,
     hst_cad: 9.00,
     total_cad: 69.00
@@ -3169,13 +3228,31 @@ include '../includes/header.php';
 
     state.base_price_cad = sizeSpec.price;
     state.cnc_surcharge_cad = isCncCut ? (sizeSpec.cncSurcharge || 0) : 0;
-    state.subtotal_cad = Math.round((state.base_price_cad + state.cnc_surcharge_cad) * 100) / 100;
+    state.plaque_subtotal_cad = Math.round((state.base_price_cad + state.cnc_surcharge_cad) * 100) / 100;
+    const isDirectShipping = state.delivery_method === 'shipping';
+    const activeShipping = isDirectShipping ? (Number(state.shipping_cad) || 0) : 0;
+    state.subtotal_cad = Math.round((state.plaque_subtotal_cad + activeShipping) * 100) / 100;
     state.hst_cad = Math.round(state.subtotal_cad * 0.15 * 100) / 100;
     state.total_cad = Math.round((state.subtotal_cad + state.hst_cad) * 100) / 100;
 
-    const fmtDisplayPrice = (Number.isInteger(state.subtotal_cad) ? String(state.subtotal_cad) : state.subtotal_cad.toFixed(2)) + ' CAD';
+    const fmtDisplayNum = (val) => Number.isInteger(val) ? String(val) : Number(val).toFixed(2);
+    const fmtDisplayPrice = fmtDisplayNum(state.subtotal_cad) + ' CAD';
     const elPriceHero = document.getElementById('plaque-price-hero');
+    const elPriceLabel = document.getElementById('plaque-price-label');
+    const elPriceBreakdown = document.getElementById('plaque-price-breakdown');
     if (elPriceHero) elPriceHero.textContent = fmtDisplayPrice;
+    if (elPriceLabel) {
+      elPriceLabel.textContent = (isDirectShipping && activeShipping > 0) ? 'Plaque + Shipping' : 'Plaque price';
+    }
+    if (elPriceBreakdown) {
+      if (isDirectShipping && activeShipping > 0) {
+        elPriceBreakdown.textContent = `Plaque ${fmtDisplayNum(state.plaque_subtotal_cad)} + Canada Post ${activeShipping.toFixed(2)} CAD`;
+        elPriceBreakdown.classList.remove('d-none');
+      } else {
+        elPriceBreakdown.textContent = '';
+        elPriceBreakdown.classList.add('d-none');
+      }
+    }
 
     const fmtSub = '$' + state.subtotal_cad.toFixed(2);
     const fmtHst = '$' + state.hst_cad.toFixed(2);
@@ -3397,7 +3474,12 @@ include '../includes/header.php';
     if (shipPanel) {
       shipPanel.classList.toggle('d-none', state.delivery_method !== 'shipping');
     }
-    updatePricingAndSummaryUI();
+    if (state.delivery_method === 'shipping') {
+      scheduleCanadaPostQuote(true);
+    } else {
+      state.shipping_cad = 0;
+      updatePricingAndSummaryUI();
+    }
   });
 
   document.getElementById('selectPaymentMethod')?.addEventListener('change', (e) => {
@@ -3427,6 +3509,89 @@ include '../includes/header.php';
 
   btnViewExploded?.addEventListener('click', () => setExplodedMode(true));
   btnViewAssemble?.addEventListener('click', () => setExplodedMode(false));
+
+  // ─── Canada Post Hybrid Automatic Lowest-Rate Quote ───────────────────
+  let quoteDebounceTimer = null;
+  let quoteRequestSeq = 0;
+
+  async function fetchCanadaPostQuote() {
+    if (state.delivery_method !== 'shipping') return;
+    const seq = ++quoteRequestSeq;
+
+    const elSpinner = document.getElementById('shippingQuoteSpinner');
+    const elService = document.getElementById('shippingQuoteService');
+    const elEta = document.getElementById('shippingQuoteEta');
+    const elRate = document.getElementById('shippingQuoteRate');
+
+    elSpinner?.classList.remove('d-none');
+
+    const postal = (document.getElementById('shippingPostal')?.value || '').trim();
+    const province = (document.getElementById('shippingProvince')?.value || 'PE').trim();
+
+    try {
+      const response = await fetch(apiEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'shipping_quote',
+          size: state.size,
+          construction_style: state.construction_style,
+          shipping_postal_code: postal,
+          shipping_province: province
+        })
+      });
+      const result = await response.json();
+      if (seq !== quoteRequestSeq || state.delivery_method !== 'shipping') return;
+
+      if (result.success && result.data) {
+        const q = result.data;
+        state.shipping_cad = Number(q.shipping_cad) || 0;
+        state.shipping_service = q.service_name || 'Canada Post Regular Parcel';
+        state.shipping_eta = q.estimated_days || '2–6 business days';
+        state.shipping_source = q.source || 'canada_post_estimate';
+
+        if (elService) elService.textContent = state.shipping_service + ' (Lowest Rate)';
+        if (elEta) {
+          const modeLabel = state.shipping_source === 'canada_post_api' ? 'Live Canada Post' : 'Canada Post Est.';
+          elEta.textContent = `${modeLabel} · ${state.shipping_eta}`;
+        }
+        if (elRate) elRate.textContent = state.shipping_cad.toFixed(2) + ' CAD';
+
+        updatePricingAndSummaryUI();
+      }
+    } catch (err) {
+      if (seq === quoteRequestSeq && elEta) {
+        elEta.textContent = 'Shipping rate will be calculated at checkout';
+      }
+    } finally {
+      if (seq === quoteRequestSeq) {
+        elSpinner?.classList.add('d-none');
+      }
+    }
+  }
+
+  function scheduleCanadaPostQuote(immediate = false) {
+    if (state.delivery_method !== 'shipping') return;
+    if (quoteDebounceTimer) clearTimeout(quoteDebounceTimer);
+    if (immediate) {
+      fetchCanadaPostQuote();
+    } else {
+      quoteDebounceTimer = setTimeout(fetchCanadaPostQuote, 300);
+    }
+  }
+
+  document.getElementById('selectSize')?.addEventListener('change', () => {
+    if (state.delivery_method === 'shipping') scheduleCanadaPostQuote(true);
+  });
+  document.getElementById('selectConstructionStyle')?.addEventListener('change', () => {
+    if (state.delivery_method === 'shipping') scheduleCanadaPostQuote(true);
+  });
+  document.getElementById('shippingProvince')?.addEventListener('change', () => {
+    if (state.delivery_method === 'shipping') scheduleCanadaPostQuote(true);
+  });
+  document.getElementById('shippingPostal')?.addEventListener('input', () => {
+    if (state.delivery_method === 'shipping') scheduleCanadaPostQuote(false);
+  });
 
   ['shippingAddress1', 'shippingAddress2', 'shippingCity', 'shippingProvince', 'shippingPostal', 'customerName', 'customerEmail', 'customerPhone', 'shippingCountry', 'shippingNotes'].forEach(id => {
     const el = document.getElementById(id);
@@ -3615,6 +3780,9 @@ include '../includes/header.php';
             order_id: result.data.order_id,
             order_number: result.data.order_number,
             subtotal_cad: result.data.subtotal_cad,
+            plaque_subtotal_cad: result.data.plaque_subtotal_cad,
+            shipping_cad: result.data.shipping_cad,
+            shipping_service: result.data.shipping_service,
             hst_cad: result.data.hst_cad,
             total_cad: result.data.total_cad,
             delivery_method: payload.delivery_method,
@@ -3682,6 +3850,7 @@ include '../includes/header.php';
           </p>
           <div class="p-3 rounded-3 bg-dark bg-opacity-75 small mb-2">
             <div class="mb-1"><span class="text-secondary">Recipient Email:</span> <strong class="text-warning font-monospace">${d.interac_email || 'contact@pixellaserprints.ca'}</strong></div>
+            ${Number(d.shipping_cad) > 0 ? `<div class="mb-1"><span class="text-secondary">Shipping (${d.shipping_service || 'Canada Post'}):</span> <strong class="text-light">$${Number(d.shipping_cad).toFixed(2)} CAD</strong></div>` : ''}
             <div class="mb-1"><span class="text-secondary">Amount (incl. 15% PEI HST):</span> <strong class="text-info fs-6">$${Number(d.total_cad).toFixed(2)} CAD</strong></div>
             <div class="mb-1"><span class="text-secondary">Message / Reference #:</span> <strong class="text-white font-monospace">${d.order_number}</strong></div>
             <hr class="border-secondary border-opacity-25 my-2">

@@ -101,6 +101,13 @@ function sendPlaqueNotificationEmail(array $orderInfo): void
     }
     $lines[] = "";
     $lines[] = "--- PRICING BREAKDOWN (CAD) ---";
+    if (!empty($orderInfo['shipping_cad']) && (float) $orderInfo['shipping_cad'] > 0) {
+        $plaqueSub = isset($orderInfo['plaque_subtotal_cad'])
+            ? (float) $orderInfo['plaque_subtotal_cad']
+            : max(0.0, (float) ($orderInfo['subtotal_cad'] ?? 0) - (float) $orderInfo['shipping_cad']);
+        $lines[] = "Plaque (CAD)    : $" . number_format($plaqueSub, 2) . " CAD";
+        $lines[] = "Shipping (CP)   : $" . number_format((float) $orderInfo['shipping_cad'], 2) . " CAD";
+    }
     $lines[] = "Subtotal (CAD)  : $" . number_format((float) ($orderInfo['subtotal_cad'] ?? 0), 2) . " CAD";
     $lines[] = "PEI HST (15%)   : $" . number_format((float) ($orderInfo['hst_cad'] ?? 0), 2) . " CAD";
     $lines[] = "Total (CAD)     : $" . number_format((float) ($orderInfo['total_cad'] ?? 0), 2) . " CAD";
@@ -152,6 +159,80 @@ function sendPlaqueNotificationEmail(array $orderInfo): void
         $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
         @mail($to, $subject, $textContent, $headers);
     }
+}
+
+if ($action === 'shipping_quote') {
+    $sizeKey = trim((string) ($input['size'] ?? 'small'));
+    $constructionKey = trim((string) ($input['construction_style'] ?? 'raised_acrylic'));
+    $postalCode = trim((string) ($input['shipping_postal_code'] ?? ''));
+    $province = trim((string) ($input['shipping_province'] ?? ''));
+
+    $apiRes = PortalApiClient::quotePlaqueShipping([
+        'size' => $sizeKey,
+        'construction_style' => $constructionKey,
+        'shipping_postal_code' => $postalCode,
+        'shipping_province' => $province,
+    ]);
+
+    if (!empty($apiRes['success']) && !empty($apiRes['data']['success'])) {
+        echo json_encode([
+            'success' => true,
+            'data' => $apiRes['data']['data'] ?? [],
+        ]);
+        exit;
+    }
+
+    // Matching Canada Post regional/size fallback if portal API is temporarily unreachable
+    $sizePrices = [
+        'small' => ['base' => 60.00, 'cnc' => 10.00, 'weight' => 0.85],
+        'medium' => ['base' => 70.00, 'cnc' => 10.00, 'weight' => 1.05],
+        'large' => ['base' => 80.00, 'cnc' => 15.00, 'weight' => 1.25],
+        'extra_large' => ['base' => 90.00, 'cnc' => 15.00, 'weight' => 1.75],
+        'vertical' => ['base' => 60.00, 'cnc' => 10.00, 'weight' => 0.90],
+    ];
+    $spec = $sizePrices[$sizeKey] ?? $sizePrices['small'];
+    $plaqueSub = round($spec['base'] + ($constructionKey === 'cnc_cut_acm' ? $spec['cnc'] : 0.0), 2);
+
+    $cleanPostal = strtoupper((string) preg_replace('/[^A-Za-z0-9]/', '', $postalCode));
+    $cleanProv = strtoupper($province);
+    $firstChar = $cleanPostal !== '' ? $cleanPostal[0] : '';
+
+    $zone = 'central_nl';
+    if ($firstChar === 'C' || $cleanProv === 'PE') $zone = 'pei';
+    elseif (in_array($firstChar, ['B', 'E'], true) || in_array($cleanProv, ['NS', 'NB'], true)) $zone = 'maritimes';
+    elseif (in_array($firstChar, ['X', 'Y'], true) || in_array($cleanProv, ['YT', 'NT', 'NU'], true)) $zone = 'north';
+    elseif (in_array($firstChar, ['R', 'S', 'T', 'V'], true) || in_array($cleanProv, ['MB', 'SK', 'AB', 'BC'], true)) $zone = 'west';
+
+    $zoneRates = [
+        'pei' => ['eta' => '1–3 business days', 'rates' => ['small' => 12.95, 'vertical' => 12.95, 'medium' => 13.95, 'large' => 14.95, 'extra_large' => 16.95]],
+        'maritimes' => ['eta' => '2–4 business days', 'rates' => ['small' => 15.95, 'vertical' => 15.95, 'medium' => 16.95, 'large' => 18.95, 'extra_large' => 21.95]],
+        'central_nl' => ['eta' => '3–6 business days', 'rates' => ['small' => 18.95, 'vertical' => 18.95, 'medium' => 20.95, 'large' => 22.95, 'extra_large' => 26.95]],
+        'west' => ['eta' => '5–8 business days', 'rates' => ['small' => 21.95, 'vertical' => 21.95, 'medium' => 23.95, 'large' => 25.95, 'extra_large' => 29.95]],
+        'north' => ['eta' => '6–10 business days', 'rates' => ['small' => 26.95, 'vertical' => 26.95, 'medium' => 28.95, 'large' => 31.95, 'extra_large' => 35.95]],
+    ];
+    $zSpec = $zoneRates[$zone];
+    $shippingCad = (float) ($zSpec['rates'][$sizeKey] ?? $zSpec['rates']['small']);
+    $subtotalCad = round($plaqueSub + $shippingCad, 2);
+    $hstCad = round($subtotalCad * 0.15, 2);
+    $totalCad = round($subtotalCad + $hstCad, 2);
+
+    echo json_encode([
+        'success' => true,
+        'data' => [
+            'source' => 'canada_post_estimate',
+            'carrier' => 'Canada Post',
+            'service_code' => 'DOM.RP',
+            'service_name' => 'Canada Post Regular Parcel',
+            'shipping_cad' => $shippingCad,
+            'estimated_days' => $zSpec['eta'],
+            'weight_kg' => $spec['weight'],
+            'plaque_subtotal_cad' => $plaqueSub,
+            'subtotal_cad' => $subtotalCad,
+            'hst_cad' => $hstCad,
+            'total_cad' => $totalCad,
+        ],
+    ]);
+    exit;
 }
 
 if ($action === 'create_order') {
@@ -228,12 +309,13 @@ if ($action === 'create_order') {
     $errMsg = (string) ($res['data']['message'] ?? $res['error'] ?? '');
     if (strpos($errMsg, 'Helcim API Token is not configured') !== false) {
         $testOrderNum = 'PLP-TEST-' . strtoupper(substr(md5(uniqid()), 0, 8));
-        $subtotalCad = 60.00;
-        if ($payload['size'] === 'small') $subtotalCad = 45.00;
-        elseif ($payload['size'] === 'large') $subtotalCad = 85.00;
+        $basePrices = ['small' => 60.00, 'medium' => 70.00, 'large' => 80.00, 'extra_large' => 90.00, 'vertical' => 60.00];
+        $plaqueSub = (float) ($basePrices[$payload['size']] ?? 60.00);
         if ($payload['construction_style'] === 'cnc_cut_acm') {
-            $subtotalCad += ($payload['size'] === 'large' ? 15.00 : 10.00);
+            $plaqueSub += (in_array($payload['size'], ['large', 'extra_large'], true) ? 15.00 : 10.00);
         }
+        $shippingCad = ($payload['delivery_method'] === 'shipping') ? 15.95 : 0.00;
+        $subtotalCad = round($plaqueSub + $shippingCad, 2);
         $hstCad = round($subtotalCad * 0.15, 2);
         $totalCad = round($subtotalCad + $hstCad, 2);
 
@@ -244,6 +326,8 @@ if ($action === 'create_order') {
                 'order_number' => $testOrderNum,
                 'checkout_token' => 'test_helcim_' . bin2hex(random_bytes(16)),
                 'secret_token' => 'test_secret_' . bin2hex(random_bytes(8)),
+                'plaque_subtotal_cad' => $plaqueSub,
+                'shipping_cad' => $shippingCad,
                 'subtotal_cad' => $subtotalCad,
                 'hst_cad' => $hstCad,
                 'total_cad' => $totalCad,

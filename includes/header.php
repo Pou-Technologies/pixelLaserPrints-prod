@@ -112,6 +112,7 @@ $heroServices = [
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-03VJ2X3RH9"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=AW-18203910801"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -121,6 +122,7 @@ $heroServices = [
     gtag('js', new Date());
 
     gtag('config', 'G-03VJ2X3RH9');
+    gtag('config', 'AW-18203910801');
   </script>
 
 
