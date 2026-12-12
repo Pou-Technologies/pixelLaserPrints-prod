@@ -3009,3 +3009,139 @@ body {
     height: 34px;
   }
 }
+
+/* =================================
+   HERO CAROUSEL (DYNAMIC SLIDES)
+================================= */
+.hero-carousel {
+  background-color: #0c0c0e;
+  background-image: none;
+}
+
+.hero-carousel-bgs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-slide-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.85s ease, transform 6.5s ease;
+  pointer-events: none;
+}
+
+.hero-slide-bg.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-carousel .hero-overlay {
+  z-index: 1;
+}
+
+.hero-carousel-stage {
+  display: grid;
+}
+
+.hero-slide-content {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.hero-slide-content.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.hero-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 15, 18, 0.55);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.hero-carousel-arrow:hover {
+  background: rgba(212, 175, 55, 0.9);
+  border-color: #d4af37;
+  color: #111;
+}
+
+.hero-carousel-prev {
+  left: 24px;
+}
+
+.hero-carousel-next {
+  right: 24px;
+}
+
+.hero-carousel-dots {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hero-carousel-dot.is-active {
+  width: 30px;
+  background: #d4af37;
+}
+
+@media (max-width: 768px) {
+  .hero-carousel-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .hero-carousel-prev {
+    left: 10px;
+  }
+
+  .hero-carousel-next {
+    right: 10px;
+  }
+
+  .hero-carousel-dots {
+    bottom: 18px;
+  }
+}

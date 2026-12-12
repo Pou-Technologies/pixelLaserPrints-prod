@@ -157,7 +157,15 @@ class PortalApiClient {
      * GET /content/hero (cached for 60s so Hero Editor / Promotion Banner updates go live quickly without burst API calls)
      */
     public static function getHeroContent($ttl = 60) {
-        return self::requestCached('/content/hero', 'plp_hero_cache.json', $ttl);
+        if ((int) $ttl <= 0) {
+            $res = self::request('GET', '/content/hero');
+            if (!empty($res['success'])) {
+                @file_put_contents(sys_get_temp_dir() . '/plp_hero_cache.json', json_encode($res));
+            }
+            return $res;
+        }
+
+        return self::requestCached('/content/hero', 'plp_hero_cache.json', (int) $ttl);
     }
 
     /**

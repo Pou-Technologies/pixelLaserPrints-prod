@@ -6,7 +6,8 @@ require_once __DIR__ . '/services_catalog_data.php';
 $plpServicesCatalog = plpGetServicesCatalog();
 $plpNavServices = is_array($plpServicesCatalog['services'] ?? null) ? $plpServicesCatalog['services'] : [];
 
-$heroResponse = PortalApiClient::getHeroContent();
+$heroTtl = isset($_GET['refresh']) ? 0 : 60;
+$heroResponse = PortalApiClient::getHeroContent($heroTtl);
 $GLOBALS['plpHeroResponse'] = $heroResponse;
 
 $heroContent = [];
@@ -150,7 +151,7 @@ $heroServices = [
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="<?php echo BASE_URL; ?>/style/css/css.css?v=16">
+  <link rel="stylesheet" href="<?php echo BASE_URL; ?>/style/css/css.css?v=17">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
 </head>
 
