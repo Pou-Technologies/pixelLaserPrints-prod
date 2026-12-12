@@ -1,116 +1,51 @@
 <?php
 include_once __DIR__ . '/../includes/config.php';
+require_once __DIR__ . '/../includes/services_catalog_data.php';
 
 $pageTitle = COMPANY_NAME . ' - All Services Overview';
 include '../includes/header.php';
 
-$servicesOverview = [
-    [
-        'slug' => 'business-signs',
-        'index' => '01',
-        'tag' => 'Commercial Branding',
-        'short_label' => 'Business Signs',
-        'title' => 'Business Signs & Displays',
-        'subtitle' => 'Section, checkout, pickup, and counter signage.',
-        'description' => 'Custom visual branding for your storefront and interior, including vinyl store hours, wall logos, 3D lettering, LED signs, vehicle graphics, and vertical display rentals.',
-        'highlights' => [
-            'LED Acrylic Signs',
-            'Storefront & Counter Signage',
-            'Vinyl Hours & 3D Lettering',
-            'Vertical Display Rentals',
-        ],
-        'footer_note' => 'Indoor signage packages available, plus custom quotes for storefronts and installations.',
-        'gallery' => [
-            '/images/general/catalog/4001.JPG',
-            '/images/general/index/singage.png',
-            '/images/general/catalog/8001.jpeg',
-        ],
-        'alt' => 'Business Signs & Displays crafted by Pixel Laser Prints',
-        'primary_url' => BASE_URL . '/views/catalog.php?category=business-signs',
-        'primary_label' => 'View Signs & Displays',
-        'secondary_url' => BASE_URL . '/views/contact.php?title=' . rawurlencode('Business Signs & Displays'),
-        'secondary_label' => 'Request a Quote',
-    ],
-    [
-        'slug' => 'house-numbers',
-        'index' => '02',
-        'tag' => 'Exterior Architecture',
-        'short_label' => 'House Numbers',
-        'title' => 'House Numbers & Property Signs',
-        'subtitle' => 'Exterior house numbers in four standard sizes, high-contrast plaques, and replacements.',
-        'description' => 'Clean, durable address signage built for curb appeal and visibility, with custom finishes and reflective options suited to your location.',
-        'highlights' => [
-            '4 Standard Sizes (10"×13" to 10"×23.5")',
-            'Interactive 3D Studio',
-            'Brushed ACM & Mirror Acrylic',
-            'Reflective & Property Signs',
-        ],
-        'footer_note' => 'Browse finished examples or choose your own size, finish, and mounting style.',
-        'gallery' => [
-            '/images/general/index/homeDecor.png',
-            '/images/general/index/homeIndex.png',
-            '/images/general/index/localIndex.png',
-        ],
-        'alt' => 'House Numbers & Property Signs crafted by Pixel Laser Prints',
-        'primary_url' => (BASE_URL ?: '') . '/custom-plaques',
-        'primary_label' => 'Design Your Own',
-        'secondary_url' => BASE_URL . '/views/catalog.php?category=house-numbers',
-        'secondary_label' => 'View Examples',
-    ],
-    [
-        'slug' => 'awards-team',
-        'index' => '03',
-        'tag' => 'Recognition & Groups',
-        'short_label' => 'Awards & Team',
-        'title' => 'Awards, Name Tags & Team Orders',
-        'subtitle' => 'Recognition plaques, trophies, medals, and custom name tags.',
-        'description' => 'Streamlined group orders for corporate events, schools, associations, and sports teams—crafted with consistent quality and delivered on schedule.',
-        'highlights' => [
-            'Acrylic Trophies & Plaques',
-            'Magnetic & Pin Name Tags',
-            'Tournament Medals',
-            'Batch & Roster Pricing',
-        ],
-        'footer_note' => 'Batch pricing available based on quantity, name list, and delivery date.',
-        'gallery' => [
-            '/images/general/catalog/1001.png',
-            '/images/general/catalog/2001.jpeg',
-            '/images/general/index/sports.png',
-        ],
-        'alt' => 'Awards, Name Tags & Team Orders crafted by Pixel Laser Prints',
-        'primary_url' => BASE_URL . '/views/catalog.php?category=awards-team',
-        'primary_label' => 'View Awards & Name Tags',
-        'secondary_url' => BASE_URL . '/views/contact.php?title=' . rawurlencode('Awards, Name Tags & Team Orders'),
-        'secondary_label' => 'Request Batch Quote',
-    ],
-    [
-        'slug' => 'engraving-gifts',
-        'index' => '04',
-        'tag' => 'Custom Laser Engraving',
-        'short_label' => 'Engraving & Gifts',
-        'title' => 'Engraving & Personalized Gifts',
-        'subtitle' => 'Precision engraving on tumblers, notebooks, keychains, and customer-supplied items.',
-        'description' => 'Thoughtful customization for every occasion, including metal and NFC business cards, corporate gifts, wedding pieces, and personal keepsakes.',
-        'highlights' => [
-            'Insulated Tumblers',
-            'Leatherette Agendas',
-            'Metal & NFC Cards',
-            'Customer-Supplied Items',
-        ],
-        'footer_note' => 'Browse ready-to-engrave items or bring your own for custom engraving.',
-        'gallery' => [
-            '/images/general/catalog/3001.jpeg',
-            '/images/general/catalog/5001.jpeg',
-            '/images/general/catalog/7001.jpeg',
-            '/images/general/catalog/6001.jpeg',
-        ],
-        'alt' => 'Engraving & Personalized Gifts crafted by Pixel Laser Prints',
-        'primary_url' => BASE_URL . '/views/catalog.php?category=engraving-gifts',
-        'primary_label' => 'Explore Engraved Gifts',
-        'secondary_url' => BASE_URL . '/views/contact.php?title=' . rawurlencode('Engraving & Personalized Gifts'),
-        'secondary_label' => 'Custom Engraving Quote',
-    ],
-];
+$catalogData = plpGetServicesCatalog(isset($_GET['refresh']));
+$rawServices = is_array($catalogData['services'] ?? null) ? $catalogData['services'] : [];
+
+$servicesOverview = [];
+foreach ($rawServices as $idx => $srv) {
+    $slug = (string) ($srv['slug'] ?? ('service-' . ($idx + 1)));
+    $title = trim((string) ($srv['title'] ?? 'Service'));
+    $shortLabel = trim((string) ($srv['short_label'] ?? '')) ?: $title;
+    $rawGallery = is_array($srv['gallery'] ?? null) ? $srv['gallery'] : [];
+    $resolvedGallery = [];
+    foreach ($rawGallery as $imgPath) {
+        $imgPathStr = trim((string) $imgPath);
+        if ($imgPathStr !== '') {
+            $resolvedGallery[] = plpResolveMediaUrl($imgPathStr);
+        }
+    }
+    if (empty($resolvedGallery)) {
+        $resolvedGallery[] = plpResolveMediaUrl('');
+    }
+
+    $defaultCatalogUrl = BASE_URL . '/views/catalog.php?category=' . rawurlencode($slug);
+    $defaultQuoteUrl = BASE_URL . '/views/contact.php?title=' . rawurlencode($title);
+
+    $servicesOverview[] = [
+        'slug' => $slug,
+        'index' => !empty($srv['index']) ? (string) $srv['index'] : str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT),
+        'tag' => trim((string) ($srv['tag'] ?? '')) ?: 'Custom Service',
+        'short_label' => $shortLabel,
+        'title' => $title,
+        'subtitle' => trim((string) ($srv['subtitle'] ?? '')),
+        'description' => trim((string) ($srv['description'] ?? '')),
+        'highlights' => is_array($srv['highlights'] ?? null) ? array_values(array_filter(array_map('trim', $srv['highlights']))) : [],
+        'footer_note' => trim((string) ($srv['footer_note'] ?? '')),
+        'gallery' => $resolvedGallery,
+        'alt' => $title . ' crafted by ' . COMPANY_NAME,
+        'primary_url' => plpResolveSiteUrl($srv['primary_url'] ?? '', $defaultCatalogUrl),
+        'primary_label' => trim((string) ($srv['primary_label'] ?? '')) ?: ('View ' . $shortLabel),
+        'secondary_url' => plpResolveSiteUrl($srv['secondary_url'] ?? '', $defaultQuoteUrl),
+        'secondary_label' => trim((string) ($srv['secondary_label'] ?? '')) ?: 'Request a Quote',
+    ];
+}
 ?>
 
 <!-- Section 1: Compact Editorial Hero -->
@@ -142,6 +77,15 @@ $servicesOverview = [
 <!-- Section 2: Symmetrical 2x2 Architectural Visual Grid -->
 <section class="services-editorial-section">
   <div class="container-xxl">
+    <?php if (empty($servicesOverview)): ?>
+      <div class="text-center py-5">
+        <p class="text-muted mb-3">Our services catalog is currently being updated.</p>
+        <a href="<?php echo BASE_URL; ?>/views/contact.php" class="btn-showcase-primary d-inline-flex">
+          <span>Contact Us</span>
+          <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+        </a>
+      </div>
+    <?php else: ?>
     <div class="services-visual-grid">
       <?php foreach ($servicesOverview as $srv): ?>
         <article id="service-<?php echo htmlspecialchars($srv['slug'], ENT_QUOTES, 'UTF-8'); ?>"
@@ -149,7 +93,7 @@ $servicesOverview = [
           <!-- Top Visual Gallery Stage -->
           <div class="service-visual-media">
             <div class="service-visual-stage">
-              <img src="<?php echo htmlspecialchars(BASE_URL . $srv['gallery'][0], ENT_QUOTES, 'UTF-8'); ?>"
+              <img src="<?php echo htmlspecialchars($srv['gallery'][0], ENT_QUOTES, 'UTF-8'); ?>"
                    class="service-visual-main-img"
                    alt="<?php echo htmlspecialchars($srv['alt'], ENT_QUOTES, 'UTF-8'); ?>"
                    loading="lazy">
@@ -160,8 +104,7 @@ $servicesOverview = [
             </div>
 
             <div class="service-visual-thumbs" role="list" aria-label="<?php echo htmlspecialchars($srv['title'], ENT_QUOTES, 'UTF-8'); ?> preview images">
-              <?php foreach ($srv['gallery'] as $thumbIdx => $imgPath): ?>
-                <?php $fullUrl = BASE_URL . $imgPath; ?>
+              <?php foreach ($srv['gallery'] as $thumbIdx => $fullUrl): ?>
                 <button type="button"
                         class="service-visual-thumb<?php echo $thumbIdx === 0 ? ' is-active' : ''; ?>"
                         data-full-src="<?php echo htmlspecialchars($fullUrl, ENT_QUOTES, 'UTF-8'); ?>"
@@ -182,25 +125,33 @@ $servicesOverview = [
               <?php echo htmlspecialchars($srv['title'], ENT_QUOTES, 'UTF-8'); ?>
             </h2>
 
-            <p class="service-visual-subtitle">
-              <?php echo htmlspecialchars($srv['subtitle'], ENT_QUOTES, 'UTF-8'); ?>
-            </p>
+            <?php if ($srv['subtitle'] !== ''): ?>
+              <p class="service-visual-subtitle">
+                <?php echo htmlspecialchars($srv['subtitle'], ENT_QUOTES, 'UTF-8'); ?>
+              </p>
+            <?php endif; ?>
 
-            <p class="service-visual-desc">
-              <?php echo htmlspecialchars($srv['description'], ENT_QUOTES, 'UTF-8'); ?>
-            </p>
+            <?php if ($srv['description'] !== ''): ?>
+              <p class="service-visual-desc">
+                <?php echo htmlspecialchars($srv['description'], ENT_QUOTES, 'UTF-8'); ?>
+              </p>
+            <?php endif; ?>
 
-            <ul class="service-editorial-highlights">
-              <?php foreach ($srv['highlights'] as $highlight): ?>
-                <li><?php echo htmlspecialchars($highlight, ENT_QUOTES, 'UTF-8'); ?></li>
-              <?php endforeach; ?>
-            </ul>
+            <?php if (!empty($srv['highlights'])): ?>
+              <ul class="service-editorial-highlights">
+                <?php foreach ($srv['highlights'] as $highlight): ?>
+                  <li><?php echo htmlspecialchars($highlight, ENT_QUOTES, 'UTF-8'); ?></li>
+                <?php endforeach; ?>
+              </ul>
+            <?php endif; ?>
 
             <div class="service-visual-footer">
-              <p class="service-editorial-note">
-                <i class="bi bi-info-circle" aria-hidden="true"></i>
-                <span><?php echo htmlspecialchars($srv['footer_note'], ENT_QUOTES, 'UTF-8'); ?></span>
-              </p>
+              <?php if ($srv['footer_note'] !== ''): ?>
+                <p class="service-editorial-note">
+                  <i class="bi bi-info-circle" aria-hidden="true"></i>
+                  <span><?php echo htmlspecialchars($srv['footer_note'], ENT_QUOTES, 'UTF-8'); ?></span>
+                </p>
+              <?php endif; ?>
 
               <div class="service-editorial-actions">
                 <a href="<?php echo htmlspecialchars($srv['primary_url'], ENT_QUOTES, 'UTF-8'); ?>" class="btn-showcase-primary">
@@ -217,6 +168,7 @@ $servicesOverview = [
         </article>
       <?php endforeach; ?>
     </div>
+    <?php endif; ?>
   </div>
 </section>
 

@@ -176,6 +176,21 @@ class PortalApiClient {
     }
 
     /**
+     * GET /services (short cache to reflect Client Portal Services & Catalog updates quickly)
+     */
+    public static function getServicesCatalog($ttl = 60) {
+        if ((int) $ttl <= 0) {
+            $res = self::request('GET', '/services');
+            if (!empty($res['success'])) {
+                @file_put_contents(sys_get_temp_dir() . '/plp_services_catalog_cache.json', json_encode($res));
+            }
+            return $res;
+        }
+
+        return self::requestCached('/services', 'plp_services_catalog_cache.json', (int) $ttl);
+    }
+
+    /**
      * GET /blog/posts (cached for 5 minutes to avoid rate-limiting)
      */
     public static function getBlogPosts($ttl = 300) {

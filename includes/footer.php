@@ -38,11 +38,14 @@
       <!-- Columna 3 -->
       <div class="col-lg-2 col-md-3 mb-4">
         <h6 class="fw-bold">Services</h6>
+        <?php
+        require_once __DIR__ . '/services_catalog_data.php';
+        $plpFooterServices = plpGetServicesCatalog()['services'] ?? [];
+        ?>
         <ul class="list-unstyled">
-          <li><a href="<?php echo BASE_URL; ?>/views/catalog.php?category=business-signs" class="text-light text-decoration-none">Business Signs &amp; Displays</a></li>
-          <li><a href="<?php echo BASE_URL; ?>/views/catalog.php?category=house-numbers" class="text-light text-decoration-none">House Numbers &amp; Property Signs</a></li>
-          <li><a href="<?php echo BASE_URL; ?>/views/catalog.php?category=awards-team" class="text-light text-decoration-none">Awards, Name Tags &amp; Team Orders</a></li>
-          <li><a href="<?php echo BASE_URL; ?>/views/catalog.php?category=engraving-gifts" class="text-light text-decoration-none">Engraving &amp; Personalized Gifts</a></li>
+          <?php foreach ($plpFooterServices as $fSrv): ?>
+            <li><a href="<?php echo BASE_URL; ?>/views/catalog.php?category=<?php echo rawurlencode((string) ($fSrv['slug'] ?? '')); ?>" class="text-light text-decoration-none"><?php echo htmlspecialchars((string) ($fSrv['title'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></a></li>
+          <?php endforeach; ?>
         </ul>
       </div>
 

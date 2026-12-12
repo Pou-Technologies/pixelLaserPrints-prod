@@ -1,6 +1,10 @@
 <?php
 include_once __DIR__ . '/config.php';
 require_once __DIR__ . '/PortalApiClient.php';
+require_once __DIR__ . '/services_catalog_data.php';
+
+$plpServicesCatalog = plpGetServicesCatalog();
+$plpNavServices = is_array($plpServicesCatalog['services'] ?? null) ? $plpServicesCatalog['services'] : [];
 
 $heroResponse = PortalApiClient::getHeroContent();
 $GLOBALS['plpHeroResponse'] = $heroResponse;
@@ -214,30 +218,21 @@ $heroServices = [
               Services
             </a>
             <ul class="dropdown-menu dropdown-menu-dark site-dropdown-menu services-dropdown-menu" aria-labelledby="servicesDropdown">
-              <li>
-                <a class="dropdown-item" href="<?php echo BASE_URL; ?>/views/catalog.php?category=business-signs">
-                  <span class="services-dropdown-title">Business Signs &amp; Displays</span>
-                  <span class="services-dropdown-sub">Storefront, interior, 3D &amp; LED signage</span>
-                </a>
-              </li>
-              <li>
-                <a class="dropdown-item" href="<?php echo BASE_URL; ?>/views/catalog.php?category=house-numbers">
-                  <span class="services-dropdown-title">House Numbers &amp; Property Signs</span>
-                  <span class="services-dropdown-sub">4 standard sizes &amp; custom 3D plaques</span>
-                </a>
-              </li>
-              <li>
-                <a class="dropdown-item" href="<?php echo BASE_URL; ?>/views/catalog.php?category=awards-team">
-                  <span class="services-dropdown-title">Awards, Name Tags &amp; Team Orders</span>
-                  <span class="services-dropdown-sub">Plaques, trophies, medals &amp; batch orders</span>
-                </a>
-              </li>
-              <li>
-                <a class="dropdown-item" href="<?php echo BASE_URL; ?>/views/catalog.php?category=engraving-gifts">
-                  <span class="services-dropdown-title">Engraving &amp; Personalized Gifts</span>
-                  <span class="services-dropdown-sub">Tumblers, notebooks, NFC &amp; keepsakes</span>
-                </a>
-              </li>
+              <?php foreach ($plpNavServices as $navSrv): ?>
+                <?php
+                  $navSlug = (string) ($navSrv['slug'] ?? '');
+                  $navTitle = (string) ($navSrv['title'] ?? '');
+                  $navSub = (string) ($navSrv['dropdown_subtitle'] ?? $navSrv['subtitle'] ?? '');
+                ?>
+                <li>
+                  <a class="dropdown-item" href="<?php echo BASE_URL; ?>/views/catalog.php?category=<?php echo rawurlencode($navSlug); ?>">
+                    <span class="services-dropdown-title"><?php echo htmlspecialchars($navTitle, ENT_QUOTES, 'UTF-8'); ?></span>
+                    <?php if ($navSub !== ''): ?>
+                      <span class="services-dropdown-sub"><?php echo htmlspecialchars($navSub, ENT_QUOTES, 'UTF-8'); ?></span>
+                    <?php endif; ?>
+                  </a>
+                </li>
+              <?php endforeach; ?>
               <li><hr class="dropdown-divider opacity-25 my-1"></li>
               <li>
                 <a class="dropdown-item" href="<?php echo BASE_URL; ?>/views/services.php">
