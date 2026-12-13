@@ -4,6 +4,8 @@ header('Pragma: no-cache');
 header('Expires: 0');
 $pageTitle = "3D Custom Architectural Plaque & Signage Configurator - Pixel Laser Prints";
 $pageDescription = "Design your custom 3D laser-cut architectural house number plaque or business signage in real time. Crafted in Charlottetown, PEI, Canada.";
+// Set to true when ready to accept live online orders from the 3D configurator
+$plaqueOrderingEnabled = false;
 include '../includes/header.php';
 ?>
 
@@ -1240,13 +1242,21 @@ include '../includes/header.php';
 
               <!-- Row 9: Primary Minimalist Order CTA Button -->
               <div class="col-12 pt-2">
-                <button type="button" id="btnSubmitOrder" class="btn-order-minimal">
+                <button type="button" id="btnSubmitOrder" class="btn-order-minimal"
+                  <?php echo !$plaqueOrderingEnabled ? 'disabled aria-disabled="true" style="opacity: 0.55; cursor: not-allowed;"' : ''; ?>>
                   <span class="d-inline-flex align-items-center gap-2">
                     <span class="spinner-border spinner-border-sm d-none" id="spinnerSubmitOrder"></span>
-                    <span id="btnSubmitLabel">Order now</span>
+                    <span id="btnSubmitLabel"><?php echo $plaqueOrderingEnabled ? 'Order now' : 'Order now — Coming Soon'; ?></span>
                   </span>
                   <i class="bi bi-arrow-right fs-6"></i>
                 </button>
+                <?php if (!$plaqueOrderingEnabled): ?>
+                  <div class="mt-2 p-3 rounded-3 small text-center" style="background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.3); color: #f3d467;">
+                    <i class="bi bi-tools me-1"></i>
+                    Online ordering for the 3D Number Editor is temporarily paused while we finalize testing.
+                    <a href="<?php echo BASE_URL; ?>/views/contact.php?title=<?php echo rawurlencode('Custom 3D House Number Plaque'); ?>" class="text-white fw-semibold text-decoration-underline ms-1">Request a custom order</a>
+                  </div>
+                <?php endif; ?>
               </div>
 
             </div>
@@ -3271,7 +3281,9 @@ include '../includes/header.php';
       submitTotal.textContent = fmtTot;
     }
     if (submitLabel) {
-      submitLabel.textContent = state.payment_method === 'interac' ? 'Order via Interac' : 'Order now';
+      submitLabel.textContent = !PLAQUE_ORDERING_ENABLED
+        ? 'Order now — Coming Soon'
+        : (state.payment_method === 'interac' ? 'Order via Interac' : 'Order now');
     }
 
     // Update dynamic prices inside size & construction selects (without $ sign)
@@ -3602,6 +3614,7 @@ include '../includes/header.php';
   });
 
   // ─── Checkout & Unified Order Submission ──────────────────────────────
+  const PLAQUE_ORDERING_ENABLED = <?php echo $plaqueOrderingEnabled ? 'true' : 'false'; ?>;
   const apiEndpoint = "<?php echo BASE_URL; ?>/includes/plaque_api.php";
   const alertBox = document.getElementById('checkoutAlertBox');
   const confirmPanel = document.getElementById('orderConfirmationPanel');
@@ -3727,6 +3740,7 @@ include '../includes/header.php';
 
   // Single Action Button: Trigger Payment with Card (Helcim) or Order with Interac
   btnSubmitOrder?.addEventListener('click', async () => {
+    if (!PLAQUE_ORDERING_ENABLED) return;
     if (isSubmittingOrder) return;
     hideAlert();
     const method = state.payment_method || 'helcim';

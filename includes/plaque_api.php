@@ -21,6 +21,8 @@ if (!is_array($input)) {
 }
 
 $action = $input['action'] ?? '';
+// Set to true when ready to accept live online orders from the 3D configurator
+$plaqueOrderingEnabled = false;
 
 /**
  * Helper to send direct notification email from Pixel Laser Prints server
@@ -231,6 +233,15 @@ if ($action === 'shipping_quote') {
             'hst_cad' => $hstCad,
             'total_cad' => $totalCad,
         ],
+    ]);
+    exit;
+}
+
+if (!$plaqueOrderingEnabled && in_array($action, ['create_order', 'confirm_helcim'], true)) {
+    http_response_code(503);
+    echo json_encode([
+        'success' => false,
+        'message' => 'Online ordering for 3D Custom Plaques is temporarily paused during testing. Please contact us to order.',
     ]);
     exit;
 }
