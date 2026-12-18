@@ -234,6 +234,13 @@ class PortalApiClient {
     }
 
     /**
+     * POST /orders/confirm-helcim (Verify HelcimPay.js transaction & mark store order paid)
+     */
+    public static function confirmStoreHelcim($payload) {
+        return self::request('POST', '/orders/confirm-helcim', $payload);
+    }
+
+    /**
      * POST /plaques/shipping-quote (Canada Post lowest-rate hybrid quote for 3D plaques)
      */
     public static function quotePlaqueShipping($payload) {

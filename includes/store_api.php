@@ -1,8 +1,8 @@
 <?php
 /**
  * AJAX Checkout Bridge for Pixel Laser Prints Minimalist Online Store.
- * Verifies product prices against the Client Portal catalog and submits orders
- * directly into the Client Portal Orders dashboard.
+ * Verifies product prices against the Client Portal catalog, supports HelcimPay.js,
+ * Interac e-Transfer, and Pay on Pickup, and dispatches confirmation emails via Client Portal.
  */
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
@@ -22,6 +22,53 @@ if (!is_array($input)) {
     $input = $_POST;
 }
 
+$action = trim((string) ($input['action'] ?? 'create_order'));
+
+if ($action === 'confirm_helcim') {
+    $orderId = (int) ($input['order_id'] ?? 0);
+    $trackingNumber = trim((string) ($input['tracking_number'] ?? ''));
+    $transactionData = is_array($input['transaction_data'] ?? null) ? $input['transaction_data'] : [];
+
+    if ($orderId <= 0) {
+        http_response_code(422);
+        echo json_encode([
+            'success' => false,
+            'message' => 'Missing store order reference for payment confirmation.',
+        ]);
+        exit;
+    }
+
+    $portalRes = PortalApiClient::confirmStoreHelcim([
+        'order_id' => $orderId,
+        'tracking_number' => $trackingNumber,
+        'transaction_data' => $transactionData,
+        'notification_email' => COMPANY_EMAIL,
+    ]);
+
+    if (empty($portalRes['success']) || empty($portalRes['data']['success'])) {
+        $errMsg = $portalRes['data']['message'] ?? ($portalRes['error'] ?? 'Could not verify Helcim payment. Please contact us.');
+        http_response_code(422);
+        echo json_encode([
+            'success' => false,
+            'message' => $errMsg,
+        ]);
+        exit;
+    }
+
+    $orderData = $portalRes['data']['data'] ?? [];
+    echo json_encode([
+        'success' => true,
+        'order_id' => $orderData['order_id'] ?? $orderId,
+        'tracking_number' => $orderData['tracking_number'] ?? $trackingNumber,
+        'transaction_id' => $orderData['transaction_id'] ?? 'CONFIRMED',
+        'status' => $orderData['status'] ?? 'confirmed',
+        'payment_status' => 'paid',
+        'payment_method' => 'helcim',
+        'total' => $orderData['total'] ?? null,
+    ]);
+    exit;
+}
+
 $customerName = trim((string) ($input['customer_name'] ?? ''));
 $customerEmail = trim((string) ($input['customer_email'] ?? ''));
 $customerPhone = trim((string) ($input['customer_phone'] ?? ''));
@@ -29,9 +76,9 @@ $deliveryType = ($input['delivery_type'] ?? 'pickup') === 'shipping' ? 'shipping
 $shippingAddress = trim((string) ($input['shipping_address'] ?? ''));
 $shippingCity = trim((string) ($input['shipping_city'] ?? ''));
 $shippingPostalCode = trim((string) ($input['shipping_postal_code'] ?? ''));
-$paymentMethod = in_array(($input['payment_method'] ?? ''), ['interac', 'pay_on_pickup'], true)
+$paymentMethod = in_array(($input['payment_method'] ?? ''), ['helcim', 'interac', 'pay_on_pickup'], true)
     ? $input['payment_method']
-    : 'interac';
+    : 'helcim';
 $notes = trim((string) ($input['notes'] ?? ''));
 $idempotencyKey = trim((string) ($input['idempotency_key'] ?? ''));
 $rawItems = is_array($input['items'] ?? null) ? $input['items'] : [];
@@ -125,10 +172,16 @@ $subtotal = round($subtotal, 2);
 $taxAmount = round($subtotal * 0.15, 2);
 $total = round($subtotal + $taxAmount, 2);
 
+$paymentLabel = match ($paymentMethod) {
+    'helcim' => 'Credit / Debit Card (Helcim)',
+    'pay_on_pickup' => 'Pay on Pickup',
+    default => 'Interac e-Transfer (' . COMPANY_EMAIL . ')',
+};
+
 $noteLines = [
     'Source: Pixel Laser Prints Minimalist Online Store',
     'Fulfillment: ' . ($deliveryType === 'shipping' ? 'Shipping' : 'Local Pickup (' . COMPANY_FULL_ADDRESS . ')'),
-    'Payment Method: ' . ($paymentMethod === 'pay_on_pickup' ? 'Pay on Pickup' : 'Interac e-Transfer (' . COMPANY_EMAIL . ')'),
+    'Payment Method: ' . $paymentLabel,
 ];
 if ($notes !== '') {
     $noteLines[] = 'Customer Note: ' . $notes;
@@ -147,6 +200,7 @@ $portalPayload = [
     'shipping_postal_code' => $deliveryType === 'shipping' ? $shippingPostalCode : null,
     'payment_method' => $paymentMethod,
     'sale_origin' => 'online_store',
+    'notification_email' => COMPANY_EMAIL,
     'notes' => implode("\n", $noteLines),
     'idempotency_key' => $idempotencyKey !== '' ? $idempotencyKey : null,
     'items' => $verifiedItems,
@@ -173,5 +227,8 @@ echo json_encode([
     'tax_amount' => $taxAmount,
     'total' => $total,
     'payment_method' => $paymentMethod,
+    'payment_status' => $orderData['payment_status'] ?? 'pending',
+    'checkout_token' => $orderData['checkout_token'] ?? null,
+    'is_test_mode' => !empty($orderData['is_test_mode']),
     'interac_email' => COMPANY_EMAIL,
 ]);

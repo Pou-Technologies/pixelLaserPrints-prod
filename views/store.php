@@ -24,6 +24,9 @@ $initialQuery = trim((string) ($_GET['q'] ?? ''));
 include __DIR__ . '/../includes/header.php';
 ?>
 
+<!-- Official HelcimPay.js Script -->
+<script type="text/javascript" src="https://secure.helcim.app/helcim-pay/services/start.js"></script>
+
 <style>
   :root {
     --plp-bg: #fafafa;
@@ -627,8 +630,9 @@ include __DIR__ . '/../includes/header.php';
         </div>
 
         <div class="mb-2">
-          <label class="form-label small fw-medium mb-1">Payment Preference</label>
-          <select name="payment_method" class="form-select form-select-sm">
+          <label class="form-label small fw-medium mb-1">Payment Method</label>
+          <select name="payment_method" id="checkoutPaymentMethod" class="form-select form-select-sm">
+            <option value="helcim" selected>Credit / Debit Card (Helcim Secure Checkout)</option>
             <option value="interac">Interac e-Transfer (<?php echo COMPANY_EMAIL; ?>)</option>
             <option value="pay_on_pickup">Pay on Pickup / Studio Terminal</option>
           </select>
@@ -641,7 +645,7 @@ include __DIR__ . '/../includes/header.php';
       </div>
 
       <button type="submit" id="submitOrderBtn" class="btn btn-dark w-100 py-2 rounded-3 fw-medium mt-2">
-        Place Order
+        <i class="bi bi-lock-fill me-1"></i> Pay with Card
       </button>
     </form>
 
@@ -684,6 +688,21 @@ include __DIR__ . '/../includes/header.php';
       activeProduct: null,
     };
 
+    let activeHelcimStoreOrder = null;
+    let currentStoreCheckoutKey = null;
+
+    function getOrCreateStoreCheckoutKey() {
+      if (!currentStoreCheckoutKey) {
+        currentStoreCheckoutKey = 'plp-store-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+      }
+      return currentStoreCheckoutKey;
+    }
+
+    function resetStoreCheckoutKey() {
+      currentStoreCheckoutKey = null;
+      activeHelcimStoreOrder = null;
+    }
+
     function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -715,6 +734,7 @@ include __DIR__ . '/../includes/header.php';
       } catch (e) {
         // Ignore storage quota issues
       }
+      resetStoreCheckoutKey();
       syncCartCounters();
       renderBag();
     }
@@ -1146,6 +1166,191 @@ include __DIR__ . '/../includes/header.php';
         wrap?.classList.toggle('d-none', e.target.value !== 'shipping');
       });
 
+      const paymentSelect = document.getElementById('checkoutPaymentMethod');
+      const submitBtnEl = document.getElementById('submitOrderBtn');
+      const syncSubmitButtonLabel = () => {
+        if (!submitBtnEl) return;
+        const method = paymentSelect?.value || 'helcim';
+        if (method === 'helcim') {
+          submitBtnEl.innerHTML = '<i class="bi bi-lock-fill me-1"></i> Pay with Card';
+        } else {
+          submitBtnEl.textContent = 'Place Order';
+        }
+      };
+      paymentSelect?.addEventListener('change', () => {
+        resetStoreCheckoutKey();
+        syncSubmitButtonLabel();
+      });
+      syncSubmitButtonLabel();
+
+      function showStoreOrderSuccess(details) {
+        document.getElementById('successTracking').textContent = details.tracking_number || ('#' + details.order_id);
+        document.getElementById('successTotal').textContent = money(details.total);
+        const interacNote = document.getElementById('successInteracNote');
+        const emailConfirm = details.customer_email
+          ? ' A confirmation email has been sent to ' + details.customer_email + '.'
+          : '';
+
+        if (details.payment_method === 'helcim') {
+          const txPart = details.transaction_id ? (' (Tx: ' + details.transaction_id + ')') : '';
+          interacNote.textContent = 'Card payment confirmed' + txPart + '.' + emailConfirm;
+        } else if (details.payment_method === 'pay_on_pickup') {
+          interacNote.textContent = 'Payment will be completed at pickup (180 Belvedere Ave, Charlottetown).' + emailConfirm;
+        } else {
+          interacNote.textContent = 'Please send your Interac e-Transfer to ' + (details.interac_email || 'sales@pixellaserprints.ca') + ' referencing ' + (details.tracking_number || '') + '.' + emailConfirm;
+        }
+
+        state.cart = [];
+        saveCart();
+        const form = document.getElementById('storeCheckoutForm');
+        form?.reset();
+        document.getElementById('shippingFieldsWrap')?.classList.add('d-none');
+        syncSubmitButtonLabel();
+        showBagView('success');
+        openBagOffcanvas();
+      }
+
+      function showStoreHelcimTestModal(orderInfo) {
+        let modal = document.getElementById('storeHelcimTestModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'storeHelcimTestModal';
+          modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.78);backdrop-filter:blur(8px);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;';
+          document.body.appendChild(modal);
+        }
+
+        const totalFmt = money(orderInfo.total);
+        const ref = escapeHtml(orderInfo.tracking_number || ('#' + orderInfo.order_id));
+
+        modal.innerHTML = `
+          <div style="background:#0f172a;border:1.5px solid rgba(59,130,246,0.4);border-radius:20px;max-width:420px;width:100%;padding:24px;color:#f8fafc;box-shadow:0 25px 50px rgba(0,0,0,0.85);font-family:sans-serif;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <div>
+                <div style="font-weight:700;font-size:1rem;">HelcimPay.js Simulator</div>
+                <div style="font-size:0.75rem;color:#38bdf8;">Sandbox Test Mode</div>
+              </div>
+              <button type="button" id="btnCancelStoreHelcimTest" style="background:none;border:none;color:#94a3b8;font-size:1.4rem;cursor:pointer;">&times;</button>
+            </div>
+            <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:12px;margin-bottom:16px;font-size:0.85rem;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                <span style="color:#94a3b8;">Order Reference:</span>
+                <span style="font-weight:600;">${ref}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;">
+                <span style="color:#94a3b8;">Total:</span>
+                <span style="font-weight:700;color:#38bdf8;">${escapeHtml(totalFmt)}</span>
+              </div>
+            </div>
+            <div style="display:grid;gap:8px;">
+              <button type="button" id="btnConfirmStoreHelcimTest" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);border:none;color:#fff;padding:12px;border-radius:12px;font-weight:700;cursor:pointer;">
+                Authorize &amp; Pay ${escapeHtml(totalFmt)}
+              </button>
+              <button type="button" id="btnAbortStoreHelcimTest" style="background:transparent;border:1px solid rgba(255,255,255,0.2);color:#94a3b8;padding:10px;border-radius:12px;cursor:pointer;">
+                Cancel
+              </button>
+            </div>
+          </div>
+        `;
+        modal.style.display = 'flex';
+
+        const abortModal = () => {
+          modal.style.display = 'none';
+          window.postMessage({ eventName: 'helcimPayJsAbort', eventStatus: 'ABORTED' }, '*');
+        };
+        document.getElementById('btnCancelStoreHelcimTest')?.addEventListener('click', abortModal);
+        document.getElementById('btnAbortStoreHelcimTest')?.addEventListener('click', abortModal);
+        document.getElementById('btnConfirmStoreHelcimTest')?.addEventListener('click', () => {
+          modal.style.display = 'none';
+          window.postMessage({
+            eventName: 'helcimPayTransactionSuccess',
+            eventStatus: 'SUCCESS',
+            data: {
+              status: 'APPROVED',
+              transactionId: 'TX-TEST-' + Math.floor(100000 + Math.random() * 900000),
+              amount: orderInfo.total,
+              currency: 'CAD'
+            }
+          }, '*');
+        });
+      }
+
+      window.addEventListener('message', async (event) => {
+        if (!event.data || !activeHelcimStoreOrder) return;
+
+        const msg = event.data;
+        const eventName = String(msg.eventName || msg.event || '');
+        const eventStatus = String(msg.eventStatus || msg.status || msg.data?.status || '').toUpperCase();
+
+        const isAborted = eventStatus === 'ABORTED' || eventStatus === 'CANCELLED' || eventStatus === 'HIDE'
+          || eventName.toLowerCase().includes('abort') || eventName.toLowerCase().includes('hide');
+        if (isAborted && !activeHelcimStoreOrder._confirming) {
+          syncSubmitButtonLabel();
+          if (submitBtnEl) submitBtnEl.disabled = false;
+          const errBox = document.getElementById('checkoutError');
+          if (errBox) {
+            errBox.textContent = 'Card payment window was closed. You can retry or switch payment method.';
+            errBox.classList.remove('d-none');
+          }
+          showBagView('checkout');
+          openBagOffcanvas();
+          return;
+        }
+
+        const isSuccess = (eventName.includes('helcimPayJsIdentifier') && eventStatus === 'SUCCESS')
+          || eventName === 'helcimPayTransactionSuccess'
+          || eventStatus === 'APPROVED';
+
+        if (!isSuccess || activeHelcimStoreOrder._confirming) return;
+
+        activeHelcimStoreOrder._confirming = true;
+        if (submitBtnEl) {
+          submitBtnEl.disabled = true;
+          submitBtnEl.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Confirming Payment...';
+        }
+
+        try {
+          const confirmRes = await fetch(STORE_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              action: 'confirm_helcim',
+              order_id: activeHelcimStoreOrder.order_id,
+              tracking_number: activeHelcimStoreOrder.tracking_number,
+              transaction_data: msg
+            })
+          });
+          const confirmData = await confirmRes.json();
+          if (!confirmRes.ok || !confirmData.success) {
+            throw new Error(confirmData.message || 'Could not verify Helcim payment.');
+          }
+
+          const finished = {
+            order_id: confirmData.order_id || activeHelcimStoreOrder.order_id,
+            tracking_number: confirmData.tracking_number || activeHelcimStoreOrder.tracking_number,
+            transaction_id: confirmData.transaction_id || '',
+            total: confirmData.total || activeHelcimStoreOrder.total,
+            payment_method: 'helcim',
+            customer_email: activeHelcimStoreOrder.customer_email,
+          };
+          activeHelcimStoreOrder = null;
+          currentStoreCheckoutKey = null;
+          showStoreOrderSuccess(finished);
+        } catch (err) {
+          if (activeHelcimStoreOrder) {
+            activeHelcimStoreOrder._confirming = false;
+          }
+          syncSubmitButtonLabel();
+          if (submitBtnEl) submitBtnEl.disabled = false;
+          const errBox = document.getElementById('checkoutError');
+          if (errBox) {
+            errBox.textContent = err.message || 'Payment verification failed. Please contact support.';
+            errBox.classList.remove('d-none');
+          }
+          showBagView('checkout');
+          openBagOffcanvas();
+        }
+      });
+
       document.getElementById('storeCheckoutForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const form = e.target;
@@ -1154,17 +1359,37 @@ include __DIR__ . '/../includes/header.php';
         errBox.classList.add('d-none');
 
         const fd = new FormData(form);
+        const paymentMethod = String(fd.get('payment_method') || 'helcim');
+        const customerEmail = String(fd.get('customer_email') || '');
+
+        if (
+          paymentMethod === 'helcim'
+          && activeHelcimStoreOrder
+          && activeHelcimStoreOrder.idempotency_key === currentStoreCheckoutKey
+          && activeHelcimStoreOrder.checkout_token
+        ) {
+          const bagEl = document.getElementById('bagOffcanvas');
+          if (bagEl) bootstrap.Offcanvas.getOrCreateInstance(bagEl).hide();
+          if (activeHelcimStoreOrder.checkout_token.startsWith('test_helcim_')) {
+            showStoreHelcimTestModal(activeHelcimStoreOrder);
+          } else if (typeof appendHelcimPayIframe === 'function') {
+            appendHelcimPayIframe(activeHelcimStoreOrder.checkout_token);
+          }
+          return;
+        }
+
         const payload = {
+          action: 'create_order',
           customer_name: fd.get('customer_name'),
-          customer_email: fd.get('customer_email'),
+          customer_email: customerEmail,
           customer_phone: fd.get('customer_phone'),
           delivery_type: fd.get('delivery_type'),
           shipping_address: fd.get('shipping_address'),
           shipping_city: fd.get('shipping_city'),
           shipping_postal_code: fd.get('shipping_postal_code'),
-          payment_method: fd.get('payment_method'),
+          payment_method: paymentMethod,
           notes: fd.get('notes'),
-          idempotency_key: 'plp-store-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+          idempotency_key: getOrCreateStoreCheckoutKey(),
           items: state.cart.map((item) => ({
             product_id: item.product_id,
             name: item.name,
@@ -1174,7 +1399,9 @@ include __DIR__ . '/../includes/header.php';
         };
 
         submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Sending Order...';
+        submitBtn.innerHTML = paymentMethod === 'helcim'
+          ? '<span class="spinner-border spinner-border-sm me-2"></span>Initializing Secure Payment...'
+          : '<span class="spinner-border spinner-border-sm me-2"></span>Sending Order...';
 
         try {
           const res = await fetch(STORE_API_URL, {
@@ -1187,24 +1414,50 @@ include __DIR__ . '/../includes/header.php';
             throw new Error(data.message || 'Unable to place your order.');
           }
 
-          document.getElementById('successTracking').textContent = data.tracking_number || ('#' + data.order_id);
-          document.getElementById('successTotal').textContent = money(data.total);
-          const interacNote = document.getElementById('successInteracNote');
-          interacNote.textContent = data.payment_method === 'pay_on_pickup'
-            ? 'Payment will be completed at pickup (180 Belvedere Ave, Charlottetown).'
-            : 'Please send your Interac e-Transfer to ' + (data.interac_email || 'sales@pixellaserprints.ca') + ' referencing ' + (data.tracking_number || '') + '.';
+          if (paymentMethod === 'helcim' && data.checkout_token) {
+            activeHelcimStoreOrder = {
+              order_id: data.order_id,
+              tracking_number: data.tracking_number,
+              total: data.total,
+              customer_email: customerEmail,
+              checkout_token: data.checkout_token,
+              idempotency_key: payload.idempotency_key,
+              _confirming: false
+            };
 
-          state.cart = [];
-          saveCart();
-          form.reset();
-          document.getElementById('shippingFieldsWrap')?.classList.add('d-none');
-          showBagView('success');
+            // Hide offcanvas so Bootstrap focus trap doesn't block HelcimPay.js iframe inputs
+            const bagEl = document.getElementById('bagOffcanvas');
+            if (bagEl) {
+              bootstrap.Offcanvas.getOrCreateInstance(bagEl).hide();
+            }
+
+            if (String(data.checkout_token).startsWith('test_helcim_')) {
+              showStoreHelcimTestModal(activeHelcimStoreOrder);
+            } else if (typeof appendHelcimPayIframe === 'function') {
+              appendHelcimPayIframe(data.checkout_token);
+            } else {
+              openBagOffcanvas();
+              throw new Error('HelcimPay.js could not load. Please disable any ad-blocker or select Interac e-Transfer.');
+            }
+            return;
+          }
+
+          showStoreOrderSuccess({
+            order_id: data.order_id,
+            tracking_number: data.tracking_number,
+            total: data.total,
+            payment_method: data.payment_method,
+            interac_email: data.interac_email,
+            customer_email: customerEmail
+          });
         } catch (err) {
           errBox.textContent = err.message || 'Could not place order. Please try again.';
           errBox.classList.remove('d-none');
         } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Place Order';
+          if (!activeHelcimStoreOrder) {
+            submitBtn.disabled = false;
+            syncSubmitButtonLabel();
+          }
         }
       });
     }
