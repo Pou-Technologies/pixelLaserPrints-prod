@@ -4,6 +4,7 @@ define('COMPANY_NAME', 'Pixel Laser Prints');
 define('COMPANY_PHONE', '902-388-0416');
 define('COMPANY_PHONE_TEL', '+19023880416'); // Formato para enlaces tel:
 define('COMPANY_EMAIL', 'sales@pixellaserprints.ca');
+define('COMPANY_NOREPLY_EMAIL', 'noreply@pixellaserprints.ca');
 
 // Address
 define('COMPANY_ADDRESS', '180 Belvedere Ave');

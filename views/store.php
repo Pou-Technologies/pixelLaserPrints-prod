@@ -654,9 +654,13 @@ include __DIR__ . '/../includes/header.php';
       <div class="rounded-circle bg-success bg-opacity-10 text-success d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
         <i class="bi bi-check-lg fs-3"></i>
       </div>
-      <h5 class="fw-semibold mb-1">Order Received</h5>
-      <p class="text-muted small mb-3">Thank you! Your order has been sent to our Charlottetown studio.</p>
+      <h5 class="fw-semibold mb-1" id="successHeading">Purchase Successful!</h5>
+      <p class="text-muted small mb-3" id="successLeadText">Thank you! An email with your order number, instructions, and details has been sent from <strong>noreply@pixellaserprints.ca</strong>.</p>
       <div class="p-3 bg-light rounded-3 border text-start small mb-3">
+        <div class="d-flex justify-content-between mb-1">
+          <span class="text-muted">Order Number</span>
+          <strong id="successOrderNumber">-</strong>
+        </div>
         <div class="d-flex justify-content-between mb-1">
           <span class="text-muted">Reference</span>
           <strong id="successTracking">-</strong>
@@ -665,11 +669,51 @@ include __DIR__ . '/../includes/header.php';
           <span class="text-muted">Total (incl. HST)</span>
           <strong id="successTotal">$0.00 CAD</strong>
         </div>
+        <div id="successFulfillmentBox" class="mt-2 pt-2 border-top" style="font-size: 0.78rem;"></div>
         <div id="successInteracNote" class="text-muted mt-2 pt-2 border-top" style="font-size: 0.78rem;"></div>
       </div>
       <button type="button" id="continueShoppingBtn" class="btn btn-outline-dark btn-sm rounded-pill px-4" data-bs-dismiss="offcanvas">
         Continue Shopping
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- Centered Purchase Successful Confirmation Modal -->
+<div class="modal fade" id="orderSuccessModal" tabindex="-1" aria-labelledby="orderSuccessModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 rounded-4 shadow-lg overflow-hidden">
+      <div class="modal-body p-4 p-md-5 text-center">
+        <div class="rounded-circle bg-success bg-opacity-10 text-success d-inline-flex align-items-center justify-content-center mb-3" style="width: 68px; height: 68px;">
+          <i class="bi bi-check-lg display-6"></i>
+        </div>
+        <h4 class="fw-bold mb-1" id="orderSuccessModalLabel">Purchase Successful!</h4>
+        <p class="text-muted small mb-3" id="modalSuccessEmailNotice">
+          We've sent a confirmation email with your instructions from <strong>noreply@pixellaserprints.ca</strong>.
+        </p>
+
+        <div class="p-3 rounded-3 bg-light border text-start small mb-3">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Order Number</span>
+            <strong id="modalSuccessOrderNumber">-</strong>
+          </div>
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Reference</span>
+            <strong class="font-monospace" id="modalSuccessTracking">-</strong>
+          </div>
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Total (incl. 15% HST)</span>
+            <strong id="modalSuccessTotal">$0.00 CAD</strong>
+          </div>
+          <div id="modalSuccessPaymentNote" class="mt-2 pt-2 border-top text-muted" style="font-size: 0.8rem;"></div>
+        </div>
+
+        <div id="modalSuccessFulfillment" class="p-3 rounded-3 border text-start small mb-4" style="background: #fffdf5; border-color: #f3d467 !important;"></div>
+
+        <button type="button" class="btn btn-dark rounded-pill px-5 py-2 fw-semibold" data-bs-dismiss="modal">
+          Continue Shopping
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -1184,21 +1228,72 @@ include __DIR__ . '/../includes/header.php';
       syncSubmitButtonLabel();
 
       function showStoreOrderSuccess(details) {
-        document.getElementById('successTracking').textContent = details.tracking_number || ('#' + details.order_id);
-        document.getElementById('successTotal').textContent = money(details.total);
-        const interacNote = document.getElementById('successInteracNote');
-        const emailConfirm = details.customer_email
-          ? ' A confirmation email has been sent to ' + details.customer_email + '.'
-          : '';
+        const orderNumText = details.order_id ? ('#' + details.order_id) : '-';
+        const refText = details.tracking_number || orderNumText;
+        const totalText = money(details.total);
+        const senderEmail = details.confirmation_email_from || 'noreply@pixellaserprints.ca';
+        const isPaid = details.payment_method === 'helcim';
+        const headingText = isPaid ? 'Purchase Successful!' : 'Order Confirmed!';
 
-        if (details.payment_method === 'helcim') {
+        let paymentInstructions = '';
+        if (isPaid) {
           const txPart = details.transaction_id ? (' (Tx: ' + details.transaction_id + ')') : '';
-          interacNote.textContent = 'Card payment confirmed' + txPart + '.' + emailConfirm;
+          paymentInstructions = 'Card payment confirmed' + txPart + '. Your order is now queued for processing.';
         } else if (details.payment_method === 'pay_on_pickup') {
-          interacNote.textContent = 'Payment will be completed at pickup (180 Belvedere Ave, Charlottetown).' + emailConfirm;
+          paymentInstructions = 'Payment will be completed at pickup (180 Belvedere Ave, Charlottetown, PEI).';
         } else {
-          interacNote.textContent = 'Please send your Interac e-Transfer to ' + (details.interac_email || 'sales@pixellaserprints.ca') + ' referencing ' + (details.tracking_number || '') + '.' + emailConfirm;
+          paymentInstructions = 'Please send your Interac e-Transfer of ' + totalText + ' to ' + (details.interac_email || 'sales@pixellaserprints.ca') + ' referencing ' + refText + '.';
         }
+
+        const isShipping = String(details.delivery_type || '').toLowerCase() === 'shipping';
+        const shipLine = [details.shipping_address, details.shipping_city, details.shipping_postal_code]
+          .map((v) => String(v || '').trim())
+          .filter(Boolean)
+          .join(', ');
+
+        const fulfillmentHtml = isShipping
+          ? `<div class="fw-bold mb-1"><i class="bi bi-truck me-1"></i> Direct Shipping</div>`
+            + `<div><strong>Recipient:</strong> ${escapeHtml(details.customer_name || 'Customer')}</div>`
+            + `<div><strong>Address:</strong> ${escapeHtml(shipLine || 'Provided with order')}</div>`
+            + `<div class="text-muted mt-1" style="font-size: 0.78rem;">We'll email you tracking details as soon as your package ships.</div>`
+          : `<div class="fw-bold mb-1"><i class="bi bi-shop me-1"></i> Pick up in Store (Free)</div>`
+            + `<div><strong>Location:</strong> 180 Belvedere Ave, Charlottetown, PEI, C1A 2Z1, Canada</div>`
+            + `<div class="text-muted mt-1" style="font-size: 0.78rem;">Wait for our Ready for Pickup email and bring your Order Number <strong>${escapeHtml(orderNumText)}</strong>.</div>`;
+
+        const emailNoticeHtml = details.customer_email
+          ? `We've sent a confirmation email with your instructions from <strong>${escapeHtml(senderEmail)}</strong> to <strong>${escapeHtml(details.customer_email)}</strong>.`
+          : `We've sent a confirmation email with your instructions from <strong>${escapeHtml(senderEmail)}</strong>.`;
+
+        // Update offcanvas success view
+        const offHeading = document.getElementById('successHeading');
+        const offLead = document.getElementById('successLeadText');
+        const offOrderNum = document.getElementById('successOrderNumber');
+        const offFulfillment = document.getElementById('successFulfillmentBox');
+        if (offHeading) offHeading.textContent = headingText;
+        if (offLead) offLead.innerHTML = emailNoticeHtml;
+        if (offOrderNum) offOrderNum.textContent = orderNumText;
+        if (offFulfillment) offFulfillment.innerHTML = fulfillmentHtml;
+        document.getElementById('successTracking').textContent = refText;
+        document.getElementById('successTotal').textContent = totalText;
+        document.getElementById('successInteracNote').textContent = paymentInstructions;
+
+        // Populate & show prominent centered confirmation modal
+        const modalEl = document.getElementById('orderSuccessModal');
+        const mHeading = document.getElementById('orderSuccessModalLabel');
+        const mEmailNotice = document.getElementById('modalSuccessEmailNotice');
+        const mOrderNum = document.getElementById('modalSuccessOrderNumber');
+        const mTracking = document.getElementById('modalSuccessTracking');
+        const mTotal = document.getElementById('modalSuccessTotal');
+        const mPayNote = document.getElementById('modalSuccessPaymentNote');
+        const mFulfill = document.getElementById('modalSuccessFulfillment');
+
+        if (mHeading) mHeading.textContent = headingText;
+        if (mEmailNotice) mEmailNotice.innerHTML = emailNoticeHtml;
+        if (mOrderNum) mOrderNum.textContent = orderNumText;
+        if (mTracking) mTracking.textContent = refText;
+        if (mTotal) mTotal.textContent = totalText;
+        if (mPayNote) mPayNote.textContent = paymentInstructions;
+        if (mFulfill) mFulfill.innerHTML = fulfillmentHtml;
 
         state.cart = [];
         saveCart();
@@ -1207,7 +1302,16 @@ include __DIR__ . '/../includes/header.php';
         document.getElementById('shippingFieldsWrap')?.classList.add('d-none');
         syncSubmitButtonLabel();
         showBagView('success');
-        openBagOffcanvas();
+
+        const bagEl = document.getElementById('bagOffcanvas');
+        if (bagEl) {
+          bootstrap.Offcanvas.getOrCreateInstance(bagEl).hide();
+        }
+        if (modalEl && window.bootstrap?.Modal) {
+          bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        } else {
+          openBagOffcanvas();
+        }
       }
 
       function showStoreHelcimTestModal(orderInfo) {
@@ -1340,6 +1444,18 @@ include __DIR__ . '/../includes/header.php';
               action: 'confirm_helcim',
               order_id: activeHelcimStoreOrder.order_id,
               tracking_number: activeHelcimStoreOrder.tracking_number,
+              customer_name: activeHelcimStoreOrder.customer_name,
+              customer_email: activeHelcimStoreOrder.customer_email,
+              customer_phone: activeHelcimStoreOrder.customer_phone,
+              delivery_type: activeHelcimStoreOrder.delivery_type,
+              shipping_address: activeHelcimStoreOrder.shipping_address,
+              shipping_city: activeHelcimStoreOrder.shipping_city,
+              shipping_postal_code: activeHelcimStoreOrder.shipping_postal_code,
+              subtotal: activeHelcimStoreOrder.subtotal,
+              tax_amount: activeHelcimStoreOrder.tax_amount,
+              total: activeHelcimStoreOrder.total,
+              notes: activeHelcimStoreOrder.notes,
+              items: activeHelcimStoreOrder.items,
               transaction_data: parsedEventMsg ? { ...msg, eventMessage: parsedEventMsg } : msg
             })
           });
@@ -1359,7 +1475,13 @@ include __DIR__ . '/../includes/header.php';
             transaction_id: confirmData.transaction_id || '',
             total: confirmData.total || activeHelcimStoreOrder.total,
             payment_method: 'helcim',
-            customer_email: activeHelcimStoreOrder.customer_email,
+            customer_name: confirmData.customer_name || activeHelcimStoreOrder.customer_name,
+            customer_email: confirmData.customer_email || activeHelcimStoreOrder.customer_email,
+            delivery_type: confirmData.delivery_type || activeHelcimStoreOrder.delivery_type,
+            shipping_address: confirmData.shipping_address || activeHelcimStoreOrder.shipping_address,
+            shipping_city: confirmData.shipping_city || activeHelcimStoreOrder.shipping_city,
+            shipping_postal_code: confirmData.shipping_postal_code || activeHelcimStoreOrder.shipping_postal_code,
+            confirmation_email_from: confirmData.confirmation_email_from || 'noreply@pixellaserprints.ca',
           };
           activeHelcimStoreOrder = null;
           currentStoreCheckoutKey = null;
@@ -1447,11 +1569,22 @@ include __DIR__ . '/../includes/header.php';
             activeHelcimStoreOrder = {
               order_id: data.order_id,
               tracking_number: data.tracking_number,
+              subtotal: data.subtotal,
+              tax_amount: data.tax_amount,
               total: data.total,
+              customer_name: payload.customer_name,
               customer_email: customerEmail,
+              customer_phone: payload.customer_phone,
+              delivery_type: payload.delivery_type,
+              shipping_address: payload.shipping_address,
+              shipping_city: payload.shipping_city,
+              shipping_postal_code: payload.shipping_postal_code,
+              notes: payload.notes,
+              items: payload.items,
               checkout_token: data.checkout_token,
               idempotency_key: payload.idempotency_key,
-              _confirming: false
+              _confirming: false,
+              _completed: false
             };
 
             // Hide offcanvas so Bootstrap focus trap doesn't block HelcimPay.js iframe inputs
@@ -1477,7 +1610,13 @@ include __DIR__ . '/../includes/header.php';
             total: data.total,
             payment_method: data.payment_method,
             interac_email: data.interac_email,
-            customer_email: customerEmail
+            customer_name: data.customer_name || payload.customer_name,
+            customer_email: data.customer_email || customerEmail,
+            delivery_type: data.delivery_type || payload.delivery_type,
+            shipping_address: data.shipping_address || payload.shipping_address,
+            shipping_city: data.shipping_city || payload.shipping_city,
+            shipping_postal_code: data.shipping_postal_code || payload.shipping_postal_code,
+            confirmation_email_from: data.confirmation_email_from || 'noreply@pixellaserprints.ca',
           });
         } catch (err) {
           errBox.textContent = err.message || 'Could not place order. Please try again.';
