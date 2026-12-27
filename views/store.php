@@ -1275,15 +1275,39 @@ include __DIR__ . '/../includes/header.php';
       }
 
       window.addEventListener('message', async (event) => {
-        if (!event.data || !activeHelcimStoreOrder) return;
+        if (!event.data || typeof event.data !== 'object' || !activeHelcimStoreOrder) return;
 
         const msg = event.data;
         const eventName = String(msg.eventName || msg.event || '');
+        const isHelcimEvent = eventName.startsWith('helcim-pay-js-')
+          || eventName.includes('helcimPayJsIdentifier')
+          || eventName.startsWith('helcimPay');
+
+        // Ignore unrelated browser/extension postMessage events
+        if (!isHelcimEvent) return;
+
+        let parsedEventMsg = null;
+        if (typeof msg.eventMessage === 'string' && msg.eventMessage.trim() !== '') {
+          try {
+            parsedEventMsg = JSON.parse(msg.eventMessage);
+          } catch (e) {
+            parsedEventMsg = null;
+          }
+        } else if (msg.eventMessage && typeof msg.eventMessage === 'object') {
+          parsedEventMsg = msg.eventMessage;
+        }
+
         const eventStatus = String(msg.eventStatus || msg.status || msg.data?.status || '').toUpperCase();
+        const innerStatus = String(
+          parsedEventMsg?.data?.status
+          || parsedEventMsg?.data?.data?.status
+          || msg.data?.data?.status
+          || ''
+        ).toUpperCase();
 
         const isAborted = eventStatus === 'ABORTED' || eventStatus === 'CANCELLED' || eventStatus === 'HIDE'
           || eventName.toLowerCase().includes('abort') || eventName.toLowerCase().includes('hide');
-        if (isAborted && !activeHelcimStoreOrder._confirming) {
+        if (isAborted && !activeHelcimStoreOrder._confirming && !activeHelcimStoreOrder._completed) {
           syncSubmitButtonLabel();
           if (submitBtnEl) submitBtnEl.disabled = false;
           const errBox = document.getElementById('checkoutError');
@@ -1296,11 +1320,11 @@ include __DIR__ . '/../includes/header.php';
           return;
         }
 
-        const isSuccess = (eventName.includes('helcimPayJsIdentifier') && eventStatus === 'SUCCESS')
+        const isSuccess = (isHelcimEvent && (eventStatus === 'SUCCESS' || innerStatus === 'APPROVED' || innerStatus === 'SUCCESS'))
           || eventName === 'helcimPayTransactionSuccess'
           || eventStatus === 'APPROVED';
 
-        if (!isSuccess || activeHelcimStoreOrder._confirming) return;
+        if (!isSuccess || activeHelcimStoreOrder._confirming || activeHelcimStoreOrder._completed) return;
 
         activeHelcimStoreOrder._confirming = true;
         if (submitBtnEl) {
@@ -1316,12 +1340,17 @@ include __DIR__ . '/../includes/header.php';
               action: 'confirm_helcim',
               order_id: activeHelcimStoreOrder.order_id,
               tracking_number: activeHelcimStoreOrder.tracking_number,
-              transaction_data: msg
+              transaction_data: parsedEventMsg ? { ...msg, eventMessage: parsedEventMsg } : msg
             })
           });
           const confirmData = await confirmRes.json();
           if (!confirmRes.ok || !confirmData.success) {
             throw new Error(confirmData.message || 'Could not verify Helcim payment.');
+          }
+
+          activeHelcimStoreOrder._completed = true;
+          if (typeof removeHelcimPayIframe === 'function') {
+            try { removeHelcimPayIframe(); } catch (e) {}
           }
 
           const finished = {
