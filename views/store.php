@@ -38,10 +38,10 @@ include __DIR__ . '/../includes/header.php';
     --plp-dark: #0c0c0e;
   }
 
-  .plp-store-hero {
-    background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.12) 0%, rgba(12, 12, 14, 0) 50%), var(--plp-dark);
-    color: #fff;
-    padding: 122px 0 46px;
+  /* Keep header crisp & legible without the store hero banner */
+  .site-navbar {
+    background: #0c0c0e !important;
+    position: relative !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
@@ -51,13 +51,6 @@ include __DIR__ . '/../includes/header.php';
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--plp-gold);
-  }
-
-  .plp-store-title {
-    font-weight: 200;
-    letter-spacing: -0.02em;
-    font-size: clamp(2rem, 4vw, 3.1rem);
-    color: #fff;
   }
 
   .plp-store-main {
@@ -284,14 +277,6 @@ include __DIR__ . '/../includes/header.php';
     color: var(--plp-muted);
   }
 
-  .plp-custom-banner {
-    background: var(--plp-dark);
-    color: #fff;
-    border-radius: 16px;
-    padding: 2.25rem 2.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
   .plp-thumb-btn {
     width: 64px;
     height: 80px;
@@ -313,63 +298,7 @@ include __DIR__ . '/../includes/header.php';
     height: 100%;
     object-fit: cover;
   }
-
-  /* Notice Bar / Coming Soon Banner */
-  .plp-teaser-bar {
-    background: linear-gradient(90deg, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0.05) 50%, rgba(212, 175, 55, 0.16) 100%), #121215;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-    color: #fff;
-    padding: 0.85rem 1rem;
-    position: relative;
-    z-index: 2;
-  }
-
-  .plp-teaser-badge {
-    background: var(--plp-gold);
-    color: #111;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 0.25rem 0.65rem;
-    border-radius: 999px;
-  }
 </style>
-
-<!-- Minimalist Store Top Strip (ensures crisp white header nav legibility) -->
-<section class="plp-store-hero">
-  <div class="container">
-    <div class="row align-items-end g-3">
-      <div class="col-lg-8">
-        <div class="plp-eyebrow mb-2">Studio Storefront &mdash; Charlottetown, PEI</div>
-        <h1 class="plp-store-title mb-2">Objects Crafted with Laser Precision</h1>
-        <p class="text-white-50 mb-0" style="max-width: 560px; font-weight: 300;">
-          A minimalist selection of ready-to-order engravings, signage, and limited studio releases.
-        </p>
-      </div>
-      <div class="col-lg-4 d-flex justify-content-lg-end align-items-center gap-2">
-        <button type="button" class="btn btn-outline-light btn-sm rounded-pill px-3 py-2" data-bs-toggle="offcanvas" data-bs-target="#storeBagOffcanvas">
-          <i class="bi bi-bag me-1"></i> Bag (<span id="heroBagCount">0</span>)
-        </button>
-        <button type="button" class="btn btn-sm rounded-pill px-3 py-2 fw-semibold opacity-75" style="background: var(--plp-gold); color: #111; cursor: not-allowed;" title="3D Configurator is temporarily paused for testing" disabled>
-          3D House Numbers <span class="badge bg-dark text-warning ms-1" style="font-size: 0.62rem;">Testing</span>
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Teaser Announcement Banner -->
-<aside class="plp-teaser-bar text-center" aria-label="Announcement">
-  <div class="container d-flex flex-wrap align-items-center justify-content-center gap-2">
-    <span class="plp-teaser-badge">
-      <i class="bi bi-stars me-1"></i> Coming Soon
-    </span>
-    <span class="small fw-light" style="letter-spacing: 0.02em;">
-      We are preparing something big for you &mdash; <strong>stay tuned!</strong> We are currently conducting tests and fine-tuning our online store experience.
-    </span>
-  </div>
-</aside>
 
 <main class="plp-store-main">
   <!-- Section 1: Vertical New Arrivals Carousel -->
@@ -478,24 +407,6 @@ include __DIR__ . '/../includes/header.php';
         <h3 class="h5 fw-normal mt-3 mb-1">No products found</h3>
         <p class="text-muted small mb-3">Try clearing your search filter or check back soon for new studio releases.</p>
         <button type="button" id="resetFiltersBtn" class="btn btn-outline-dark btn-sm rounded-pill px-4">Show All Products</button>
-      </div>
-
-      <!-- Architectural 3D Plaques Minimal Promo -->
-      <div class="plp-custom-banner mt-5">
-        <div class="row align-items-center g-3">
-          <div class="col-lg-8">
-            <span class="plp-eyebrow d-block mb-1">Interactive Studio Tool</span>
-            <h3 class="h4 fw-light text-white mb-1">Need Custom 3D House Numbers?</h3>
-            <p class="text-white-50 small mb-0">
-              Preview CNC aluminum plates, raised 3D acrylic digits, and standoff hardware in real-time 3D before ordering.
-            </p>
-          </div>
-          <div class="col-lg-4 text-lg-end">
-            <button type="button" class="btn rounded-pill px-4 py-2 fw-semibold opacity-75" style="background: var(--plp-gold); color: #111; cursor: not-allowed;" title="3D Configurator is currently undergoing testing and updates" disabled>
-              Open 3D Configurator <span class="badge bg-dark text-warning ms-1" style="font-size: 0.65rem;">Testing</span>
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -785,10 +696,6 @@ include __DIR__ . '/../includes/header.php';
 
     function syncCartCounters() {
       const totalQty = state.cart.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
-      const heroCount = document.getElementById('heroBagCount');
-      if (heroCount) {
-        heroCount.textContent = String(totalQty);
-      }
       if (typeof window.updateCartCount === 'function') {
         window.updateCartCount(totalQty);
       } else {
